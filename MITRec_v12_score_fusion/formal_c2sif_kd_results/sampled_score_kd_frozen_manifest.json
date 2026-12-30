@@ -1,0 +1,156 @@
+{
+  "artifact_type": "c2sif_sampled_score_kd_frozen_manifest",
+  "status": "FROZEN_BEFORE_FINAL_TEST",
+  "protocol_version": "c2sif-sampled-score-kd-v1",
+  "datasets": {
+    "sports": {
+      "config": {
+        "teacher_dimension": 192,
+        "exact_dimension": 384,
+        "target_dimension": 288
+      },
+      "selection": {
+        "selected_candidate_id": "score_mse",
+        "selected_candidate": {
+          "candidate_id": "score_mse",
+          "steps": 1000,
+          "batch_size": 16384,
+          "learning_rate": 0.03,
+          "pairwise_weight": 0.0
+        },
+        "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+        "validation_balanced_mean": 0.03630592246742247,
+        "validation_top20_overlap_mean": 0.347265625
+      },
+      "selected_checkpoints": [
+        {
+          "seed": 42,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed42/score_mse.pt",
+          "sha256": "b34cda55820a165ccc34d4432f1269279878bd68409472f2e224509fa10fa313",
+          "training_seed": 21260844
+        },
+        {
+          "seed": 999,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed999/score_mse.pt",
+          "sha256": "7df029c56190cd8d6e9a9ff45fae82562d06d45b675d8da63feb99a962e01a7e",
+          "training_seed": 21261801
+        },
+        {
+          "seed": 2024,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed2024/score_mse.pt",
+          "sha256": "8cd0fc850781a35bbdb4c6a21003e8540d6d469e51cc3b7d8657dc50c6d6df46",
+          "training_seed": 21262826
+        }
+      ]
+    },
+    "baby": {
+      "config": {
+        "teacher_dimension": 256,
+        "exact_dimension": 512,
+        "target_dimension": 320
+      },
+      "selection": {
+        "selected_candidate_id": "score_mse",
+        "selected_candidate": {
+          "candidate_id": "score_mse",
+          "steps": 1000,
+          "batch_size": 16384,
+          "learning_rate": 0.03,
+          "pairwise_weight": 0.0
+        },
+        "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+        "validation_balanced_mean": 0.05249325502761858,
+        "validation_top20_overlap_mean": 0.7033203125
+      },
+      "selected_checkpoints": [
+        {
+          "seed": 42,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed42/score_mse.pt",
+          "sha256": "7b375cc688977642a753cb932b383ff12abee24722d20c76877947e21f5f2c74",
+          "training_seed": 22260844
+        },
+        {
+          "seed": 999,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed999/score_mse.pt",
+          "sha256": "ebde02ffdc8517ed22d4808274106b3b099f2c0c4c691972169919dca6e9061a",
+          "training_seed": 22261801
+        },
+        {
+          "seed": 2024,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed2024/score_mse.pt",
+          "sha256": "f01c99d2bcb1c32e6aa084b5818a0199487ca7c83b4db5698c30fe92b4e951e9",
+          "training_seed": 22262826
+        }
+      ]
+    },
+    "clothing": {
+      "config": {
+        "teacher_dimension": 256,
+        "exact_dimension": 512,
+        "target_dimension": 384
+      },
+      "selection": {
+        "selected_candidate_id": "score_mse",
+        "selected_candidate": {
+          "candidate_id": "score_mse",
+          "steps": 1000,
+          "batch_size": 16384,
+          "learning_rate": 0.03,
+          "pairwise_weight": 0.0
+        },
+        "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+        "validation_balanced_mean": 0.006983627653939153,
+        "validation_top20_overlap_mean": 0.07132161458333333
+      },
+      "selected_checkpoints": [
+        {
+          "seed": 42,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed42/score_mse.pt",
+          "sha256": "4c07c021c72371d466aeec541aa30cc62fcd302ac8a5e4b287a4921d334b14f3",
+          "training_seed": 23260844
+        },
+        {
+          "seed": 999,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed999/score_mse.pt",
+          "sha256": "d4a885ba0e8e20f225a44f6a97bdea61b7d23332ea0d3c6fe910fa88724cd58d",
+          "training_seed": 23261801
+        },
+        {
+          "seed": 2024,
+          "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed2024/score_mse.pt",
+          "sha256": "e44a485007c924ce75d2f19b9c474bd45378c11b2a3f2e123d62660b01c685ee",
+          "training_seed": 23262826
+        }
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "validation_source": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/sampled_score_kd_validation_selection.json",
+    "sha256": "79bb5f186da15a36d5a1426ea5387f91ce17382a55aafdcd352d80bd9446b736"
+  },
+  "source_embedding_manifests": {
+    "sports": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json",
+      "sha256": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50"
+    },
+    "baby": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json",
+      "sha256": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac"
+    },
+    "clothing": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json",
+      "sha256": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac"
+    }
+  },
+  "selection_split": "validation",
+  "test_execution": {
+    "executed": false,
+    "test_metrics_present": false,
+    "post_test_tuning_allowed": false
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "sports_final": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json",
+    "exists": true,
+    "sha256": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50",
+    "dataset": "sports",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "per_seed",
+      "aggregate",
+      "efficiency",
+      "decision"
+    ],
+    "protocol_keys": [
+      "configuration_source",
+      "test_usage",
+      "validation_reconstruction_required"
+    ],
+    "aggregate_keys": [
+      "fixed_0.5_exact",
+      "score_optimal_288d",
+      "c2sif_adapter_288d",
+      "c2sif_minus_score_optimal_288d",
+      "c2sif_minus_fixed_0.5_exact",
+      "c2sif_mean_ratio_vs_fixed_0.5_exact"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "frozen_config",
+      "validation_reproduction",
+      "test_metrics",
+      "c2sif_minus_score_optimal_288d",
+      "c2sif_minus_fixed_0.5_exact",
+      "c2sif_ratio_vs_fixed_0.5_exact",
+      "alpha_diagnostics",
+      "efficiency"
+    ],
+    "results_keys": null
+  },
+  "sports_ablation_v2": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_ablation_results/sports/c2sif_core_ablation_test_v2.json",
+    "exists": true,
+    "sha256": "2a17ec49baff66792801c34533b8179f6a6cd5e65a9229eb30e7ee8c0ac792d3",
+    "dataset": "sports",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "per_seed",
+      "aggregate",
+      "efficiency",
+      "decision"
+    ],
+    "protocol_keys": [
+      "split",
+      "hyperparameter_search",
+      "target_dim",
+      "random_projection_seeds",
+      "note"
+    ],
+    "aggregate_keys": [
+      "methods",
+      "score_optimal_balanced_retention_vs_fixed_exact"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "dimensions",
+      "fixed_dual_vs_single_max_abs_score_error",
+      "test_metrics",
+      "ratio_vs_fixed_exact",
+      "delta_vs_fixed_exact",
+      "fidelity",
+      "random_projection_runs",
+      "fixed_dual_vs_single_equivalence_diagnostics"
+    ],
+    "results_keys": null
+  },
+  "sports_quality_pareto": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pareto_results/sports/c2sif_dimension_quality_pareto_validation.json",
+    "exists": true,
+    "sha256": "f01ecf9c8a7b721d42dfae4f27967c89d39c3c320f60df24cb0126c2fd370cbf",
+    "dataset": "sports",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "per_seed",
+      "aggregate",
+      "selection"
+    ],
+    "protocol_keys": [
+      "split",
+      "dimensions",
+      "quality_floor",
+      "selection_rule",
+      "eval_batch_size",
+      "fidelity_users",
+      "fidelity_items",
+      "fidelity_topk",
+      "test_targets_used"
+    ],
+    "aggregate_keys": [
+      "dimensions"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "dimensions"
+    ],
+    "results_keys": null
+  },
+  "sports_latency_pareto": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pareto_results/sports/c2sif_dimension_latency_pareto.json",
+    "exists": true,
+    "sha256": "09ff5b15c85fe9be829bc32d71c3046a5063693fd96c7574172a8befb1a61272",
+    "dataset": "sports",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "environment",
+      "per_seed",
+      "aggregate"
+    ],
+    "protocol_keys": [
+      "dimensions",
+      "devices",
+      "cpu_batch_sizes",
+      "cuda_batch_sizes",
+      "topk",
+      "warmup",
+      "rounds",
+      "repeats_cpu",
+      "repeats_cuda",
+      "labels_or_test_targets_used",
+      "factorization_timed",
+      "tensor_transfer_timed"
+    ],
+    "aggregate_keys": [
+      "cpu",
+      "cuda"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "storage",
+      "devices"
+    ],
+    "results_keys": null
+  },
+  "sports_cpu_stability": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_efficiency_results/sports/c2sif_cpu_stability.json",
+    "exists": true,
+    "sha256": "adda750293a06440fe67904494f3cdf8e79ecd23bdbcdccad77fa90c995d2185",
+    "dataset": "sports",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "environment",
+      "per_seed",
+      "aggregate",
+      "storage_summary",
+      "decision"
+    ],
+    "protocol_keys": [
+      "target_dim",
+      "batch_sizes",
+      "topk",
+      "warmup",
+      "repeats",
+      "rounds",
+      "cpu_threads",
+      "dtype",
+      "labels_or_test_targets_used",
+      "training_used",
+      "hyperparameter_search_used",
+      "timed_scopes",
+      "method_order_rotation"
+    ],
+    "aggregate_keys": [
+      "1",
+      "256",
+      "1024"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "shape",
+      "storage",
+      "batches"
+    ],
+    "results_keys": null
+  },
+  "sports_gpu_efficiency": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_efficiency_results/sports/c2sif_gpu_efficiency.json",
+    "exists": true,
+    "sha256": "05ab82d0311e7e9052bd32d8291787f3ab625ea2389105d58928d1ea75815592",
+    "dataset": "sports",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "environment",
+      "per_seed",
+      "aggregate",
+      "storage_summary"
+    ],
+    "protocol_keys": [
+      "devices",
+      "batch_sizes",
+      "topk",
+      "warmup",
+      "repeats_cpu",
+      "repeats_cuda",
+      "labels_or_test_targets_used",
+      "timed_scope"
+    ],
+    "aggregate_keys": [
+      "cuda"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "shape",
+      "storage",
+      "devices"
+    ],
+    "results_keys": null
+  },
+  "cross_final": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_frozen_final_test.json",
+    "exists": true,
+    "sha256": "fced3499340ef7f2b34e45161d24ad96c7516b3c3a7c5f78b751a10530e42c34",
+    "dataset": null,
+    "datasets": [
+      "baby",
+      "clothing"
+    ],
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": "c2sif_frozen_cross_dataset_final_test",
+    "top_keys": [
+      "artifact_type",
+      "datasets",
+      "seeds",
+      "protocol",
+      "environment",
+      "results"
+    ],
+    "protocol_keys": [
+      "split",
+      "selection_source",
+      "freeze_manifest_path",
+      "freeze_manifest_sha256",
+      "dimension_scan_on_test",
+      "training_on_test",
+      "adapter_used",
+      "hyperparameter_search_on_test",
+      "sports_re_evaluated",
+      "test_target_source",
+      "test_mask_source",
+      "eval_batch_size"
+    ],
+    "aggregate_keys": null,
+    "per_seed_first_keys": null,
+    "results_keys": [
+      "baby",
+      "clothing"
+    ]
+  },
+  "cross_ablation": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json",
+    "exists": true,
+    "sha256": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac",
+    "dataset": null,
+    "datasets": [
+      "baby",
+      "clothing"
+    ],
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": "c2sif_cross_dataset_same_budget_ablation",
+    "top_keys": [
+      "artifact_type",
+      "datasets",
+      "model_seeds",
+      "random_projection_seeds",
+      "protocol",
+      "environment",
+      "results"
+    ],
+    "protocol_keys": [
+      "split",
+      "dimension_source",
+      "dimension_scan_on_test",
+      "training_on_test",
+      "hyperparameter_search_on_test",
+      "adapter_used",
+      "ablation_manifest_path",
+      "ablation_manifest_sha256",
+      "dimension_freeze_manifest_sha256",
+      "eval_batch_size",
+      "fidelity_users",
+      "fidelity_items",
+      "fidelity_topk"
+    ],
+    "aggregate_keys": null,
+    "per_seed_first_keys": null,
+    "results_keys": [
+      "baby",
+      "clothing"
+    ]
+  },
+  "baby_latency": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pareto_results/baby/c2sif_frozen_dimension_latency.json",
+    "exists": true,
+    "sha256": "2e3686600293297a6cf2b7f5b051693870ad5f0a04752e579bc3a2d7b2b16f8e",
+    "dataset": "baby",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "environment",
+      "per_seed",
+      "aggregate"
+    ],
+    "protocol_keys": [
+      "exact_dimension",
+      "dimensions",
+      "dimension_mode",
+      "auto_step",
+      "devices",
+      "cpu_batch_sizes",
+      "cuda_batch_sizes",
+      "topk",
+      "warmup",
+      "rounds",
+      "repeats_cpu",
+      "repeats_cuda",
+      "labels_or_test_targets_used",
+      "factorization_timed",
+      "tensor_transfer_timed",
+      "factorization_rule"
+    ],
+    "aggregate_keys": [
+      "cpu",
+      "cuda"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "exact_dimension",
+      "factorization",
+      "storage",
+      "devices"
+    ],
+    "results_keys": null
+  },
+  "clothing_latency": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pareto_results/clothing/c2sif_frozen_dimension_latency.json",
+    "exists": true,
+    "sha256": "92e5a1710883783f31afe6b5984ac6b9793584af291d56f0af6885d4f56ca5f8",
+    "dataset": "clothing",
+    "datasets": null,
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "artifact_type": null,
+    "top_keys": [
+      "dataset",
+      "seeds",
+      "protocol",
+      "environment",
+      "per_seed",
+      "aggregate"
+    ],
+    "protocol_keys": [
+      "exact_dimension",
+      "dimensions",
+      "dimension_mode",
+      "auto_step",
+      "devices",
+      "cpu_batch_sizes",
+      "cuda_batch_sizes",
+      "topk",
+      "warmup",
+      "rounds",
+      "repeats_cpu",
+      "repeats_cuda",
+      "labels_or_test_targets_used",
+      "factorization_timed",
+      "tensor_transfer_timed",
+      "factorization_rule"
+    ],
+    "aggregate_keys": [
+      "cpu",
+      "cuda"
+    ],
+    "per_seed_first_keys": [
+      "seed",
+      "paths",
+      "exact_dimension",
+      "factorization",
+      "storage",
+      "devices"
+    ],
+    "results_keys": null
+  }
+}

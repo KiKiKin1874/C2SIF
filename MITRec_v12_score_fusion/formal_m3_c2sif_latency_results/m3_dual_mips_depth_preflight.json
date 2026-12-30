@@ -1,0 +1,797 @@
+{
+  "artifact_type": "m3_three_index_dual_mips_depth_preflight",
+  "status": "PREFLIGHT_EXECUTED",
+  "protocol": {
+    "teacher_count": 3,
+    "datasets": [
+      "sports",
+      "baby",
+      "clothing"
+    ],
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "candidate_depths": [
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "candidate_selection_threshold": 0.995,
+    "candidate_selection_rule": "minimum L whose minimum Top-20 overlap across three seeds reaches 0.995",
+    "scan_queries": 1024,
+    "topk": 20,
+    "threads": 16,
+    "index_type": "Faiss IndexFlatIP",
+    "m3_dual_mips_definition": "three independent teacher MIPS searches, candidate union, exact frozen-weight fused rescoring, final Top-K",
+    "fusion_weights": {
+      "sports": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "baby": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "clothing": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      }
+    },
+    "labels_used": false,
+    "recommendation_targets_used": false,
+    "timing_used_for_selection": false
+  },
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.17",
+    "numpy": "1.24.2",
+    "faiss": "1.7.4",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+    "faiss_threads": 16,
+    "os_cpu_count": 128
+  },
+  "candidate_scan": {
+    "sports": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 35598,
+          "num_items": 18357,
+          "teacher_dimension": 192,
+          "exact_dimension": 576,
+          "weights": {
+            "a0": 0.39,
+            "a3": 0.26,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed42/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.99404296875,
+              "exact_ranking_match_rate": 0.8916015625,
+              "candidate_union_size_mean": 27.6591796875,
+              "candidate_union_size_p50": 27.0,
+              "candidate_union_size_p95": 34.0,
+              "candidate_union_size_max": 41
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 71.5517578125,
+              "candidate_union_size_p50": 70.0,
+              "candidate_union_size_p95": 86.0,
+              "candidate_union_size_max": 103
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 145.166015625,
+              "candidate_union_size_p50": 143.0,
+              "candidate_union_size_p95": 173.0,
+              "candidate_union_size_max": 200
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 292.255859375,
+              "candidate_union_size_p50": 289.0,
+              "candidate_union_size_p95": 345.0,
+              "candidate_union_size_max": 402
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 734.08203125,
+              "candidate_union_size_p50": 728.0,
+              "candidate_union_size_p95": 853.8499999999999,
+              "candidate_union_size_max": 963
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1467.7490234375,
+              "candidate_union_size_p50": 1457.0,
+              "candidate_union_size_p95": 1677.85,
+              "candidate_union_size_max": 1884
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 35598,
+          "num_items": 18357,
+          "teacher_dimension": 192,
+          "exact_dimension": 576,
+          "weights": {
+            "a0": 0.39,
+            "a3": 0.26,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed999/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9947265625,
+              "exact_ranking_match_rate": 0.900390625,
+              "candidate_union_size_mean": 27.140625,
+              "candidate_union_size_p50": 27.0,
+              "candidate_union_size_p95": 33.0,
+              "candidate_union_size_max": 41
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 69.8935546875,
+              "candidate_union_size_p50": 69.0,
+              "candidate_union_size_p95": 84.0,
+              "candidate_union_size_max": 104
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 142.24609375,
+              "candidate_union_size_p50": 140.0,
+              "candidate_union_size_p95": 168.0,
+              "candidate_union_size_max": 201
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 287.5537109375,
+              "candidate_union_size_p50": 285.0,
+              "candidate_union_size_p95": 338.0,
+              "candidate_union_size_max": 399
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 722.7763671875,
+              "candidate_union_size_p50": 715.5,
+              "candidate_union_size_p95": 836.8499999999999,
+              "candidate_union_size_max": 993
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1444.3056640625,
+              "candidate_union_size_p50": 1434.0,
+              "candidate_union_size_p95": 1639.85,
+              "candidate_union_size_max": 1871
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 35598,
+          "num_items": 18357,
+          "teacher_dimension": 192,
+          "exact_dimension": 576,
+          "weights": {
+            "a0": 0.39,
+            "a3": 0.26,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed2024/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.995361328125,
+              "exact_ranking_match_rate": 0.916015625,
+              "candidate_union_size_mean": 26.9365234375,
+              "candidate_union_size_p50": 26.0,
+              "candidate_union_size_p95": 32.84999999999991,
+              "candidate_union_size_max": 39
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 68.9267578125,
+              "candidate_union_size_p50": 68.0,
+              "candidate_union_size_p95": 83.0,
+              "candidate_union_size_max": 98
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 139.3798828125,
+              "candidate_union_size_p50": 137.0,
+              "candidate_union_size_p95": 166.0,
+              "candidate_union_size_max": 207
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 280.974609375,
+              "candidate_union_size_p50": 276.0,
+              "candidate_union_size_p95": 335.0,
+              "candidate_union_size_max": 384
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 705.8984375,
+              "candidate_union_size_p50": 697.0,
+              "candidate_union_size_p95": 829.8499999999999,
+              "candidate_union_size_max": 934
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1413.6484375,
+              "candidate_union_size_p50": 1396.5,
+              "candidate_union_size_p95": 1640.85,
+              "candidate_union_size_max": 1820
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9947102864583334,
+          "min_seed_overlap": 0.99404296875,
+          "passes_threshold": false
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        }
+      }
+    },
+    "baby": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 19445,
+          "num_items": 7050,
+          "teacher_dimension": 256,
+          "exact_dimension": 768,
+          "weights": {
+            "a0": 0.2925,
+            "a3": 0.3575,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed42/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9961914062499999,
+              "exact_ranking_match_rate": 0.9287109375,
+              "candidate_union_size_mean": 28.740234375,
+              "candidate_union_size_p50": 29.0,
+              "candidate_union_size_p95": 34.0,
+              "candidate_union_size_max": 44
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375,
+              "candidate_union_size_mean": 72.5830078125,
+              "candidate_union_size_p50": 72.0,
+              "candidate_union_size_p95": 84.84999999999991,
+              "candidate_union_size_max": 112
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 144.7138671875,
+              "candidate_union_size_p50": 143.0,
+              "candidate_union_size_p95": 167.8499999999999,
+              "candidate_union_size_max": 225
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375,
+              "candidate_union_size_mean": 287.8046875,
+              "candidate_union_size_p50": 285.0,
+              "candidate_union_size_p95": 335.0,
+              "candidate_union_size_max": 439
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 714.5732421875,
+              "candidate_union_size_p50": 705.0,
+              "candidate_union_size_p95": 830.8499999999999,
+              "candidate_union_size_max": 1033
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1418.1142578125,
+              "candidate_union_size_p50": 1403.0,
+              "candidate_union_size_p95": 1613.0,
+              "candidate_union_size_max": 1927
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 19445,
+          "num_items": 7050,
+          "teacher_dimension": 256,
+          "exact_dimension": 768,
+          "weights": {
+            "a0": 0.2925,
+            "a3": 0.3575,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed999/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9958496093749999,
+              "exact_ranking_match_rate": 0.923828125,
+              "candidate_union_size_mean": 28.732421875,
+              "candidate_union_size_p50": 28.0,
+              "candidate_union_size_p95": 34.0,
+              "candidate_union_size_max": 44
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 72.2783203125,
+              "candidate_union_size_p50": 72.0,
+              "candidate_union_size_p95": 85.0,
+              "candidate_union_size_max": 109
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 144.3193359375,
+              "candidate_union_size_p50": 143.0,
+              "candidate_union_size_p95": 168.0,
+              "candidate_union_size_max": 221
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 286.244140625,
+              "candidate_union_size_p50": 283.0,
+              "candidate_union_size_p95": 330.0,
+              "candidate_union_size_max": 437
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 710.5634765625,
+              "candidate_union_size_p50": 700.5,
+              "candidate_union_size_p95": 824.8499999999999,
+              "candidate_union_size_max": 1036
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1410.439453125,
+              "candidate_union_size_p50": 1394.0,
+              "candidate_union_size_p95": 1610.85,
+              "candidate_union_size_max": 1901
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 19445,
+          "num_items": 7050,
+          "teacher_dimension": 256,
+          "exact_dimension": 768,
+          "weights": {
+            "a0": 0.2925,
+            "a3": 0.3575,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed2024/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9958007812499999,
+              "exact_ranking_match_rate": 0.9189453125,
+              "candidate_union_size_mean": 28.275390625,
+              "candidate_union_size_p50": 28.0,
+              "candidate_union_size_p95": 33.0,
+              "candidate_union_size_max": 40
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 71.19140625,
+              "candidate_union_size_p50": 70.0,
+              "candidate_union_size_p95": 83.0,
+              "candidate_union_size_max": 103
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 142.361328125,
+              "candidate_union_size_p50": 141.0,
+              "candidate_union_size_p95": 167.0,
+              "candidate_union_size_max": 204
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 283.6298828125,
+              "candidate_union_size_p50": 280.0,
+              "candidate_union_size_p95": 333.0,
+              "candidate_union_size_max": 398
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 706.05078125,
+              "candidate_union_size_p50": 693.5,
+              "candidate_union_size_p95": 828.8499999999999,
+              "candidate_union_size_max": 941
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1404.4326171875,
+              "candidate_union_size_p50": 1382.0,
+              "candidate_union_size_p95": 1615.3999999999996,
+              "candidate_union_size_max": 1788
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9959472656249999,
+          "min_seed_overlap": 0.9958007812499999,
+          "passes_threshold": true
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        }
+      }
+    },
+    "clothing": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 39387,
+          "num_items": 23033,
+          "teacher_dimension": 256,
+          "exact_dimension": 768,
+          "weights": {
+            "a0": 0.3575,
+            "a3": 0.2925,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed42/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9937988281249999,
+              "exact_ranking_match_rate": 0.888671875,
+              "candidate_union_size_mean": 28.216796875,
+              "candidate_union_size_p50": 28.0,
+              "candidate_union_size_p95": 34.0,
+              "candidate_union_size_max": 40
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 74.0322265625,
+              "candidate_union_size_p50": 73.0,
+              "candidate_union_size_p95": 89.0,
+              "candidate_union_size_max": 108
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 151.7451171875,
+              "candidate_union_size_p50": 151.0,
+              "candidate_union_size_p95": 182.0,
+              "candidate_union_size_max": 212
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 310.369140625,
+              "candidate_union_size_p50": 310.0,
+              "candidate_union_size_p95": 362.8499999999999,
+              "candidate_union_size_max": 428
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 793.2041015625,
+              "candidate_union_size_p50": 792.0,
+              "candidate_union_size_p95": 911.8499999999999,
+              "candidate_union_size_max": 1030
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1595.244140625,
+              "candidate_union_size_p50": 1592.0,
+              "candidate_union_size_p95": 1809.6999999999998,
+              "candidate_union_size_max": 1975
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 39387,
+          "num_items": 23033,
+          "teacher_dimension": 256,
+          "exact_dimension": 768,
+          "weights": {
+            "a0": 0.3575,
+            "a3": 0.2925,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed999/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9939453125,
+              "exact_ranking_match_rate": 0.8935546875,
+              "candidate_union_size_mean": 28.154296875,
+              "candidate_union_size_p50": 28.0,
+              "candidate_union_size_p95": 34.0,
+              "candidate_union_size_max": 43
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 73.7783203125,
+              "candidate_union_size_p50": 73.0,
+              "candidate_union_size_p95": 90.0,
+              "candidate_union_size_max": 106
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 151.380859375,
+              "candidate_union_size_p50": 151.0,
+              "candidate_union_size_p95": 182.0,
+              "candidate_union_size_max": 207
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 309.4130859375,
+              "candidate_union_size_p50": 308.0,
+              "candidate_union_size_p95": 367.8499999999999,
+              "candidate_union_size_max": 405
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 791.32421875,
+              "candidate_union_size_p50": 786.0,
+              "candidate_union_size_p95": 914.0,
+              "candidate_union_size_max": 1010
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1590.5625,
+              "candidate_union_size_p50": 1579.5,
+              "candidate_union_size_p95": 1805.3999999999996,
+              "candidate_union_size_max": 1989
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 39387,
+          "num_items": 23033,
+          "teacher_dimension": 256,
+          "exact_dimension": 768,
+          "weights": {
+            "a0": 0.3575,
+            "a3": 0.2925,
+            "a4": 0.35
+          },
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed2024/A4/best_embeddings.npz"
+          },
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.993310546875,
+              "exact_ranking_match_rate": 0.876953125,
+              "candidate_union_size_mean": 27.892578125,
+              "candidate_union_size_p50": 27.0,
+              "candidate_union_size_p95": 34.0,
+              "candidate_union_size_max": 41
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 73.40625,
+              "candidate_union_size_p50": 72.0,
+              "candidate_union_size_p95": 90.0,
+              "candidate_union_size_max": 111
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 151.01171875,
+              "candidate_union_size_p50": 149.0,
+              "candidate_union_size_p95": 184.0,
+              "candidate_union_size_max": 216
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 308.7734375,
+              "candidate_union_size_p50": 305.5,
+              "candidate_union_size_p95": 367.5499999999997,
+              "candidate_union_size_max": 418
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 788.703125,
+              "candidate_union_size_p50": 783.0,
+              "candidate_union_size_p95": 924.5499999999997,
+              "candidate_union_size_max": 1021
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0,
+              "candidate_union_size_mean": 1584.0546875,
+              "candidate_union_size_p50": 1572.0,
+              "candidate_union_size_p95": 1804.6999999999998,
+              "candidate_union_size_max": 1995
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9936848958333333,
+          "min_seed_overlap": 0.993310546875,
+          "passes_threshold": false
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0,
+          "passes_threshold": true
+        }
+      }
+    }
+  },
+  "selection": {
+    "sports": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    },
+    "baby": {
+      "selected_candidate_depth": 20,
+      "status": "threshold_met"
+    },
+    "clothing": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    }
+  }
+}

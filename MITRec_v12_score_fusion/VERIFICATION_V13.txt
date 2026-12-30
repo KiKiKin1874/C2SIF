@@ -1,0 +1,23 @@
+RACR-V1.3 local verification
+============================
+
+pytest:
+17 passed in 12.81s
+
+Python compilation:
+PASS: racr_v13_core.py
+PASS: formal_racr_v13.py
+PASS: diagnose_racr_v13.py
+PASS: racr_v13_closed_loop_analysis.py
+
+Shell syntax:
+PASS: run_racr_v13_sports42.sh
+
+CLI smoke tests:
+PASS: formal_racr_v13.py --help
+PASS: diagnose_racr_v13.py --help
+PASS: racr_v13_closed_loop_analysis.py --help
+
+Scope note:
+The full Sports seed42 experiment was not run locally because the local
+runtime does not contain the user's dataset and formal A0/A3 embeddings.

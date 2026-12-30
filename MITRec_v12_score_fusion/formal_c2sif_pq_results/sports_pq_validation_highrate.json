@@ -1,0 +1,858 @@
+{
+  "artifact_type": "c2sif_pq_validation_selection",
+  "datasets": [
+    "sports"
+  ],
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "protocol": {
+    "split": "validation",
+    "test_targets_used": false,
+    "labels_used_for_pq_training": false,
+    "item_catalog_used_for_pq_training": true,
+    "pq_type": "Faiss IndexPQ",
+    "metric": "inner_product",
+    "nbits": 8,
+    "candidate_subvector_dims": [
+      2,
+      4
+    ],
+    "quality_floor": 0.995,
+    "selection_reference": "corresponding FP32 parent representation",
+    "selection_rule": "minimum serialized code bytes among candidates whose three-seed mean validation Balanced retention versus its FP32 parent is at least the quality floor; otherwise highest retention",
+    "faiss_threads": 16,
+    "pq_niter": 25,
+    "eval_device": "cuda",
+    "post_validation_test_run": false
+  },
+  "environment": {
+    "python": "3.8.10 (default, Jun  4 2021, 15:09:15) \n[GCC 7.5.0]",
+    "numpy": "1.24.2",
+    "torch": "2.0.0+cu118",
+    "faiss": "1.7.4",
+    "faiss_compile_options": "OPTIMIZE AVX2",
+    "faiss_gpu_count": 0
+  },
+  "source_hashes": {
+    "/root/MITRec_v12_score_fusion/formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50"
+  },
+  "results": {
+    "sports": {
+      "source_manifest": {
+        "path": "/root/MITRec_v12_score_fusion/formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json",
+        "sha256": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50"
+      },
+      "data_audit": {
+        "num_users": 35598,
+        "num_items": 18357,
+        "train_rows": 218409,
+        "validation_rows": 37899,
+        "test_targets_used": false
+      },
+      "frozen_dimensions": {
+        "teacher_dim": 192,
+        "exact_dim": 384,
+        "c2sif_dim": 288
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+            "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz"
+          },
+          "dimensions": {
+            "teacher_dim": 192,
+            "exact_dim": 384,
+            "c2sif_dim": 288,
+            "num_users": 35598,
+            "num_items": 18357
+          },
+          "validation_parent_fp32": {
+            "exact": {
+              "recall@10": 0.08179582420546169,
+              "recall@20": 0.11975415927950553,
+              "ndcg@10": 0.04507073078283064,
+              "ndcg@20": 0.05474647992427049,
+              "balanced_score": 0.07011616184051044
+            },
+            "c2sif": {
+              "recall@10": 0.0813533836189119,
+              "recall@20": 0.11965365425737573,
+              "ndcg@10": 0.04491586626429954,
+              "ndcg@20": 0.054686471039335494,
+              "balanced_score": 0.06992706762211798
+            }
+          },
+          "pq_candidates": {
+            "exact": [
+              {
+                "subvector_dim": 2,
+                "metrics": {
+                  "recall@10": 0.08133758889627583,
+                  "recall@20": 0.11920387867697484,
+                  "ndcg@10": 0.04485669214530469,
+                  "ndcg@20": 0.0545131610736857,
+                  "balanced_score": 0.06977945497231774
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08179582420546169,
+                  "recall@20": 0.11975415927950553,
+                  "ndcg@10": 0.04507073078283064,
+                  "ndcg@20": 0.05474647992427049,
+                  "balanced_score": 0.07011616184051044
+                },
+                "parent_balanced_retention": 0.9951978707996227,
+                "exact_fusion_balanced_retention": 0.9951978707996227,
+                "storage": {
+                  "dimension": 384,
+                  "subvector_dim": 2,
+                  "subquantizers": 192,
+                  "nbits": 8,
+                  "code_bytes_per_item": 192,
+                  "raw_codes_bytes": 3524544,
+                  "serialized_index_bytes": 3917846,
+                  "train_seconds": 2.6507367491722107,
+                  "add_seconds": 0.037264857441186905,
+                  "decode_seconds": 0.05988248437643051,
+                  "faiss_training_seed": 20262769,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.8610513161418896,
+                  "serialized_reduction_vs_exact_fp32": 0.8610513161418896
+                }
+              },
+              {
+                "subvector_dim": 4,
+                "metrics": {
+                  "recall@10": 0.07860396886606223,
+                  "recall@20": 0.11622388924133405,
+                  "ndcg@10": 0.043444344491928535,
+                  "ndcg@20": 0.05306318805685776,
+                  "balanced_score": 0.06774334180660141
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08179582420546169,
+                  "recall@20": 0.11975415927950553,
+                  "ndcg@10": 0.04507073078283064,
+                  "ndcg@20": 0.05474647992427049,
+                  "balanced_score": 0.07011616184051044
+                },
+                "parent_balanced_retention": 0.9661587290059266,
+                "exact_fusion_balanced_retention": 0.9661587290059266,
+                "storage": {
+                  "dimension": 384,
+                  "subvector_dim": 4,
+                  "subquantizers": 96,
+                  "nbits": 8,
+                  "code_bytes_per_item": 96,
+                  "raw_codes_bytes": 1762272,
+                  "serialized_index_bytes": 2155574,
+                  "train_seconds": 1.1120047494769096,
+                  "add_seconds": 0.024005502462387085,
+                  "decode_seconds": 0.03455302119255066,
+                  "faiss_training_seed": 20264769,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.9235513161418896,
+                  "serialized_reduction_vs_exact_fp32": 0.9235513161418896
+                }
+              }
+            ],
+            "c2sif": [
+              {
+                "subvector_dim": 2,
+                "metrics": {
+                  "recall@10": 0.07904813443254191,
+                  "recall@20": 0.11640429772415106,
+                  "ndcg@10": 0.043302298554608154,
+                  "ndcg@20": 0.052865986123209176,
+                  "balanced_score": 0.06774651853153996
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0813533836189119,
+                  "recall@20": 0.11965365425737573,
+                  "ndcg@10": 0.04491586626429954,
+                  "ndcg@20": 0.054686471039335494,
+                  "balanced_score": 0.06992706762211798
+                },
+                "parent_balanced_retention": 0.9688168092166887,
+                "exact_fusion_balanced_retention": 0.9662040356065043,
+                "storage": {
+                  "dimension": 288,
+                  "subvector_dim": 2,
+                  "subquantizers": 144,
+                  "nbits": 8,
+                  "code_bytes_per_item": 144,
+                  "raw_codes_bytes": 2643408,
+                  "serialized_index_bytes": 2938406,
+                  "train_seconds": 2.3252278566360474,
+                  "add_seconds": 0.027061257511377335,
+                  "decode_seconds": 0.04307352751493454,
+                  "faiss_training_seed": 20362769,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.8610502994619067,
+                  "serialized_reduction_vs_exact_fp32": 0.8957877245964301
+                }
+              },
+              {
+                "subvector_dim": 4,
+                "metrics": {
+                  "recall@10": 0.07485391525716824,
+                  "recall@20": 0.11049455833219354,
+                  "ndcg@10": 0.04067543367403689,
+                  "ndcg@20": 0.049755013789010434,
+                  "balanced_score": 0.06396333708407163
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0813533836189119,
+                  "recall@20": 0.11965365425737573,
+                  "ndcg@10": 0.04491586626429954,
+                  "ndcg@20": 0.054686471039335494,
+                  "balanced_score": 0.06992706762211798
+                },
+                "parent_balanced_retention": 0.914714991764362,
+                "exact_fusion_balanced_retention": 0.9122481237573399,
+                "storage": {
+                  "dimension": 288,
+                  "subvector_dim": 4,
+                  "subquantizers": 72,
+                  "nbits": 8,
+                  "code_bytes_per_item": 72,
+                  "raw_codes_bytes": 1321704,
+                  "serialized_index_bytes": 1616702,
+                  "train_seconds": 0.8994832187891006,
+                  "add_seconds": 0.013344746083021164,
+                  "decode_seconds": 0.02402755245566368,
+                  "faiss_training_seed": 20364769,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.9235502994619067,
+                  "serialized_reduction_vs_exact_fp32": 0.9426627245964301
+                }
+              }
+            ]
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+            "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz"
+          },
+          "dimensions": {
+            "teacher_dim": 192,
+            "exact_dim": 384,
+            "c2sif_dim": 288,
+            "num_users": 35598,
+            "num_items": 18357
+          },
+          "validation_parent_fp32": {
+            "exact": {
+              "recall@10": 0.08115572894417987,
+              "recall@20": 0.11862439358291024,
+              "ndcg@10": 0.04501444627725059,
+              "ndcg@20": 0.05455682309157606,
+              "balanced_score": 0.06973062267520376
+            },
+            "c2sif": {
+              "recall@10": 0.08065242351503592,
+              "recall@20": 0.11836922943511172,
+              "ndcg@10": 0.04477366474233058,
+              "ndcg@20": 0.05438358649134131,
+              "balanced_score": 0.06943631786922509
+            }
+          },
+          "pq_candidates": {
+            "exact": [
+              {
+                "subvector_dim": 2,
+                "metrics": {
+                  "recall@10": 0.0801036712604536,
+                  "recall@20": 0.11766210481512682,
+                  "ndcg@10": 0.044593306569465606,
+                  "ndcg@20": 0.05415417210050364,
+                  "balanced_score": 0.06907130441216029
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08115572894417987,
+                  "recall@20": 0.11862439358291024,
+                  "ndcg@10": 0.04501444627725059,
+                  "ndcg@20": 0.05455682309157606,
+                  "balanced_score": 0.06973062267520376
+                },
+                "parent_balanced_retention": 0.9905447816504596,
+                "exact_fusion_balanced_retention": 0.9905447816504596,
+                "storage": {
+                  "dimension": 384,
+                  "subvector_dim": 2,
+                  "subquantizers": 192,
+                  "nbits": 8,
+                  "code_bytes_per_item": 192,
+                  "raw_codes_bytes": 3524544,
+                  "serialized_index_bytes": 3917846,
+                  "train_seconds": 3.191186722368002,
+                  "add_seconds": 0.021898634731769562,
+                  "decode_seconds": 0.04514407366514206,
+                  "faiss_training_seed": 20263726,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.8610513161418896,
+                  "serialized_reduction_vs_exact_fp32": 0.8610513161418896
+                }
+              },
+              {
+                "subvector_dim": 4,
+                "metrics": {
+                  "recall@10": 0.07884867401764419,
+                  "recall@20": 0.11538336244778011,
+                  "ndcg@10": 0.04354151388513367,
+                  "ndcg@20": 0.05282729592681027,
+                  "balanced_score": 0.06763552613467107
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08115572894417987,
+                  "recall@20": 0.11862439358291024,
+                  "ndcg@10": 0.04501444627725059,
+                  "ndcg@20": 0.05455682309157606,
+                  "balanced_score": 0.06973062267520376
+                },
+                "parent_balanced_retention": 0.9699544266183971,
+                "exact_fusion_balanced_retention": 0.9699544266183971,
+                "storage": {
+                  "dimension": 384,
+                  "subvector_dim": 4,
+                  "subquantizers": 96,
+                  "nbits": 8,
+                  "code_bytes_per_item": 96,
+                  "raw_codes_bytes": 1762272,
+                  "serialized_index_bytes": 2155574,
+                  "train_seconds": 1.2420967742800713,
+                  "add_seconds": 0.017563462257385254,
+                  "decode_seconds": 0.02811303362250328,
+                  "faiss_training_seed": 20265726,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.9235513161418896,
+                  "serialized_reduction_vs_exact_fp32": 0.9235513161418896
+                }
+              }
+            ],
+            "c2sif": [
+              {
+                "subvector_dim": 2,
+                "metrics": {
+                  "recall@10": 0.07871809199828401,
+                  "recall@20": 0.11650315177685469,
+                  "ndcg@10": 0.04357602978842906,
+                  "ndcg@20": 0.0531956877413464,
+                  "balanced_score": 0.06790223669900272
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08065242351503592,
+                  "recall@20": 0.11836922943511172,
+                  "ndcg@10": 0.04477366474233058,
+                  "ndcg@20": 0.05438358649134131,
+                  "balanced_score": 0.06943631786922509
+                },
+                "parent_balanced_retention": 0.9779066457252007,
+                "exact_fusion_balanced_retention": 0.9737792965836914,
+                "storage": {
+                  "dimension": 288,
+                  "subvector_dim": 2,
+                  "subquantizers": 144,
+                  "nbits": 8,
+                  "code_bytes_per_item": 144,
+                  "raw_codes_bytes": 2643408,
+                  "serialized_index_bytes": 2938406,
+                  "train_seconds": 2.6157105304300785,
+                  "add_seconds": 0.02468232437968254,
+                  "decode_seconds": 0.04367611184716225,
+                  "faiss_training_seed": 20363726,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.8610502994619067,
+                  "serialized_reduction_vs_exact_fp32": 0.8957877245964301
+                }
+              },
+              {
+                "subvector_dim": 4,
+                "metrics": {
+                  "recall@10": 0.07487704123186842,
+                  "recall@20": 0.11131537535687033,
+                  "ndcg@10": 0.04076379991372034,
+                  "ndcg@20": 0.05002279343494048,
+                  "balanced_score": 0.06420762529499026
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08065242351503592,
+                  "recall@20": 0.11836922943511172,
+                  "ndcg@10": 0.04477366474233058,
+                  "ndcg@20": 0.05438358649134131,
+                  "balanced_score": 0.06943631786922509
+                },
+                "parent_balanced_retention": 0.9246980148906737,
+                "exact_fusion_balanced_retention": 0.9207952378980049,
+                "storage": {
+                  "dimension": 288,
+                  "subvector_dim": 4,
+                  "subquantizers": 72,
+                  "nbits": 8,
+                  "code_bytes_per_item": 72,
+                  "raw_codes_bytes": 1321704,
+                  "serialized_index_bytes": 1616702,
+                  "train_seconds": 0.9709751531481743,
+                  "add_seconds": 0.013562474399805069,
+                  "decode_seconds": 0.019856031984090805,
+                  "faiss_training_seed": 20365726,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.9235502994619067,
+                  "serialized_reduction_vs_exact_fp32": 0.9426627245964301
+                }
+              }
+            ]
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+            "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz"
+          },
+          "dimensions": {
+            "teacher_dim": 192,
+            "exact_dim": 384,
+            "c2sif_dim": 288,
+            "num_users": 35598,
+            "num_items": 18357
+          },
+          "validation_parent_fp32": {
+            "exact": {
+              "recall@10": 0.08051342649629845,
+              "recall@20": 0.1200205477130421,
+              "ndcg@10": 0.044026007600623814,
+              "ndcg@20": 0.054078433168251,
+              "balanced_score": 0.06925710434191036
+            },
+            "c2sif": {
+              "recall@10": 0.0803907604289164,
+              "recall@20": 0.11951256037292934,
+              "ndcg@10": 0.043903942347182444,
+              "ndcg@20": 0.053864157682726635,
+              "balanced_score": 0.06904079281886089
+            }
+          },
+          "pq_candidates": {
+            "exact": [
+              {
+                "subvector_dim": 2,
+                "metrics": {
+                  "recall@10": 0.08043348959339008,
+                  "recall@20": 0.11962406788583582,
+                  "ndcg@10": 0.043908033188880036,
+                  "ndcg@20": 0.05389536824514298,
+                  "balanced_score": 0.06907767730863609
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08051342649629845,
+                  "recall@20": 0.1200205477130421,
+                  "ndcg@10": 0.044026007600623814,
+                  "ndcg@20": 0.054078433168251,
+                  "balanced_score": 0.06925710434191036
+                },
+                "parent_balanced_retention": 0.9974092616926565,
+                "exact_fusion_balanced_retention": 0.9974092616926565,
+                "storage": {
+                  "dimension": 384,
+                  "subvector_dim": 2,
+                  "subquantizers": 192,
+                  "nbits": 8,
+                  "code_bytes_per_item": 192,
+                  "raw_codes_bytes": 3524544,
+                  "serialized_index_bytes": 3917846,
+                  "train_seconds": 3.2589184753596783,
+                  "add_seconds": 0.04056233540177345,
+                  "decode_seconds": 0.04815515875816345,
+                  "faiss_training_seed": 20264751,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.8610513161418896,
+                  "serialized_reduction_vs_exact_fp32": 0.8610513161418896
+                }
+              },
+              {
+                "subvector_dim": 4,
+                "metrics": {
+                  "recall@10": 0.07847188749760281,
+                  "recall@20": 0.11741155282568888,
+                  "ndcg@10": 0.04276088567883,
+                  "ndcg@20": 0.05266242964910011,
+                  "balanced_score": 0.06749057506706108
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08051342649629845,
+                  "recall@20": 0.1200205477130421,
+                  "ndcg@10": 0.044026007600623814,
+                  "ndcg@20": 0.054078433168251,
+                  "balanced_score": 0.06925710434191036
+                },
+                "parent_balanced_retention": 0.974493168727814,
+                "exact_fusion_balanced_retention": 0.974493168727814,
+                "storage": {
+                  "dimension": 384,
+                  "subvector_dim": 4,
+                  "subquantizers": 96,
+                  "nbits": 8,
+                  "code_bytes_per_item": 96,
+                  "raw_codes_bytes": 1762272,
+                  "serialized_index_bytes": 2155574,
+                  "train_seconds": 0.9872810542583466,
+                  "add_seconds": 0.020378082990646362,
+                  "decode_seconds": 0.0278947614133358,
+                  "faiss_training_seed": 20266751,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.9235513161418896,
+                  "serialized_reduction_vs_exact_fp32": 0.9235513161418896
+                }
+              }
+            ],
+            "c2sif": [
+              {
+                "subvector_dim": 2,
+                "metrics": {
+                  "recall@10": 0.0788509702437209,
+                  "recall@20": 0.11709252633597475,
+                  "ndcg@10": 0.04296521392362963,
+                  "ndcg@20": 0.05269489456523317,
+                  "balanced_score": 0.06761692772294803
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0803907604289164,
+                  "recall@20": 0.11951256037292934,
+                  "ndcg@10": 0.043903942347182444,
+                  "ndcg@20": 0.053864157682726635,
+                  "balanced_score": 0.06904079281886089
+                },
+                "parent_balanced_retention": 0.9793764666108544,
+                "exact_fusion_balanced_retention": 0.9763175686516569,
+                "storage": {
+                  "dimension": 288,
+                  "subvector_dim": 2,
+                  "subquantizers": 144,
+                  "nbits": 8,
+                  "code_bytes_per_item": 144,
+                  "raw_codes_bytes": 2643408,
+                  "serialized_index_bytes": 2938406,
+                  "train_seconds": 2.006820388138294,
+                  "add_seconds": 0.017202109098434448,
+                  "decode_seconds": 0.031264182180166245,
+                  "faiss_training_seed": 20364751,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.8610502994619067,
+                  "serialized_reduction_vs_exact_fp32": 0.8957877245964301
+                }
+              },
+              {
+                "subvector_dim": 4,
+                "metrics": {
+                  "recall@10": 0.07396360141525987,
+                  "recall@20": 0.11134232705877568,
+                  "ndcg@10": 0.039702380128160214,
+                  "ndcg@20": 0.049237701762833874,
+                  "balanced_score": 0.06334293243719531
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0803907604289164,
+                  "recall@20": 0.11951256037292934,
+                  "ndcg@10": 0.043903942347182444,
+                  "ndcg@20": 0.053864157682726635,
+                  "balanced_score": 0.06904079281886089
+                },
+                "parent_balanced_retention": 0.9174711044148235,
+                "exact_fusion_balanced_retention": 0.9146055561965484,
+                "storage": {
+                  "dimension": 288,
+                  "subvector_dim": 4,
+                  "subquantizers": 72,
+                  "nbits": 8,
+                  "code_bytes_per_item": 72,
+                  "raw_codes_bytes": 1321704,
+                  "serialized_index_bytes": 1616702,
+                  "train_seconds": 0.8514168485999107,
+                  "add_seconds": 0.014062374830245972,
+                  "decode_seconds": 0.019893117249011993,
+                  "faiss_training_seed": 20366751,
+                  "pq_niter": 25,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.9235502994619067,
+                  "serialized_reduction_vs_exact_fp32": 0.9426627245964301
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "aggregate": {
+        "exact": {
+          "candidates": {
+            "2": {
+              "subvector_dim": 2,
+              "code_bytes": 192,
+              "balanced_score": {
+                "mean": 0.06930947889770471,
+                "std": 0.0003323334535110587,
+                "median": 0.06907767730863609,
+                "min": 0.06907130441216029,
+                "max": 0.06977945497231774,
+                "values": [
+                  0.06977945497231774,
+                  0.06907130441216029,
+                  0.06907767730863609
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 0.994383971380913,
+                "std": 0.002860896801151957,
+                "median": 0.9951978707996227,
+                "min": 0.9905447816504596,
+                "max": 0.9974092616926565,
+                "values": [
+                  0.9951978707996227,
+                  0.9905447816504596,
+                  0.9974092616926565
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 0.994383971380913,
+                "std": 0.002860896801151957,
+                "median": 0.9951978707996227,
+                "min": 0.9905447816504596,
+                "max": 0.9974092616926565,
+                "values": [
+                  0.9951978707996227,
+                  0.9905447816504596,
+                  0.9974092616926565
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 3917846.0,
+                "std": 0.0,
+                "median": 3917846.0,
+                "min": 3917846.0,
+                "max": 3917846.0,
+                "values": [
+                  3917846.0,
+                  3917846.0,
+                  3917846.0
+                ]
+              },
+              "quality_floor_pass": false
+            },
+            "4": {
+              "subvector_dim": 4,
+              "code_bytes": 96,
+              "balanced_score": {
+                "mean": 0.06762314766944452,
+                "std": 0.00010356214223188685,
+                "median": 0.06763552613467107,
+                "min": 0.06749057506706108,
+                "max": 0.06774334180660141,
+                "values": [
+                  0.06774334180660141,
+                  0.06763552613467107,
+                  0.06749057506706108
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 0.9702021081173793,
+                "std": 0.0034070251895309085,
+                "median": 0.9699544266183971,
+                "min": 0.9661587290059266,
+                "max": 0.974493168727814,
+                "values": [
+                  0.9661587290059266,
+                  0.9699544266183971,
+                  0.974493168727814
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 0.9702021081173793,
+                "std": 0.0034070251895309085,
+                "median": 0.9699544266183971,
+                "min": 0.9661587290059266,
+                "max": 0.974493168727814,
+                "values": [
+                  0.9661587290059266,
+                  0.9699544266183971,
+                  0.974493168727814
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 2155574.0,
+                "std": 0.0,
+                "median": 2155574.0,
+                "min": 2155574.0,
+                "max": 2155574.0,
+                "values": [
+                  2155574.0,
+                  2155574.0,
+                  2155574.0
+                ]
+              },
+              "quality_floor_pass": false
+            }
+          }
+        },
+        "c2sif": {
+          "candidates": {
+            "2": {
+              "subvector_dim": 2,
+              "code_bytes": 144,
+              "balanced_score": {
+                "mean": 0.06775522765116357,
+                "std": 0.00011663958598408517,
+                "median": 0.06774651853153996,
+                "min": 0.06761692772294803,
+                "max": 0.06790223669900272,
+                "values": [
+                  0.06774651853153996,
+                  0.06790223669900272,
+                  0.06761692772294803
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 0.9753666405175813,
+                "std": 0.004670139963041098,
+                "median": 0.9779066457252007,
+                "min": 0.9688168092166887,
+                "max": 0.9793764666108544,
+                "values": [
+                  0.9688168092166887,
+                  0.9779066457252007,
+                  0.9793764666108544
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 0.9721003002806176,
+                "std": 0.004296134627247335,
+                "median": 0.9737792965836914,
+                "min": 0.9662040356065043,
+                "max": 0.9763175686516569,
+                "values": [
+                  0.9662040356065043,
+                  0.9737792965836914,
+                  0.9763175686516569
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 2938406.0,
+                "std": 0.0,
+                "median": 2938406.0,
+                "min": 2938406.0,
+                "max": 2938406.0,
+                "values": [
+                  2938406.0,
+                  2938406.0,
+                  2938406.0
+                ]
+              },
+              "quality_floor_pass": false
+            },
+            "4": {
+              "subvector_dim": 4,
+              "code_bytes": 72,
+              "balanced_score": {
+                "mean": 0.0638379649387524,
+                "std": 0.00036397075495782886,
+                "median": 0.06396333708407163,
+                "min": 0.06334293243719531,
+                "max": 0.06420762529499026,
+                "values": [
+                  0.06396333708407163,
+                  0.06420762529499026,
+                  0.06334293243719531
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 0.9189613703566197,
+                "std": 0.004209580906937334,
+                "median": 0.9174711044148235,
+                "min": 0.914714991764362,
+                "max": 0.9246980148906737,
+                "values": [
+                  0.914714991764362,
+                  0.9246980148906737,
+                  0.9174711044148235
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 0.9158829726172977,
+                "std": 0.003604361669550652,
+                "median": 0.9146055561965484,
+                "min": 0.9122481237573399,
+                "max": 0.9207952378980049,
+                "values": [
+                  0.9122481237573399,
+                  0.9207952378980049,
+                  0.9146055561965484
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 1616702.0,
+                "std": 0.0,
+                "median": 1616702.0,
+                "min": 1616702.0,
+                "max": 1616702.0,
+                "values": [
+                  1616702.0,
+                  1616702.0,
+                  1616702.0
+                ]
+              },
+              "quality_floor_pass": false
+            }
+          }
+        }
+      },
+      "recommendation": {
+        "exact": {
+          "subvector_dim": 2,
+          "code_bytes": 192,
+          "mean_parent_retention": 0.994383971380913,
+          "mean_exact_retention": 0.994383971380913,
+          "quality_floor": 0.995,
+          "quality_floor_met": false,
+          "selection_rule": "Minimum code bytes among candidates whose three-seed mean validation Balanced retention versus the corresponding FP32 parent is at least 0.9950; otherwise highest retention."
+        },
+        "c2sif": {
+          "subvector_dim": 2,
+          "code_bytes": 144,
+          "mean_parent_retention": 0.9753666405175813,
+          "mean_exact_retention": 0.9721003002806176,
+          "quality_floor": 0.995,
+          "quality_floor_met": false,
+          "selection_rule": "Minimum code bytes among candidates whose three-seed mean validation Balanced retention versus the corresponding FP32 parent is at least 0.9950; otherwise highest retention."
+        }
+      }
+    }
+  }
+}

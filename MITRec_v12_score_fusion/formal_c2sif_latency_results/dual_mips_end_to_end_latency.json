@@ -1,0 +1,2764 @@
+{
+  "artifact_type": "c2sif_real_dual_mips_benchmark",
+  "status": "BENCHMARK_EXECUTED",
+  "protocol": {
+    "datasets": [
+      "sports",
+      "baby",
+      "clothing"
+    ],
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "candidate_depths": [
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "candidate_selection_threshold": 0.995,
+    "candidate_selection_rule": "minimum L whose minimum Top-20 overlap across three seeds reaches threshold",
+    "scan_queries": 1024,
+    "batch_sizes": [
+      1,
+      64,
+      256,
+      1024
+    ],
+    "topk": 20,
+    "threads": 16,
+    "warmup": 10,
+    "repeats": 30,
+    "index_type": "Faiss IndexFlatIP",
+    "dual_mips_definition": "two independent teacher MIPS searches, candidate union, exact 0.5/0.5 fused rescoring, final Top-K",
+    "timed_scope": "search/fusion/end-to-end only; excludes index build, data loading, recommendation masks, labels, and model forward passes"
+  },
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.17",
+    "numpy": "1.24.2",
+    "faiss": "1.7.4",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+    "faiss_threads": 16,
+    "os_cpu_count": 128
+  },
+  "candidate_scan": {
+    "sports": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 35598,
+          "num_items": 18357,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.985107421875,
+              "exact_ranking_match_rate": 0.7578125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 35598,
+          "num_items": 18357,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.986669921875,
+              "exact_ranking_match_rate": 0.7744140625
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 35598,
+          "num_items": 18357,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9860839843749999,
+              "exact_ranking_match_rate": 0.767578125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9859537760416667,
+          "min_seed_overlap": 0.985107421875
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        }
+      }
+    },
+    "baby": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 19445,
+          "num_items": 7050,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9849609374999999,
+              "exact_ranking_match_rate": 0.7529296875
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 19445,
+          "num_items": 7050,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9848144531249999,
+              "exact_ranking_match_rate": 0.751953125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 19445,
+          "num_items": 7050,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9873046875,
+              "exact_ranking_match_rate": 0.775390625
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9856933593749999,
+          "min_seed_overlap": 0.9848144531249999
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        }
+      }
+    },
+    "clothing": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 39387,
+          "num_items": 23033,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.982861328125,
+              "exact_ranking_match_rate": 0.72265625
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 39387,
+          "num_items": 23033,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9841796875,
+              "exact_ranking_match_rate": 0.755859375
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 39387,
+          "num_items": 23033,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.981884765625,
+              "exact_ranking_match_rate": 0.7158203125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9829752604166666,
+          "min_seed_overlap": 0.981884765625
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        }
+      }
+    }
+  },
+  "selection": {
+    "sports": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    },
+    "baby": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    },
+    "clothing": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    }
+  },
+  "results": {
+    "sports": {
+      "selected_candidate_depth": 50,
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 35598,
+            "num_items": 18357,
+            "teacher_dim": 192,
+            "exact_dim": 384
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 28196442,
+            "exact_single_serialized_bytes": 28196397
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 1.121215708553791,
+                "p50_ms": 1.089225523173809,
+                "p95_ms": 1.206428091973066,
+                "std_ms": 0.13201950174821875,
+                "min_ms": 1.0686758905649185,
+                "max_ms": 1.8088184297084808,
+                "queries_per_second": 891.88903827423
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 1.1188535019755363,
+                "p50_ms": 1.1178376153111458,
+                "p95_ms": 1.131151057779789,
+                "std_ms": 0.006182238156701425,
+                "min_ms": 1.1084340512752533,
+                "max_ms": 1.133054494857788,
+                "queries_per_second": 893.7720606266332
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 1.1280724157889683,
+                "p50_ms": 1.1145500466227531,
+                "p95_ms": 1.1842306703329086,
+                "std_ms": 0.029611641582555727,
+                "min_ms": 1.0931044816970825,
+                "max_ms": 1.2065321207046509,
+                "queries_per_second": 886.4679128782747
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.0344742089509964,
+                "p50_ms": 0.033974647521972656,
+                "p95_ms": 0.036245770752429955,
+                "std_ms": 0.0014558786389250193,
+                "min_ms": 0.033663585782051086,
+                "max_ms": 0.041482970118522644,
+                "queries_per_second": 29007.192055413274
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 1.273229531943798,
+                "p50_ms": 1.1947071179747581,
+                "p95_ms": 1.8066063523292515,
+                "std_ms": 0.25853998385652033,
+                "min_ms": 1.1833589524030685,
+                "max_ms": 2.245798707008362,
+                "queries_per_second": 785.4043398391275
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1379769824160921
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 42.8700165823102,
+                "p50_ms": 42.53537580370903,
+                "p95_ms": 45.301945600658655,
+                "std_ms": 1.2121487223213132,
+                "min_ms": 41.33741930127144,
+                "max_ms": 45.52714340388775,
+                "queries_per_second": 1492.8848902383872
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 42.93034082899491,
+                "p50_ms": 42.689195834100246,
+                "p95_ms": 45.11750191450119,
+                "std_ms": 1.4415066927938531,
+                "min_ms": 41.2477795034647,
+                "max_ms": 48.41547645628452,
+                "queries_per_second": 1490.7871394483495
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 42.437702851990856,
+                "p50_ms": 42.65634901821613,
+                "p95_ms": 44.131269212812185,
+                "std_ms": 1.094438506953733,
+                "min_ms": 40.61884619295597,
+                "max_ms": 44.54388841986656,
+                "queries_per_second": 1508.092938564831
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.3752840235829353,
+                "p50_ms": 2.373551018536091,
+                "p95_ms": 2.389273140579462,
+                "std_ms": 0.008529460011524648,
+                "min_ms": 2.363162115216255,
+                "max_ms": 2.398865297436714,
+                "queries_per_second": 26944.146200866064
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 45.16256432980299,
+                "p50_ms": 44.70587335526943,
+                "p95_ms": 47.99362160265446,
+                "std_ms": 1.6103153326026127,
+                "min_ms": 43.34015212953091,
+                "max_ms": 48.82337898015976,
+                "queries_per_second": 1417.1028804439718
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.051996407615298
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 155.37421063830456,
+                "p50_ms": 154.82484735548496,
+                "p95_ms": 158.44397470355034,
+                "std_ms": 1.9936091507179934,
+                "min_ms": 152.96924859285355,
+                "max_ms": 163.5681837797165,
+                "queries_per_second": 1647.635080161032
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 160.74628022809824,
+                "p50_ms": 157.5548006221652,
+                "p95_ms": 169.1723602823913,
+                "std_ms": 6.189085402680381,
+                "min_ms": 153.86253781616688,
+                "max_ms": 171.28566466271877,
+                "queries_per_second": 1592.57184450388
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 159.64585741360983,
+                "p50_ms": 157.15016331523657,
+                "p95_ms": 169.14069671183825,
+                "std_ms": 5.000831390567988,
+                "min_ms": 154.93952855467796,
+                "max_ms": 172.30030708014965,
+                "queries_per_second": 1603.5492818129082
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 10.014784274001917,
+                "p50_ms": 9.68992244452238,
+                "p95_ms": 12.1317721903324,
+                "std_ms": 1.1613490714206387,
+                "min_ms": 9.58908535540104,
+                "max_ms": 14.687936753034592,
+                "queries_per_second": 25562.208131089592
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 163.71563337743282,
+                "p50_ms": 162.84214705228806,
+                "p95_ms": 168.07569414377213,
+                "std_ms": 2.204730625454383,
+                "min_ms": 161.96387819945812,
+                "max_ms": 171.9775926321745,
+                "queries_per_second": 1563.686953522717
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0184722977422624
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 606.0108371699849,
+                "p50_ms": 603.0391128733754,
+                "p95_ms": 621.270031388849,
+                "std_ms": 7.896093372599916,
+                "min_ms": 601.6493290662766,
+                "max_ms": 640.3462737798691,
+                "queries_per_second": 1689.7387590987419
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 607.1542045722405,
+                "p50_ms": 606.2879208475351,
+                "p95_ms": 610.7234531082213,
+                "std_ms": 2.246064273618593,
+                "min_ms": 603.6217231303453,
+                "max_ms": 611.6929519921541,
+                "queries_per_second": 1686.5567137453008
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 604.8307042568922,
+                "p50_ms": 603.8940027356148,
+                "p95_ms": 616.9983186759055,
+                "std_ms": 5.793648499156602,
+                "min_ms": 599.1380959749222,
+                "max_ms": 625.2041887491941,
+                "queries_per_second": 1693.0357417256255
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 37.766483053565025,
+                "p50_ms": 37.604229524731636,
+                "p95_ms": 38.63356243818998,
+                "std_ms": 0.48641776989971147,
+                "min_ms": 37.18189522624016,
+                "max_ms": 39.52515684068203,
+                "queries_per_second": 27113.988838929974
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 664.1476027667522,
+                "p50_ms": 656.5900361165404,
+                "p95_ms": 694.2003869451582,
+                "std_ms": 15.729319195111392,
+                "min_ms": 650.298647582531,
+                "max_ms": 714.4597060978413,
+                "queries_per_second": 1541.825937087102
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0938697249649543
+              }
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 35598,
+            "num_items": 18357,
+            "teacher_dim": 192,
+            "exact_dim": 384
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 28196442,
+            "exact_single_serialized_bytes": 28196397
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 1.0780284802118938,
+                "p50_ms": 1.0756859555840492,
+                "p95_ms": 1.0985754430294037,
+                "std_ms": 0.009308675207269565,
+                "min_ms": 1.0642781853675842,
+                "max_ms": 1.1032670736312866,
+                "queries_per_second": 927.6192775569743
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 1.096925511956215,
+                "p50_ms": 1.0959263890981674,
+                "p95_ms": 1.1067431420087814,
+                "std_ms": 0.0054348501255982165,
+                "min_ms": 1.0874122381210327,
+                "max_ms": 1.110665500164032,
+                "queries_per_second": 911.6389299913704
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 1.0626394301652908,
+                "p50_ms": 1.063525676727295,
+                "p95_ms": 1.0731485672295094,
+                "std_ms": 0.007655683406458328,
+                "min_ms": 1.0438524186611176,
+                "max_ms": 1.0741371661424637,
+                "queries_per_second": 941.0529777202532
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.03352786103884379,
+                "p50_ms": 0.033309683203697205,
+                "p95_ms": 0.03469344228506088,
+                "std_ms": 0.0005188857648726012,
+                "min_ms": 0.03306567668914795,
+                "max_ms": 0.035176053643226624,
+                "queries_per_second": 29825.940844882633
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 1.2034935876727104,
+                "p50_ms": 1.1526495218276978,
+                "p95_ms": 1.1961890384554863,
+                "std_ms": 0.2637735157150398,
+                "min_ms": 1.1386983096599579,
+                "max_ms": 2.622269093990326,
+                "queries_per_second": 830.9142734476701
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0971516065174254
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 42.62784340729316,
+                "p50_ms": 41.85820184648037,
+                "p95_ms": 46.85811856761574,
+                "std_ms": 1.9630874025389775,
+                "min_ms": 40.950823575258255,
+                "max_ms": 48.23903925716877,
+                "queries_per_second": 1501.366123275434
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 43.18498683472475,
+                "p50_ms": 42.12157428264618,
+                "p95_ms": 45.723164919763796,
+                "std_ms": 4.267079989942773,
+                "min_ms": 40.98923318088055,
+                "max_ms": 64.91958722472191,
+                "queries_per_second": 1481.9965152458503
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 41.58206470310688,
+                "p50_ms": 40.8843494951725,
+                "p95_ms": 43.71505780145526,
+                "std_ms": 1.2004704619352682,
+                "min_ms": 40.352609008550644,
+                "max_ms": 44.743068516254425,
+                "queries_per_second": 1539.1251121596692
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.370455302298069,
+                "p50_ms": 2.3690415546298027,
+                "p95_ms": 2.386914659291506,
+                "std_ms": 0.009606717652258285,
+                "min_ms": 2.3523513227701187,
+                "max_ms": 2.3892391473054886,
+                "queries_per_second": 26999.03260692339
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 45.11115321268638,
+                "p50_ms": 44.65356934815645,
+                "p95_ms": 47.49401826411486,
+                "std_ms": 1.763100178841714,
+                "min_ms": 43.31997223198414,
+                "max_ms": 51.660142838954926,
+                "queries_per_second": 1418.7178877529027
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0446026853112949
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 159.22674654672542,
+                "p50_ms": 157.1603724732995,
+                "p95_ms": 170.1926426962018,
+                "std_ms": 7.049678985288809,
+                "min_ms": 154.17899936437607,
+                "max_ms": 188.65495175123215,
+                "queries_per_second": 1607.7700860695302
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 160.79538650810719,
+                "p50_ms": 156.57847747206688,
+                "p95_ms": 184.73710017278788,
+                "std_ms": 10.89438112731546,
+                "min_ms": 154.72022630274296,
+                "max_ms": 202.8649915009737,
+                "queries_per_second": 1592.0854793125093
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 156.83162547647953,
+                "p50_ms": 154.51140329241753,
+                "p95_ms": 174.58847640082237,
+                "std_ms": 7.682703003644206,
+                "min_ms": 153.05077657103539,
+                "max_ms": 187.24660761654377,
+                "queries_per_second": 1632.3238327871125
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 9.77520061035951,
+                "p50_ms": 9.518438950181007,
+                "p95_ms": 11.007619742304081,
+                "std_ms": 0.9217962716417746,
+                "min_ms": 9.480422362685204,
+                "max_ms": 14.129865914583206,
+                "queries_per_second": 26188.72084616838
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 162.64344435185194,
+                "p50_ms": 162.61320188641548,
+                "p95_ms": 163.6536174453795,
+                "std_ms": 0.5275962639321466,
+                "min_ms": 161.8625372648239,
+                "max_ms": 164.11352157592773,
+                "queries_per_second": 1573.995195565256
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0114932267888892
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 608.2329237212738,
+                "p50_ms": 611.3254372030497,
+                "p95_ms": 614.8913884535432,
+                "std_ms": 6.296832104456104,
+                "min_ms": 597.0419645309448,
+                "max_ms": 618.4265203773975,
+                "queries_per_second": 1683.5655553385561
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 607.6460729042689,
+                "p50_ms": 605.0582220777869,
+                "p95_ms": 620.6464727409184,
+                "std_ms": 7.342071264442689,
+                "min_ms": 602.0364034920931,
+                "max_ms": 635.8192097395658,
+                "queries_per_second": 1685.191504827392
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 603.450897273918,
+                "p50_ms": 602.4714419618249,
+                "p95_ms": 607.9455800354481,
+                "std_ms": 5.438085852173584,
+                "min_ms": 590.9050349146128,
+                "max_ms": 627.6034768670797,
+                "queries_per_second": 1696.9069142591509
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 37.52104161928097,
+                "p50_ms": 37.34106384217739,
+                "p95_ms": 37.890675477683544,
+                "std_ms": 0.6806957788940896,
+                "min_ms": 37.1670238673687,
+                "max_ms": 41.02844186127186,
+                "queries_per_second": 27291.353219623736
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 662.8143761307001,
+                "p50_ms": 655.557744204998,
+                "p95_ms": 694.8389495722948,
+                "std_ms": 16.454461981980373,
+                "min_ms": 644.1211644560099,
+                "max_ms": 711.3776430487633,
+                "queries_per_second": 1544.9272630110813
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0907901913407456
+              }
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 35598,
+            "num_items": 18357,
+            "teacher_dim": 192,
+            "exact_dim": 384
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 28196442,
+            "exact_single_serialized_bytes": 28196397
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 0.9949461867411932,
+                "p50_ms": 0.9964499622583389,
+                "p95_ms": 1.0058438405394554,
+                "std_ms": 0.007857737326176515,
+                "min_ms": 0.9793583303689957,
+                "max_ms": 1.0066702961921692,
+                "queries_per_second": 1005.0794840225076
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 1.0248115907112758,
+                "p50_ms": 1.0233782231807709,
+                "p95_ms": 1.0348576121032238,
+                "std_ms": 0.007065051759592701,
+                "min_ms": 1.0062027722597122,
+                "max_ms": 1.0422710329294205,
+                "queries_per_second": 975.7891197404831
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 0.9850564723213514,
+                "p50_ms": 0.9833946824073792,
+                "p95_ms": 1.0018844157457352,
+                "std_ms": 0.009464537666261418,
+                "min_ms": 0.9713508188724518,
+                "max_ms": 1.0103639215230942,
+                "queries_per_second": 1015.1702243460551
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.03317793210347494,
+                "p50_ms": 0.03296229988336563,
+                "p95_ms": 0.034172553569078445,
+                "std_ms": 0.0005019720818458909,
+                "min_ms": 0.032648444175720215,
+                "max_ms": 0.03452971577644348,
+                "queries_per_second": 30140.516198574765
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 1.1047678689161937,
+                "p50_ms": 1.0927515104413033,
+                "p95_ms": 1.1215443722903728,
+                "std_ms": 0.06288717322655087,
+                "min_ms": 1.0822545737028122,
+                "max_ms": 1.4397315680980682,
+                "queries_per_second": 905.167527166613
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.078020466327302
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 41.97904343406359,
+                "p50_ms": 41.43710806965828,
+                "p95_ms": 43.90959469601512,
+                "std_ms": 1.1151438185040488,
+                "min_ms": 40.830280631780624,
+                "max_ms": 45.01727223396301,
+                "queries_per_second": 1524.5702322999496
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 42.20802430063486,
+                "p50_ms": 41.72290023416281,
+                "p95_ms": 44.466991908848286,
+                "std_ms": 1.247002729980943,
+                "min_ms": 40.92012345790863,
+                "max_ms": 45.99693790078163,
+                "queries_per_second": 1516.299354457995
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 41.84763773034016,
+                "p50_ms": 42.00394358485937,
+                "p95_ms": 43.23844024911523,
+                "std_ms": 0.8830288103530769,
+                "min_ms": 40.62192887067795,
+                "max_ms": 43.50333660840988,
+                "queries_per_second": 1529.3575329725013
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.3904391874869666,
+                "p50_ms": 2.338745631277561,
+                "p95_ms": 2.359426114708185,
+                "std_ms": 0.27549266878318707,
+                "min_ms": 2.3269467055797577,
+                "max_ms": 3.873201087117195,
+                "queries_per_second": 26773.322799850117
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 44.72097052882115,
+                "p50_ms": 44.350434094667435,
+                "p95_ms": 46.48632975295186,
+                "std_ms": 1.0065037792753768,
+                "min_ms": 43.428363278508186,
+                "max_ms": 47.16130159795284,
+                "queries_per_second": 1431.0959543857434
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0595371678685395
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 158.52490117152533,
+                "p50_ms": 155.6764431297779,
+                "p95_ms": 169.49159409850836,
+                "std_ms": 6.233518696348902,
+                "min_ms": 152.37461403012276,
+                "max_ms": 169.9760966002941,
+                "queries_per_second": 1614.8882485219517
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 154.15566532562175,
+                "p50_ms": 153.8102999329567,
+                "p95_ms": 156.0664415359497,
+                "std_ms": 1.1021028181524266,
+                "min_ms": 152.79359184205532,
+                "max_ms": 157.6415728777647,
+                "queries_per_second": 1660.6590452530777
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 153.34536377340555,
+                "p50_ms": 153.35226710885763,
+                "p95_ms": 155.4919445887208,
+                "std_ms": 1.5806737530228072,
+                "min_ms": 150.96844360232353,
+                "max_ms": 157.67573192715645,
+                "queries_per_second": 1669.434234596649
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 9.54256672412157,
+                "p50_ms": 9.54357534646988,
+                "p95_ms": 9.566515497863293,
+                "std_ms": 0.01543691432378231,
+                "min_ms": 9.510545060038567,
+                "max_ms": 9.581869468092918,
+                "queries_per_second": 26827.163739173724
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 162.70938850939274,
+                "p50_ms": 162.4763123691082,
+                "p95_ms": 164.4301108084619,
+                "std_ms": 0.9585051659496002,
+                "min_ms": 161.8967354297638,
+                "max_ms": 166.77620634436607,
+                "queries_per_second": 1573.3572742498623
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0554875694364072
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 608.256123525401,
+                "p50_ms": 608.4154769778252,
+                "p95_ms": 612.150980066508,
+                "std_ms": 2.151192347315012,
+                "min_ms": 604.1230279952288,
+                "max_ms": 612.85818554461,
+                "queries_per_second": 1683.5013416140928
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 605.8720229193568,
+                "p50_ms": 605.5058762431145,
+                "p95_ms": 609.2510689049959,
+                "std_ms": 2.751786690852476,
+                "min_ms": 602.3456566035748,
+                "max_ms": 616.627499461174,
+                "queries_per_second": 1690.1259032657085
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 605.8273203050097,
+                "p50_ms": 604.3956577777863,
+                "p95_ms": 613.1660883314908,
+                "std_ms": 3.913622458280986,
+                "min_ms": 602.0265650004148,
+                "max_ms": 617.7475303411484,
+                "queries_per_second": 1690.250613796118
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 38.82102674494187,
+                "p50_ms": 38.24617061764002,
+                "p95_ms": 41.4913528598845,
+                "std_ms": 1.34059711257813,
+                "min_ms": 37.94811852276325,
+                "max_ms": 43.92324574291706,
+                "queries_per_second": 26377.457936076375
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 661.5598633264502,
+                "p50_ms": 656.2425727024674,
+                "p95_ms": 682.1791652590036,
+                "std_ms": 23.19417491875841,
+                "min_ms": 648.104902356863,
+                "max_ms": 779.220636934042,
+                "queries_per_second": 1547.8569011897594
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.091913536688433
+              }
+            }
+          }
+        }
+      ]
+    },
+    "baby": {
+      "selected_candidate_depth": 50,
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 19445,
+            "num_items": 7050,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 14438490,
+            "exact_single_serialized_bytes": 14438445
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 0.5375361070036888,
+                "p50_ms": 0.536658801138401,
+                "p95_ms": 0.542842224240303,
+                "std_ms": 0.0022816451588687833,
+                "min_ms": 0.5352608859539032,
+                "max_ms": 0.5442779511213303,
+                "queries_per_second": 1860.3401464027374
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 0.5404504636923472,
+                "p50_ms": 0.5396232008934021,
+                "p95_ms": 0.5463285371661186,
+                "std_ms": 0.0022245417854130927,
+                "min_ms": 0.5388166755437851,
+                "max_ms": 0.5464479327201843,
+                "queries_per_second": 1850.3083393952875
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 0.596436175207297,
+                "p50_ms": 0.5255676805973053,
+                "p95_ms": 0.791600532829761,
+                "std_ms": 0.27163141728773865,
+                "min_ms": 0.5193781107664108,
+                "max_ms": 2.0099375396966934,
+                "queries_per_second": 1676.625331541033
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.033528233567873635,
+                "p50_ms": 0.0332854688167572,
+                "p95_ms": 0.03494890406727791,
+                "std_ms": 0.0006128752324973362,
+                "min_ms": 0.03300420939922333,
+                "max_ms": 0.035393983125686646,
+                "queries_per_second": 29825.609451676824
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 0.5907343700528145,
+                "p50_ms": 0.5894582718610764,
+                "p95_ms": 0.5991014651954174,
+                "std_ms": 0.0038273238732228127,
+                "min_ms": 0.5872920155525208,
+                "max_ms": 0.6026290357112885,
+                "queries_per_second": 1692.8082242964724
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0930407312761443
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 21.81558304776748,
+                "p50_ms": 21.080237813293934,
+                "p95_ms": 23.408195096999407,
+                "std_ms": 1.0677142030848086,
+                "min_ms": 20.75686678290367,
+                "max_ms": 24.17951263487339,
+                "queries_per_second": 2933.6827651988656
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 21.360521639386814,
+                "p50_ms": 20.927023142576218,
+                "p95_ms": 22.899007797241207,
+                "std_ms": 0.8159715415224138,
+                "min_ms": 20.80250158905983,
+                "max_ms": 23.90923723578453,
+                "queries_per_second": 2996.1815109416593
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 21.679277035097282,
+                "p50_ms": 21.220850758254528,
+                "p95_ms": 23.397964611649513,
+                "std_ms": 0.8521211242423452,
+                "min_ms": 21.12852782011032,
+                "max_ms": 24.451052770018578,
+                "queries_per_second": 2952.127965170994
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.5144057969252267,
+                "p50_ms": 2.4303048849105835,
+                "p95_ms": 2.451676782220602,
+                "std_ms": 0.4526512114411185,
+                "min_ms": 2.41168774664402,
+                "max_ms": 4.951290786266327,
+                "queries_per_second": 25453.32979993254
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 24.40369874238968,
+                "p50_ms": 24.025751277804375,
+                "p95_ms": 26.41629921272397,
+                "std_ms": 0.861671328073114,
+                "min_ms": 23.800957947969437,
+                "max_ms": 26.977596804499626,
+                "queries_per_second": 2622.5532725836683
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1424673589146592
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 79.02465996642907,
+                "p50_ms": 79.19878046959639,
+                "p95_ms": 80.78198963776231,
+                "std_ms": 1.1213918880174794,
+                "min_ms": 77.48261466622353,
+                "max_ms": 82.01513066887856,
+                "queries_per_second": 3239.495115939162
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 79.20861405630906,
+                "p50_ms": 78.67518719285727,
+                "p95_ms": 81.28963001072407,
+                "std_ms": 1.1728501517264835,
+                "min_ms": 77.91257835924625,
+                "max_ms": 83.14071036875248,
+                "queries_per_second": 3231.971712293952
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 81.87204195807378,
+                "p50_ms": 81.10934123396873,
+                "p95_ms": 87.28938838467,
+                "std_ms": 2.791683728410403,
+                "min_ms": 79.31867614388466,
+                "max_ms": 92.30812266469002,
+                "queries_per_second": 3126.8305257501233
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 10.036505137880644,
+                "p50_ms": 9.782440029084682,
+                "p95_ms": 11.699539981782427,
+                "std_ms": 0.8291742564702379,
+                "min_ms": 9.689873084425926,
+                "max_ms": 13.209821656346321,
+                "queries_per_second": 25506.886758198598
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 91.14975053817034,
+                "p50_ms": 91.22079983353615,
+                "p95_ms": 92.80661838129163,
+                "std_ms": 1.0853287700510519,
+                "min_ms": 89.36700038611889,
+                "max_ms": 93.14152598381042,
+                "queries_per_second": 2808.565009651849
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1507555286016289
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 310.13687035689753,
+                "p50_ms": 309.6277518197894,
+                "p95_ms": 314.03484186157584,
+                "std_ms": 1.7562303112735138,
+                "min_ms": 308.1632610410452,
+                "max_ms": 314.62485902011395,
+                "queries_per_second": 3301.7680188157155
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 309.5769405985872,
+                "p50_ms": 308.88651590794325,
+                "p95_ms": 312.2309737838805,
+                "std_ms": 1.3471366772175744,
+                "min_ms": 308.4245901554823,
+                "max_ms": 313.43912333250046,
+                "queries_per_second": 3307.739904722972
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 318.7668854991595,
+                "p50_ms": 318.08309629559517,
+                "p95_ms": 322.3595763556659,
+                "std_ms": 1.7083585332338904,
+                "min_ms": 317.02892668545246,
+                "max_ms": 324.055640026927,
+                "queries_per_second": 3212.378846681363
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 39.21496650824944,
+                "p50_ms": 39.00429978966713,
+                "p95_ms": 40.231603477150195,
+                "std_ms": 0.7525476901174631,
+                "min_ms": 38.89026865363121,
+                "max_ms": 42.734475806355476,
+                "queries_per_second": 26112.47926947959
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 363.352570310235,
+                "p50_ms": 361.55449878424406,
+                "p95_ms": 369.1109089180827,
+                "std_ms": 6.487107904468289,
+                "min_ms": 359.6234433352947,
+                "max_ms": 395.8886470645666,
+                "queries_per_second": 2818.1994120082754
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1737068323230702
+              }
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 19445,
+            "num_items": 7050,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 14438490,
+            "exact_single_serialized_bytes": 14438445
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 0.5396063749988874,
+                "p50_ms": 0.5406718701124191,
+                "p95_ms": 0.5435330793261528,
+                "std_ms": 0.002907124293667039,
+                "min_ms": 0.5348660051822662,
+                "max_ms": 0.545307993888855,
+                "queries_per_second": 1853.2027165210231
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 0.5418075248599052,
+                "p50_ms": 0.5412176251411438,
+                "p95_ms": 0.5473500117659569,
+                "std_ms": 0.002306285481114051,
+                "min_ms": 0.5396977066993713,
+                "max_ms": 0.548534095287323,
+                "queries_per_second": 1845.6738862358347
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 0.5206059664487839,
+                "p50_ms": 0.5194228142499924,
+                "p95_ms": 0.5254191346466541,
+                "std_ms": 0.0028227106380380425,
+                "min_ms": 0.5185995250940323,
+                "max_ms": 0.5306433886289597,
+                "queries_per_second": 1920.838531339379
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.03520206858714422,
+                "p50_ms": 0.035011209547519684,
+                "p95_ms": 0.036574434489011765,
+                "std_ms": 0.000606677656972853,
+                "min_ms": 0.03460235893726349,
+                "max_ms": 0.0369437038898468,
+                "queries_per_second": 28407.421499235406
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 0.5933872734506925,
+                "p50_ms": 0.5926275625824928,
+                "p95_ms": 0.6001151166856289,
+                "std_ms": 0.002937813131954611,
+                "min_ms": 0.5896203219890594,
+                "max_ms": 0.6021000444889069,
+                "queries_per_second": 1685.2400527310851
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0951993950326258
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 21.141099495192368,
+                "p50_ms": 20.941797643899918,
+                "p95_ms": 22.18109043315053,
+                "std_ms": 0.5524127145878965,
+                "min_ms": 20.865600556135178,
+                "max_ms": 23.4596598893404,
+                "queries_per_second": 3027.2786907111454
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 21.15835988273223,
+                "p50_ms": 21.062515676021576,
+                "p95_ms": 22.062656562775373,
+                "std_ms": 0.3522865191441646,
+                "min_ms": 20.94079554080963,
+                "max_ms": 22.43662066757679,
+                "queries_per_second": 3024.8091229524694
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 21.732976970573265,
+                "p50_ms": 21.42672147601843,
+                "p95_ms": 23.295624181628227,
+                "std_ms": 0.6248006308260783,
+                "min_ms": 21.37869782745838,
+                "max_ms": 23.299220949411392,
+                "queries_per_second": 2944.833562684801
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.413011652727922,
+                "p50_ms": 2.4129915982484818,
+                "p95_ms": 2.4214268662035465,
+                "std_ms": 0.0057713430934972255,
+                "min_ms": 2.404589205980301,
+                "max_ms": 2.431252971291542,
+                "queries_per_second": 26522.872331614177
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 24.261295174558956,
+                "p50_ms": 23.98264780640602,
+                "p95_ms": 25.720777548849583,
+                "std_ms": 0.5885510829440612,
+                "min_ms": 23.840831592679024,
+                "max_ms": 25.861116126179695,
+                "queries_per_second": 2637.946553946226
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1466529215413854
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 78.78421563655138,
+                "p50_ms": 78.38442549109459,
+                "p95_ms": 80.02400770783424,
+                "std_ms": 0.7856627512391805,
+                "min_ms": 78.12419906258583,
+                "max_ms": 80.91923594474792,
+                "queries_per_second": 3249.381845482645
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 78.57718306283157,
+                "p50_ms": 78.22308782488108,
+                "p95_ms": 80.04892244935036,
+                "std_ms": 0.8580355620012279,
+                "min_ms": 77.75498926639557,
+                "max_ms": 81.35432377457619,
+                "queries_per_second": 3257.943209739376
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 79.99810197701056,
+                "p50_ms": 79.6204237267375,
+                "p95_ms": 81.3750522211194,
+                "std_ms": 0.7396952156701014,
+                "min_ms": 79.11734469234943,
+                "max_ms": 81.57653175294399,
+                "queries_per_second": 3200.075922720866
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 9.77393388748169,
+                "p50_ms": 9.717012755572796,
+                "p95_ms": 9.901433810591698,
+                "std_ms": 0.2813122944771252,
+                "min_ms": 9.674347937107086,
+                "max_ms": 11.25309243798256,
+                "queries_per_second": 26192.11496078166
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 91.09165693322818,
+                "p50_ms": 90.48889297991991,
+                "p95_ms": 93.59139548614621,
+                "std_ms": 1.278755589070285,
+                "min_ms": 89.53655511140823,
+                "max_ms": 94.24508921802044,
+                "queries_per_second": 2810.3561689261246
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1592634576934355
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 314.3177492544055,
+                "p50_ms": 311.8345160037279,
+                "p95_ms": 331.77005583420384,
+                "std_ms": 8.905447051714525,
+                "min_ms": 310.11086143553257,
+                "max_ms": 348.99319522082806,
+                "queries_per_second": 3257.849747362454
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 315.4601875071724,
+                "p50_ms": 314.4578458741307,
+                "p95_ms": 317.3643578775227,
+                "std_ms": 6.451756254925631,
+                "min_ms": 310.3996943682432,
+                "max_ms": 348.77537190914154,
+                "queries_per_second": 3246.0514529324496
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 327.40630594392616,
+                "p50_ms": 324.8966597020626,
+                "p95_ms": 334.6671137958765,
+                "std_ms": 9.755562756525027,
+                "min_ms": 321.87467999756336,
+                "max_ms": 377.05179676413536,
+                "queries_per_second": 3127.6123318632026
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 40.51539202531179,
+                "p50_ms": 39.256636053323746,
+                "p95_ms": 44.38172299414873,
+                "std_ms": 2.058412759863152,
+                "min_ms": 39.02634046971798,
+                "max_ms": 46.94957099854946,
+                "queries_per_second": 25274.34510223327
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 368.8440326601267,
+                "p50_ms": 366.07302259653807,
+                "p95_ms": 383.4839602001011,
+                "std_ms": 9.55620559712412,
+                "min_ms": 361.07658594846725,
+                "max_ms": 411.5204829722643,
+                "queries_per_second": 2776.2412004197186
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1692253009002618
+              }
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 19445,
+            "num_items": 7050,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 14438490,
+            "exact_single_serialized_bytes": 14438445
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 0.5322311694423357,
+                "p50_ms": 0.5299374461174011,
+                "p95_ms": 0.5429915152490139,
+                "std_ms": 0.006406969893859698,
+                "min_ms": 0.525355339050293,
+                "max_ms": 0.550098717212677,
+                "queries_per_second": 1878.8828189972148
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 0.5371810868382454,
+                "p50_ms": 0.5329884588718414,
+                "p95_ms": 0.5520540289580822,
+                "std_ms": 0.00887149447596953,
+                "min_ms": 0.5294438451528549,
+                "max_ms": 0.5579106509685516,
+                "queries_per_second": 1861.5696354572465
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 0.5166145662466685,
+                "p50_ms": 0.5151107907295227,
+                "p95_ms": 0.5226638168096542,
+                "std_ms": 0.0036346027068689035,
+                "min_ms": 0.514371320605278,
+                "max_ms": 0.5307998508214951,
+                "queries_per_second": 1935.6790639204103
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.03590205063422521,
+                "p50_ms": 0.03531482070684433,
+                "p95_ms": 0.038137380033731454,
+                "std_ms": 0.0024108994874453282,
+                "min_ms": 0.03454834222793579,
+                "max_ms": 0.04792027175426483,
+                "queries_per_second": 27853.56218752324
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 0.5977615093191465,
+                "p50_ms": 0.5945060402154922,
+                "p95_ms": 0.6216575391590595,
+                "std_ms": 0.01256620532128679,
+                "min_ms": 0.5859322845935822,
+                "max_ms": 0.6295517086982727,
+                "queries_per_second": 1672.9079815443542
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1127746749936172
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 21.3994849473238,
+                "p50_ms": 20.886304788291454,
+                "p95_ms": 23.50655924528837,
+                "std_ms": 1.0443601826245037,
+                "min_ms": 20.800065249204636,
+                "max_ms": 25.038819760084152,
+                "queries_per_second": 2990.726186052613
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 21.314271291097004,
+                "p50_ms": 20.89886926114559,
+                "p95_ms": 22.78410978615284,
+                "std_ms": 0.6964916914210625,
+                "min_ms": 20.845908671617508,
+                "max_ms": 23.114360868930817,
+                "queries_per_second": 3002.6829970364915
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 21.65806374202172,
+                "p50_ms": 21.28460258245468,
+                "p95_ms": 23.24055880308151,
+                "std_ms": 0.7244290192120598,
+                "min_ms": 21.192442625761032,
+                "max_ms": 23.930031806230545,
+                "queries_per_second": 2955.0194681450216
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.4392700443665185,
+                "p50_ms": 2.4020783603191376,
+                "p95_ms": 2.421403769403696,
+                "std_ms": 0.19846239587993514,
+                "min_ms": 2.3772716522216797,
+                "max_ms": 3.506772220134735,
+                "queries_per_second": 26237.357420843036
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 24.338103954990704,
+                "p50_ms": 23.884831927716732,
+                "p95_ms": 25.95938825979829,
+                "std_ms": 0.7961159759123558,
+                "min_ms": 23.759325966238976,
+                "max_ms": 26.52292139828205,
+                "queries_per_second": 2629.6214412740374
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1418689207149557
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 80.71822486817837,
+                "p50_ms": 79.46719229221344,
+                "p95_ms": 85.50585554912686,
+                "std_ms": 2.950991205071365,
+                "min_ms": 77.68377661705017,
+                "max_ms": 88.7275617569685,
+                "queries_per_second": 3171.5266337692115
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 79.30636151383321,
+                "p50_ms": 78.84203270077705,
+                "p95_ms": 82.59348133578897,
+                "std_ms": 1.642597704364687,
+                "min_ms": 77.59662345051765,
+                "max_ms": 84.95651185512543,
+                "queries_per_second": 3227.9882106979094
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 79.99608150372903,
+                "p50_ms": 79.74681165069342,
+                "p95_ms": 81.28830073401332,
+                "std_ms": 0.6386415087920666,
+                "min_ms": 78.9906233549118,
+                "max_ms": 81.34081587195396,
+                "queries_per_second": 3200.1567475285215
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 9.693345117072264,
+                "p50_ms": 9.637683629989624,
+                "p95_ms": 9.921432845294474,
+                "std_ms": 0.24533047589496318,
+                "min_ms": 9.578714147210121,
+                "max_ms": 10.919906198978424,
+                "queries_per_second": 26409.871608628036
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 89.75516104449828,
+                "p50_ms": 89.34442047029734,
+                "p95_ms": 91.32457664236426,
+                "std_ms": 0.8675865870782881,
+                "min_ms": 88.69844861328602,
+                "max_ms": 91.42334014177322,
+                "queries_per_second": 2852.2036729796723
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1317523503942684
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 312.29521458347637,
+                "p50_ms": 312.0441157370806,
+                "p95_ms": 314.9131240323186,
+                "std_ms": 1.5467737277736615,
+                "min_ms": 309.7731415182352,
+                "max_ms": 316.92192144691944,
+                "queries_per_second": 3278.9487388263688
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 312.4023882051309,
+                "p50_ms": 312.70753126591444,
+                "p95_ms": 313.6197989806533,
+                "std_ms": 1.4308770151838908,
+                "min_ms": 308.4034286439419,
+                "max_ms": 317.0113041996956,
+                "queries_per_second": 3277.8238536627864
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 319.7765339165926,
+                "p50_ms": 319.56214364618063,
+                "p95_ms": 321.4523206464946,
+                "std_ms": 1.0935703960587673,
+                "min_ms": 318.3696176856756,
+                "max_ms": 324.40927624702454,
+                "queries_per_second": 3202.236222458682
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 38.91069659342369,
+                "p50_ms": 38.59108220785856,
+                "p95_ms": 40.64733553677797,
+                "std_ms": 0.9041715076362796,
+                "min_ms": 38.37837837636471,
+                "max_ms": 42.49788261950016,
+                "queries_per_second": 26316.670983810316
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 359.77818239480257,
+                "p50_ms": 359.6787294372916,
+                "p95_ms": 361.3917746581137,
+                "std_ms": 0.7894021242195768,
+                "min_ms": 358.68413746356964,
+                "max_ms": 361.72582767903805,
+                "queries_per_second": 2846.1981579425337
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1516499104307858
+              }
+            }
+          }
+        }
+      ]
+    },
+    "clothing": {
+      "selected_candidate_depth": 50,
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 39387,
+            "num_items": 23033,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 47171674,
+            "exact_single_serialized_bytes": 47171629
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 2.5294319416085878,
+                "p50_ms": 2.5078393518924713,
+                "p95_ms": 2.861559577286243,
+                "std_ms": 0.15364851254081976,
+                "min_ms": 2.385377883911133,
+                "max_ms": 3.0755195766687393,
+                "queries_per_second": 395.3456835703797
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 2.5019461289048195,
+                "p50_ms": 2.508692443370819,
+                "p95_ms": 2.5838072411715984,
+                "std_ms": 0.05430728454204899,
+                "min_ms": 2.4244189262390137,
+                "max_ms": 2.6080869138240814,
+                "queries_per_second": 399.6888615814168
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 2.5163665413856506,
+                "p50_ms": 2.515728585422039,
+                "p95_ms": 2.5398576632142067,
+                "std_ms": 0.012282025661026607,
+                "min_ms": 2.492101863026619,
+                "max_ms": 2.5446563959121704,
+                "queries_per_second": 397.3983851531203
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.034471663335959114,
+                "p50_ms": 0.03410596400499344,
+                "p95_ms": 0.03536641597747803,
+                "std_ms": 0.0014458309570007746,
+                "min_ms": 0.033443793654441833,
+                "max_ms": 0.041658058762550354,
+                "queries_per_second": 29009.33413784098
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 2.6939968888958297,
+                "p50_ms": 2.6669371873140335,
+                "p95_ms": 3.0986253172159186,
+                "std_ms": 0.186721853745416,
+                "min_ms": 2.457769587635994,
+                "max_ms": 3.2914765179157257,
+                "queries_per_second": 371.1956773676392
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0767605496266528
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 70.49324351052444,
+                "p50_ms": 70.42871974408627,
+                "p95_ms": 72.46390013024211,
+                "std_ms": 1.1314684780145101,
+                "min_ms": 69.10885497927666,
+                "max_ms": 72.78580218553543,
+                "queries_per_second": 907.8884274979486
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 70.17864882946014,
+                "p50_ms": 69.60869953036308,
+                "p95_ms": 71.8079337850213,
+                "std_ms": 0.9252324209501499,
+                "min_ms": 69.22497972846031,
+                "max_ms": 72.78107106685638,
+                "queries_per_second": 911.9582817207728
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 70.57718311746915,
+                "p50_ms": 69.88465134054422,
+                "p95_ms": 72.71217992529273,
+                "std_ms": 1.1493920486530884,
+                "min_ms": 69.57065686583519,
+                "max_ms": 73.84832017123699,
+                "queries_per_second": 906.8086479659859
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.556466683745384,
+                "p50_ms": 2.5495970621705055,
+                "p95_ms": 2.5773868896067142,
+                "std_ms": 0.05032858330277101,
+                "min_ms": 2.5250352919101715,
+                "max_ms": 2.8188955038785934,
+                "queries_per_second": 25034.552731286127
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 73.78133522967498,
+                "p50_ms": 73.20222724229097,
+                "p95_ms": 75.58762086555362,
+                "std_ms": 1.2874750481769524,
+                "min_ms": 72.6063884794712,
+                "max_ms": 78.74924503266811,
+                "queries_per_second": 867.4280534605871
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.05133593279873
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 262.25731633603573,
+                "p50_ms": 257.85628892481327,
+                "p95_ms": 286.80903017520905,
+                "std_ms": 10.23200603841967,
+                "min_ms": 254.9396399408579,
+                "max_ms": 292.3682276159525,
+                "queries_per_second": 976.1405461496522
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 260.67253338793915,
+                "p50_ms": 259.9646784365177,
+                "p95_ms": 267.2908876091242,
+                "std_ms": 3.926248215525021,
+                "min_ms": 255.46566769480705,
+                "max_ms": 276.93602070212364,
+                "queries_per_second": 982.0750835264051
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 261.4739902938406,
+                "p50_ms": 261.25797536224127,
+                "p95_ms": 264.89785062149167,
+                "std_ms": 1.8978443457874052,
+                "min_ms": 258.13412852585316,
+                "max_ms": 266.58651046454906,
+                "queries_per_second": 979.0648764426281
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 10.649709589779377,
+                "p50_ms": 10.326538234949112,
+                "p95_ms": 12.943107821047292,
+                "std_ms": 1.1920797099430618,
+                "min_ms": 10.294020175933838,
+                "max_ms": 15.197042375802994,
+                "queries_per_second": 24038.214173059285
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 282.50301852822304,
+                "p50_ms": 275.24297032505274,
+                "p95_ms": 315.1130286976695,
+                "std_ms": 14.24295787147748,
+                "min_ms": 270.3620996326208,
+                "max_ms": 321.99130952358246,
+                "queries_per_second": 906.185007628245
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0837467793654931
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 1009.2242311686277,
+                "p50_ms": 1008.3838887512684,
+                "p95_ms": 1016.304845456034,
+                "std_ms": 4.217170355305061,
+                "min_ms": 1002.2916235029697,
+                "max_ms": 1022.3196819424629,
+                "queries_per_second": 1014.6407194506842
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 1013.6578967173895,
+                "p50_ms": 1012.8096416592598,
+                "p95_ms": 1025.8046317845583,
+                "std_ms": 8.55625194649355,
+                "min_ms": 1001.1213272809982,
+                "max_ms": 1027.8147477656603,
+                "queries_per_second": 1010.2027551071246
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 1042.9434788723786,
+                "p50_ms": 1031.8232029676437,
+                "p95_ms": 1077.9148216359317,
+                "std_ms": 35.02026139468971,
+                "min_ms": 1017.6942236721516,
+                "max_ms": 1210.8041867613792,
+                "queries_per_second": 981.8365239764861
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 44.15813200175762,
+                "p50_ms": 42.54467971622944,
+                "p95_ms": 48.62131914123893,
+                "std_ms": 2.6448198966187695,
+                "min_ms": 41.608408093452454,
+                "max_ms": 51.602866500616074,
+                "queries_per_second": 23189.38672404081
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 1079.0466780463855,
+                "p50_ms": 1075.5144767463207,
+                "p95_ms": 1116.2617020308971,
+                "std_ms": 18.61519439651913,
+                "min_ms": 1062.988767400384,
+                "max_ms": 1146.7432789504528,
+                "queries_per_second": 948.9858231656415
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0645077412613762
+              }
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 39387,
+            "num_items": 23033,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 47171674,
+            "exact_single_serialized_bytes": 47171629
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 2.3278338834643364,
+                "p50_ms": 2.3272335529327393,
+                "p95_ms": 2.3494359105825424,
+                "std_ms": 0.014421047671847539,
+                "min_ms": 2.3040883243083954,
+                "max_ms": 2.368604764342308,
+                "queries_per_second": 429.58391795198753
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 2.444943847755591,
+                "p50_ms": 2.408181317150593,
+                "p95_ms": 2.5600493885576725,
+                "std_ms": 0.06781487126222553,
+                "min_ms": 2.3673269897699356,
+                "max_ms": 2.5845523923635483,
+                "queries_per_second": 409.0073483356192
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 2.5756890575091043,
+                "p50_ms": 2.5727208703756332,
+                "p95_ms": 2.603425458073616,
+                "std_ms": 0.018494666123273367,
+                "min_ms": 2.5380216538906097,
+                "max_ms": 2.615204080939293,
+                "queries_per_second": 388.24562191799635
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.035602226853370667,
+                "p50_ms": 0.035501085221767426,
+                "p95_ms": 0.036855414509773254,
+                "std_ms": 0.0006450716739709477,
+                "min_ms": 0.03481470048427582,
+                "max_ms": 0.036969780921936035,
+                "queries_per_second": 28088.13066998713
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 2.551918104290962,
+                "p50_ms": 2.4973340332508087,
+                "p95_ms": 2.742242719978094,
+                "std_ms": 0.0982736475562402,
+                "min_ms": 2.4653561413288116,
+                "max_ms": 2.7546491473913193,
+                "queries_per_second": 391.86210494707274
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0437532570057064
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 69.59356808414061,
+                "p50_ms": 69.29241120815277,
+                "p95_ms": 70.97954293712974,
+                "std_ms": 0.6582491603987399,
+                "min_ms": 68.93804296851158,
+                "max_ms": 71.13687694072723,
+                "queries_per_second": 919.6252148276427
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 70.01611770441134,
+                "p50_ms": 69.40487306565046,
+                "p95_ms": 71.8305878341198,
+                "std_ms": 1.7337033402924995,
+                "min_ms": 68.97501461207867,
+                "max_ms": 78.38401012122631,
+                "queries_per_second": 914.0752457911232
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 70.83120327442884,
+                "p50_ms": 70.18743641674519,
+                "p95_ms": 73.05280799046159,
+                "std_ms": 1.4978389791170315,
+                "min_ms": 69.32707689702511,
+                "max_ms": 75.6697729229927,
+                "queries_per_second": 903.5565829940515
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.565020943681399,
+                "p50_ms": 2.561659552156925,
+                "p95_ms": 2.5949565693736076,
+                "std_ms": 0.0161461951866881,
+                "min_ms": 2.539444714784622,
+                "max_ms": 2.6020314544439316,
+                "queries_per_second": 24951.06332665853
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 74.0213081240654,
+                "p50_ms": 73.39425012469292,
+                "p95_ms": 76.03051764890552,
+                "std_ms": 2.1024016113192006,
+                "min_ms": 72.84126617014408,
+                "max_ms": 84.45599488914013,
+                "queries_per_second": 864.6159007718571
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0572038346450865
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 254.95152591417232,
+                "p50_ms": 254.63340617716312,
+                "p95_ms": 256.90924832597375,
+                "std_ms": 0.7892370284949294,
+                "min_ms": 254.18885610997677,
+                "max_ms": 257.02880322933197,
+                "queries_per_second": 1004.1124448346336
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 258.4462707241376,
+                "p50_ms": 255.41716162115335,
+                "p95_ms": 266.6792565025389,
+                "std_ms": 11.416174435548193,
+                "min_ms": 254.26501780748367,
+                "max_ms": 317.57802329957485,
+                "queries_per_second": 990.5347029489594
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 257.8611339131991,
+                "p50_ms": 257.8095272183418,
+                "p95_ms": 259.62792271748185,
+                "std_ms": 1.106164350077856,
+                "min_ms": 256.40768371522427,
+                "max_ms": 261.0787618905306,
+                "queries_per_second": 992.7824178659447
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 10.66888819138209,
+                "p50_ms": 10.498285293579102,
+                "p95_ms": 11.352896504104134,
+                "std_ms": 0.7425851077339898,
+                "min_ms": 10.366184636950493,
+                "max_ms": 14.415601268410683,
+                "queries_per_second": 23995.002610186388
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 269.2463754986723,
+                "p50_ms": 268.78443732857704,
+                "p95_ms": 271.79938443005085,
+                "std_ms": 1.4759614423267682,
+                "min_ms": 267.6394674926996,
+                "max_ms": 273.64639192819595,
+                "queries_per_second": 950.8020285356167
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.041788588182271
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 1022.540731417636,
+                "p50_ms": 1017.2150274738669,
+                "p95_ms": 1067.6930175162852,
+                "std_ms": 19.590021885677114,
+                "min_ms": 1005.7027377188206,
+                "max_ms": 1089.7481366991997,
+                "queries_per_second": 1001.4271006890267
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 1006.3785993183652,
+                "p50_ms": 1004.2168758809566,
+                "p95_ms": 1041.4228581823409,
+                "std_ms": 14.32149868844394,
+                "min_ms": 994.2686259746552,
+                "max_ms": 1055.4780941456556,
+                "queries_per_second": 1017.5097132367183
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 1031.1609981581569,
+                "p50_ms": 1021.3113036006689,
+                "p95_ms": 1072.2401457838714,
+                "std_ms": 19.722490741449153,
+                "min_ms": 1015.9134827554226,
+                "max_ms": 1090.2065318077803,
+                "queries_per_second": 993.0554024338122
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 44.072273249427475,
+                "p50_ms": 43.847909197211266,
+                "p95_ms": 45.48586132004857,
+                "std_ms": 0.6217909402756655,
+                "min_ms": 43.488647788763046,
+                "max_ms": 45.92626169323921,
+                "queries_per_second": 23234.5627874619
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 1100.9173633530736,
+                "p50_ms": 1098.2262855395675,
+                "p95_ms": 1128.7003325298429,
+                "std_ms": 13.584966996578679,
+                "min_ms": 1076.8431965261698,
+                "max_ms": 1140.2709353715181,
+                "queries_per_second": 930.1333906490441
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0939395612135838
+              }
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 39387,
+            "num_items": 23033,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 47171674,
+            "exact_single_serialized_bytes": 47171629
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 2.434301314254602,
+                "p50_ms": 2.436530776321888,
+                "p95_ms": 2.458652760833502,
+                "std_ms": 0.01660174124289735,
+                "min_ms": 2.3983269929885864,
+                "max_ms": 2.4764202535152435,
+                "queries_per_second": 410.795489508334
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 2.5359016532699266,
+                "p50_ms": 2.4922266602516174,
+                "p95_ms": 2.735091745853424,
+                "std_ms": 0.09489274904948791,
+                "min_ms": 2.4497434496879578,
+                "max_ms": 2.809900790452957,
+                "queries_per_second": 394.3370590537479
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 2.591238357126713,
+                "p50_ms": 2.456759102642536,
+                "p95_ms": 2.802013512700796,
+                "std_ms": 0.5084478281504796,
+                "min_ms": 2.427922561764717,
+                "max_ms": 5.2702296525239944,
+                "queries_per_second": 385.9158680827985
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 0.034391507506370544,
+                "p50_ms": 0.03412459045648575,
+                "p95_ms": 0.03588451072573662,
+                "std_ms": 0.0006622240795279347,
+                "min_ms": 0.03369152545928955,
+                "max_ms": 0.036461278796195984,
+                "queries_per_second": 29076.94580747192
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 2.6598304510116577,
+                "p50_ms": 2.658843994140625,
+                "p95_ms": 2.686395589262247,
+                "std_ms": 0.016371560211008156,
+                "min_ms": 2.6287883520126343,
+                "max_ms": 2.6954542845487595,
+                "queries_per_second": 375.96381364069777
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.048869717633541
+              }
+            },
+            "64": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 71.18925185253222,
+                "p50_ms": 71.25112786889076,
+                "p95_ms": 73.34289969876409,
+                "std_ms": 1.1655430003768927,
+                "min_ms": 69.42819431424141,
+                "max_ms": 73.5432431101799,
+                "queries_per_second": 899.0121167809899
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 72.03130200505257,
+                "p50_ms": 70.9304977208376,
+                "p95_ms": 74.05506325885653,
+                "std_ms": 5.686208655288167,
+                "min_ms": 69.11938078701496,
+                "max_ms": 101.79795324802399,
+                "queries_per_second": 888.5026123158344
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 71.08744774013758,
+                "p50_ms": 71.02695945650339,
+                "p95_ms": 72.85723499953747,
+                "std_ms": 1.3019867127578737,
+                "min_ms": 69.54197399318218,
+                "max_ms": 75.98457857966423,
+                "queries_per_second": 900.2995892320405
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 2.5474141662319503,
+                "p50_ms": 2.5407280772924423,
+                "p95_ms": 2.593848016113043,
+                "std_ms": 0.02739691926471343,
+                "min_ms": 2.5020353496074677,
+                "max_ms": 2.652674913406372,
+                "queries_per_second": 25123.51577861666
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 75.13003299633662,
+                "p50_ms": 74.74235724657774,
+                "p95_ms": 77.39755921065807,
+                "std_ms": 2.6087538140758326,
+                "min_ms": 73.24635609984398,
+                "max_ms": 87.78293617069721,
+                "queries_per_second": 851.8564074518731
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0430192278221861
+              }
+            },
+            "256": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 257.0143361265461,
+                "p50_ms": 255.248817615211,
+                "p95_ms": 260.977069940418,
+                "std_ms": 6.123173992820853,
+                "min_ms": 253.64717282354832,
+                "max_ms": 287.88396529853344,
+                "queries_per_second": 996.0533869750883
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 255.320726086696,
+                "p50_ms": 254.4332267716527,
+                "p95_ms": 259.67184817418456,
+                "std_ms": 2.0409541185256046,
+                "min_ms": 253.47491912543774,
+                "max_ms": 260.4816686362028,
+                "queries_per_second": 1002.660473059572
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 258.1447582691908,
+                "p50_ms": 257.5905239209533,
+                "p95_ms": 261.2827779725194,
+                "std_ms": 2.730478928444919,
+                "min_ms": 256.29801116883755,
+                "max_ms": 271.39073610305786,
+                "queries_per_second": 991.6916450925792
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 10.328572057187557,
+                "p50_ms": 10.329781100153923,
+                "p95_ms": 10.377735830843449,
+                "std_ms": 0.026171755904716,
+                "min_ms": 10.26993803679943,
+                "max_ms": 10.385934263467789,
+                "queries_per_second": 24785.613982510968
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 273.93394634127617,
+                "p50_ms": 271.36021200567484,
+                "p95_ms": 282.00166998431087,
+                "std_ms": 11.456684730601957,
+                "min_ms": 268.80795881152153,
+                "max_ms": 332.8687157481909,
+                "queries_per_second": 934.5318585709949
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0729013290063256
+              }
+            },
+            "1024": {
+              "exact_single_search_only": {
+                "count": 30,
+                "mean_ms": 1003.7803653627634,
+                "p50_ms": 1002.8802258893847,
+                "p95_ms": 1012.5403757207096,
+                "std_ms": 4.123216316272899,
+                "min_ms": 999.0493562072515,
+                "max_ms": 1015.6654790043831,
+                "queries_per_second": 1020.1434849046177
+              },
+              "exact_single_concat_search": {
+                "count": 30,
+                "mean_ms": 1017.6246093586087,
+                "p50_ms": 1016.383851878345,
+                "p95_ms": 1031.366201955825,
+                "std_ms": 7.774257181120032,
+                "min_ms": 1005.1701907068491,
+                "max_ms": 1039.485478773713,
+                "queries_per_second": 1006.2649729406696
+              },
+              "dual_mips_search_only": {
+                "count": 30,
+                "mean_ms": 1031.6353977347414,
+                "p50_ms": 1026.8275458365679,
+                "p95_ms": 1063.8383141718805,
+                "std_ms": 12.442656387188638,
+                "min_ms": 1020.0845934450626,
+                "max_ms": 1071.28912396729,
+                "queries_per_second": 992.5987439443168
+              },
+              "dual_mips_fusion_only": {
+                "count": 30,
+                "mean_ms": 43.12359653413296,
+                "p50_ms": 42.25084185600281,
+                "p95_ms": 47.184203658252954,
+                "std_ms": 1.889004455368759,
+                "min_ms": 41.93373769521713,
+                "max_ms": 49.70426857471466,
+                "queries_per_second": 23745.700319533622
+              },
+              "dual_mips_end_to_end": {
+                "count": 30,
+                "mean_ms": 1082.2663269316156,
+                "p50_ms": 1076.8575463443995,
+                "p95_ms": 1105.9014642611146,
+                "std_ms": 13.960554852518994,
+                "min_ms": 1066.2189610302448,
+                "max_ms": 1116.9347614049911,
+                "queries_per_second": 946.1626722723518
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.0635221642426174
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

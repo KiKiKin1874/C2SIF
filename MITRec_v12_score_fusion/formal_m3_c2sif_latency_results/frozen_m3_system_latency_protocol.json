@@ -1,0 +1,57 @@
+{
+  "artifact_type": "m3_system_latency_freeze",
+  "status": "FROZEN_BEFORE_TIMING",
+  "teacher_count": 3,
+  "datasets": {
+    "sports": {
+      "candidate_depth": 50,
+      "exact_dimension": 576,
+      "c2sif_dimension": 288,
+      "fusion_weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      }
+    },
+    "baby": {
+      "candidate_depth": 20,
+      "exact_dimension": 768,
+      "c2sif_dimension": 384,
+      "fusion_weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      }
+    },
+    "clothing": {
+      "candidate_depth": 50,
+      "exact_dimension": 768,
+      "c2sif_dimension": 448,
+      "fusion_weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      }
+    }
+  },
+  "protocol": {
+    "batch_sizes": [
+      1,
+      64,
+      256,
+      1024
+    ],
+    "topk": 20,
+    "threads": 16,
+    "warmup": 10,
+    "repeats": 30,
+    "index_type": "Faiss IndexFlatIP",
+    "timed_scope": "search/query-transform/candidate-fusion only; index build, embedding load and offline factorization excluded"
+  },
+  "sources": {
+    "depth_preflight": "/root/MITRec_v12_score_fusion/formal_m3_c2sif_latency_results/m3_dual_mips_depth_preflight.json",
+    "depth_preflight_sha256": "45f201b0d7b88e5816378bd1dff8afe8f8442ed6d0fa1f9ecc0ce9dbdc4d8c2b",
+    "dimension_freeze": "/root/MITRec_v12_score_fusion/formal_m3_c2sif_pareto_results/frozen_m3_dimensions_before_final_test.json",
+    "dimension_freeze_sha256": "efefb5557d704ae3e7361b3d731fb06565f81044a943e14280e6ca9e544748fa"
+  }
+}

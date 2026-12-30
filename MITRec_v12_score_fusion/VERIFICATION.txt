@@ -1,0 +1,18 @@
+=== pytest ===
+....................                                                     [100%]
+20 passed in 14.55s
+=== py_compile ===
+py_compile: PASS
+=== python3.8 syntax parse ===
+racr_v12_core.py PASS
+build_racr_v12_user_lists.py PASS
+formal_racr_v12.py PASS
+racr_v12_closed_loop_analysis.py PASS
+diagnose_racr_v12.py PASS
+=== bash syntax ===
+bash -n: PASS
+=== entrypoint help ===
+build_racr_v12_user_lists.py --help: PASS
+formal_racr_v12.py --help: PASS
+diagnose_racr_v12.py --help: PASS
+racr_v12_closed_loop_analysis.py --help: PASS

@@ -1,0 +1,146 @@
+{
+  "artifact_type": "c2sif_scalar_quantization_frozen_manifest",
+  "datasets": {
+    "baby": {
+      "c2sif": {
+        "both_floors_met": true,
+        "code_bytes_per_item": 320,
+        "exact_quality_floor": 0.995,
+        "faiss_quantizer_type": "QT_8bit",
+        "metric": "inner_product",
+        "parent_quality_floor": 0.995,
+        "quantizer": "8bit",
+        "raw_code_reduction_vs_exact_fp32": 0.84375,
+        "representation": "c2sif",
+        "target_dimension": 320,
+        "validation_exact_fusion_balanced_retention": 0.9969833995002428,
+        "validation_parent_balanced_retention": 0.9995890758307845
+      },
+      "c2sif_dimension": 320,
+      "exact": {
+        "both_floors_met": true,
+        "code_bytes_per_item": 512,
+        "exact_quality_floor": 0.995,
+        "faiss_quantizer_type": "QT_8bit",
+        "metric": "inner_product",
+        "parent_quality_floor": 0.995,
+        "quantizer": "8bit",
+        "raw_code_reduction_vs_exact_fp32": 0.75,
+        "representation": "exact",
+        "target_dimension": 512,
+        "validation_exact_fusion_balanced_retention": 1.000115071437974,
+        "validation_parent_balanced_retention": 1.000115071437974
+      },
+      "exact_dimension": 512,
+      "teacher_dimension": 256,
+      "upstream_embedding_manifest": {
+        "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json",
+        "sha256": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac"
+      }
+    },
+    "clothing": {
+      "c2sif": {
+        "both_floors_met": true,
+        "code_bytes_per_item": 384,
+        "exact_quality_floor": 0.995,
+        "faiss_quantizer_type": "QT_8bit",
+        "metric": "inner_product",
+        "parent_quality_floor": 0.995,
+        "quantizer": "8bit",
+        "raw_code_reduction_vs_exact_fp32": 0.8125,
+        "representation": "c2sif",
+        "target_dimension": 384,
+        "validation_exact_fusion_balanced_retention": 0.9951062124108716,
+        "validation_parent_balanced_retention": 0.9998592880199734
+      },
+      "c2sif_dimension": 384,
+      "exact": {
+        "both_floors_met": true,
+        "code_bytes_per_item": 512,
+        "exact_quality_floor": 0.995,
+        "faiss_quantizer_type": "QT_8bit",
+        "metric": "inner_product",
+        "parent_quality_floor": 0.995,
+        "quantizer": "8bit",
+        "raw_code_reduction_vs_exact_fp32": 0.75,
+        "representation": "exact",
+        "target_dimension": 512,
+        "validation_exact_fusion_balanced_retention": 1.0003355153745093,
+        "validation_parent_balanced_retention": 1.0003355153745093
+      },
+      "exact_dimension": 512,
+      "teacher_dimension": 256,
+      "upstream_embedding_manifest": {
+        "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json",
+        "sha256": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac"
+      }
+    },
+    "sports": {
+      "c2sif": {
+        "both_floors_met": true,
+        "code_bytes_per_item": 288,
+        "exact_quality_floor": 0.995,
+        "faiss_quantizer_type": "QT_8bit",
+        "metric": "inner_product",
+        "parent_quality_floor": 0.995,
+        "quantizer": "8bit",
+        "raw_code_reduction_vs_exact_fp32": 0.8125,
+        "representation": "c2sif",
+        "target_dimension": 288,
+        "validation_exact_fusion_balanced_retention": 0.9969275538981288,
+        "validation_parent_balanced_retention": 1.0002757197273222
+      },
+      "c2sif_dimension": 288,
+      "exact": {
+        "both_floors_met": true,
+        "code_bytes_per_item": 384,
+        "exact_quality_floor": 0.995,
+        "faiss_quantizer_type": "QT_8bit",
+        "metric": "inner_product",
+        "parent_quality_floor": 0.995,
+        "quantizer": "8bit",
+        "raw_code_reduction_vs_exact_fp32": 0.75,
+        "representation": "exact",
+        "target_dimension": 384,
+        "validation_exact_fusion_balanced_retention": 0.9999131305943806,
+        "validation_parent_balanced_retention": 0.9999131305943806
+      },
+      "exact_dimension": 384,
+      "teacher_dimension": 192,
+      "upstream_embedding_manifest": {
+        "path": "/root/MITRec_v12_score_fusion/formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json",
+        "sha256": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50"
+      }
+    }
+  },
+  "freeze_script_sha256": "b84f6242a949d13e9309fd083c6394dd9568f21bacabac4eb32ae671529947d3",
+  "protocol_version": "c2sif-sq8-final-test-v1",
+  "quality_constraints": {
+    "exact_fusion_balanced_retention_floor": 0.995,
+    "parent_balanced_retention_floor": 0.995,
+    "selection_rule": "For each dataset and parent representation, select the minimum-code scalar quantizer that meets both three-seed mean validation Balanced retention floors. All datasets selected SQ8."
+  },
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "selection_split": "validation",
+  "status": "FROZEN_BEFORE_FINAL_TEST",
+  "test_execution": {
+    "executed": false,
+    "post_test_tuning_allowed": false,
+    "test_metrics_present": false
+  },
+  "test_targets_used_for_selection": false,
+  "validation_sources": {
+    "baby_clothing": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pq_results/baby_clothing_scalar_quantization_validation.json",
+      "sha256": "fd79ff1802fbaa8d3b382d290bc43fc65b1d9b2702c5dd4993f01fa172a76607"
+    },
+    "sports": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pq_results/sports_scalar_quantization_validation.json",
+      "sha256": "5eec04b4545966b0b8f84590a89113334de81ce8021db67f39b3dabf372bd76a"
+    }
+  }
+}

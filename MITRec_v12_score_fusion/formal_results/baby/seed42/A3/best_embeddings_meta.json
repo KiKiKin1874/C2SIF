@@ -1,0 +1,28 @@
+{
+  "dataset": "baby",
+  "seed": 42,
+  "method": "MITRec",
+  "best_epoch": 260,
+  "balanced_valid_score": 0.05821672890019816,
+  "tucker_scale": 0.8,
+  "memory_mode": "ztrg",
+  "valid_results": {
+    "precision@10": 0.007035227564926537,
+    "precision@20": 0.005392131653381137,
+    "recall@10": 0.06680080569126597,
+    "recall@20": 0.10174148085564903,
+    "ndcg@10": 0.03690903838094083,
+    "ndcg@20": 0.04579085077403747
+  },
+  "test_results": {
+    "precision@10": 0.0073849318590895425,
+    "precision@20": 0.005746978657752423,
+    "recall@10": 0.06692382258466086,
+    "recall@20": 0.10372173225477417,
+    "ndcg@10": 0.03659953542917201,
+    "ndcg@20": 0.04607539507573164
+  },
+  "evaluation_protocol": "validation_only_selection_test_once_after_training",
+  "embedding_path": "formal_results/baby/seed42/A3/best_embeddings.npz",
+  "test_evaluation_count": 1
+}

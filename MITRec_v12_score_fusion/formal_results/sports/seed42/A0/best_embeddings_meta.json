@@ -1,0 +1,28 @@
+{
+  "dataset": "sports",
+  "seed": 42,
+  "method": "MITRec",
+  "best_epoch": 300,
+  "balanced_valid_score": 0.06819856846794255,
+  "tucker_scale": 1.0,
+  "memory_mode": "replace",
+  "valid_results": {
+    "precision@10": 0.00836002022585536,
+    "precision@20": 0.0061239395471659975,
+    "recall@10": 0.07954564205683021,
+    "recall@20": 0.11582769694035147,
+    "ndcg@10": 0.04404380833441422,
+    "ndcg@20": 0.053307382426643984
+  },
+  "test_results": {
+    "precision@10": 0.009048261138266327,
+    "precision@20": 0.006587448733075413,
+    "recall@10": 0.08131046910964324,
+    "recall@20": 0.11805679291774013,
+    "ndcg@10": 0.0448823370082614,
+    "ndcg@20": 0.05436910834020907
+  },
+  "evaluation_protocol": "validation_only_selection_test_once_after_training",
+  "embedding_path": "formal_results/sports/seed42/A0/best_embeddings.npz",
+  "test_evaluation_count": 1
+}

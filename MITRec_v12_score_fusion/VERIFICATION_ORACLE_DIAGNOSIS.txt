@@ -1,0 +1,20 @@
+RACR-V1.3 Oracle & Rank-stage diagnosis verification
+=====================================================
+
+Unit tests:
+...                                                                      [100%]
+3 passed in 0.08s
+
+Python compilation:
+PASS: racr_v13_oracle_diagnostics_core.py
+PASS: diagnose_racr_v13_oracle_rank.py
+PASS: diagnose_racr_v13_test_oracle.py
+PASS: diagnose_racr_v13_stage_training.py
+
+Shell syntax:
+PASS: run_racr_v13_oracle_diagnosis_sports42.sh
+
+Scope:
+The full MITRec experiment was not run locally because this runtime does not
+contain the user's racr_v12_core.py, dataset, route-list files, or A0/A3
+embeddings. The new pure diagnostic logic is covered by unit tests.

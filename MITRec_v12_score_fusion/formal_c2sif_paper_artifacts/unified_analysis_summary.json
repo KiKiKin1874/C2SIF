@@ -1,0 +1,153 @@
+{
+  "protocol_audit": "PASS",
+  "dataset_summary": [
+    {
+      "dataset": "Sports",
+      "selected_dimension": 288,
+      "exact_dimension": 384,
+      "test_balanced_retention": 0.9954858292145415,
+      "storage_reduction": 0.25,
+      "score_error_reduction_vs_pca": 0.13169354574798017,
+      "top20_overlap_gain_vs_pca": 0.0028971354166665853,
+      "cpu1024_speedup_vs_dual": 3.465667946347809,
+      "cpu1024_speedup_vs_exact": 1.0921673693618066,
+      "cuda1024_speedup_vs_dual": 2.004110250313852,
+      "cuda1024_speedup_vs_exact": 1.1321760895493849
+    },
+    {
+      "dataset": "Baby",
+      "selected_dimension": 320,
+      "exact_dimension": 512,
+      "test_balanced_retention": 0.998624795994013,
+      "storage_reduction": 0.375,
+      "score_error_reduction_vs_pca": 0.2876523239413931,
+      "top20_overlap_gain_vs_pca": 0.006380208333333304,
+      "cpu1024_speedup_vs_dual": 1.6466557242288486,
+      "cpu1024_speedup_vs_exact": 1.3445641910803747,
+      "cuda1024_speedup_vs_dual": 1.8173406712975742,
+      "cuda1024_speedup_vs_exact": 1.247271917305979
+    },
+    {
+      "dataset": "Clothing",
+      "selected_dimension": 384,
+      "exact_dimension": 512,
+      "test_balanced_retention": 0.9950319809876236,
+      "storage_reduction": 0.25,
+      "score_error_reduction_vs_pca": 0.15712191939859224,
+      "top20_overlap_gain_vs_pca": 0.003157552083333348,
+      "cpu1024_speedup_vs_dual": 3.076006528844078,
+      "cpu1024_speedup_vs_exact": 1.1314526057607457,
+      "cuda1024_speedup_vs_dual": 1.7959390411589675,
+      "cuda1024_speedup_vs_exact": 1.125599111194584
+    }
+  ],
+  "statistics": {
+    "balanced_quality": {
+      "column": "balanced_delta_scoreopt_minus_pca",
+      "interpretation": "Higher than zero means Score-Optimal has higher Balanced.",
+      "values": [
+        -0.00013914832696712565,
+        0.00014173250143646732,
+        5.68636265883965e-05,
+        -2.17324351651782e-05,
+        -0.0001533062665591972,
+        0.00014353775051841738,
+        -7.993043628702623e-05,
+        0.00014707830659929644,
+        -6.083336627984992e-05
+      ],
+      "mean": 3.8068170982444924e-06,
+      "median": -2.17324351651782e-05,
+      "std": 0.0001149169755764292,
+      "bootstrap_95_ci_mean": [
+        -6.916639852714703e-05,
+        7.785316443474802e-05
+      ],
+      "sign_test": {
+        "n": 9,
+        "wins": 4,
+        "losses": 5,
+        "ties": 0,
+        "two_sided_p": 1.0
+      },
+      "wilcoxon_statistic": 22.0,
+      "wilcoxon_two_sided_p": 1.0
+    },
+    "score_fidelity": {
+      "column": "score_error_reduction_pca_minus_scoreopt",
+      "interpretation": "Higher than zero means Score-Optimal has lower score error.",
+      "values": [
+        0.005024781450629234,
+        0.0034036170691251755,
+        0.004329346120357513,
+        0.01284400001168251,
+        0.011822493746876717,
+        0.011653799563646317,
+        0.006453350186347961,
+        0.006937887519598007,
+        0.004744682461023331
+      ],
+      "mean": 0.007468217569920752,
+      "median": 0.006453350186347961,
+      "std": 0.0034391629318690858,
+      "bootstrap_95_ci_mean": [
+        0.0053457121054331464,
+        0.00980173116549849
+      ],
+      "sign_test": {
+        "n": 9,
+        "wins": 9,
+        "losses": 0,
+        "ties": 0,
+        "two_sided_p": 0.00390625
+      },
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_two_sided_p": 0.00390625
+    },
+    "top20_fidelity": {
+      "column": "top20_overlap_gain_scoreopt_minus_pca",
+      "interpretation": "Higher than zero means Score-Optimal has higher Top-20 overlap.",
+      "values": [
+        0.00439453125,
+        0.00244140625,
+        0.0018554687499999778,
+        0.006933593750000022,
+        0.007910156250000022,
+        0.004296874999999978,
+        0.003515625000000022,
+        0.003320312499999978,
+        0.0026367187499999334
+      ],
+      "mean": 0.00414496527777777,
+      "median": 0.003515625000000022,
+      "std": 0.001930265043433242,
+      "bootstrap_95_ci_mean": [
+        0.00298394097222221,
+        0.005479600694444444
+      ],
+      "sign_test": {
+        "n": 9,
+        "wins": 9,
+        "losses": 0,
+        "ties": 0,
+        "two_sided_p": 0.00390625
+      },
+      "wilcoxon_statistic": 0.0,
+      "wilcoxon_two_sided_p": 0.00390625
+    }
+  },
+  "input_artifact_hashes": {
+    "formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50",
+    "formal_c2sif_ablation_results/sports/c2sif_core_ablation_test_v2.json": "2a17ec49baff66792801c34533b8179f6a6cd5e65a9229eb30e7ee8c0ac792d3",
+    "formal_c2sif_pareto_results/sports/c2sif_dimension_quality_pareto_validation.json": "f01ecf9c8a7b721d42dfae4f27967c89d39c3c320f60df24cb0126c2fd370cbf",
+    "formal_c2sif_pareto_results/sports/c2sif_dimension_latency_pareto.json": "09ff5b15c85fe9be829bc32d71c3046a5063693fd96c7574172a8befb1a61272",
+    "formal_c2sif_efficiency_results/sports/c2sif_cpu_stability.json": "adda750293a06440fe67904494f3cdf8e79ecd23bdbcdccad77fa90c995d2185",
+    "formal_c2sif_cross_dataset_results/baby_clothing_frozen_final_test.json": "fced3499340ef7f2b34e45161d24ad96c7516b3c3a7c5f78b751a10530e42c34",
+    "formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac",
+    "formal_c2sif_pareto_results/baby/c2sif_dynamic_dimension_quality_pareto_validation.json": "1eda95e17573d2d7e6d81b306e3ffc55d8ce7e61b4660be8d14f527c26505da5",
+    "formal_c2sif_pareto_results/baby/c2sif_frozen_dimension_latency.json": "2e3686600293297a6cf2b7f5b051693870ad5f0a04752e579bc3a2d7b2b16f8e",
+    "formal_c2sif_pareto_results/clothing/c2sif_dynamic_dimension_quality_pareto_validation.json": "35057ce37c513004553a441283837d9263db5966bb9fc94600550d0ff90ed5d6",
+    "formal_c2sif_pareto_results/clothing/c2sif_frozen_dimension_latency.json": "92e5a1710883783f31afe6b5984ac6b9793584af291d56f0af6885d4f56ca5f8",
+    "formal_c2sif_cross_dataset_results/frozen_dimensions_before_final_test.json": "c7e0f4a709aef6c4b29b3b0e8a73dbbaeb6d6d950fce19c59e3f9f1bfec49000"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "artifact_type": "m3_c2sif_scalar_quantization_frozen_manifest",
+  "status": "FROZEN_BEFORE_QUANTIZED_FINAL_TEST",
+  "protocol_version": "m3-c2sif-scalar-final-v1",
+  "teacher_count": 3,
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "test_targets_used": false,
+  "protocol": {
+    "parent_balanced_retention_floor": 0.995,
+    "exact_fusion_balanced_retention_floor": 0.995,
+    "selection_rule": "Minimum-code scalar quantizer meeting both validation retention floors for each dataset and representation."
+  },
+  "datasets": {
+    "sports": {
+      "exact_dimension": 576,
+      "c2sif_dimension": 288,
+      "fusion_weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "exact": {
+        "quantizer": "8bit",
+        "code_bytes": 576,
+        "mean_parent_retention": 1.0000292958287753,
+        "mean_exact_retention": 1.0000292958287753,
+        "parent_floor": 0.995,
+        "exact_floor": 0.995,
+        "both_floors_met": true,
+        "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+      },
+      "c2sif": {
+        "quantizer": "8bit",
+        "code_bytes": 288,
+        "mean_parent_retention": 1.000126070885604,
+        "mean_exact_retention": 0.9960433229535781,
+        "parent_floor": 0.995,
+        "exact_floor": 0.995,
+        "both_floors_met": true,
+        "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+      }
+    },
+    "baby": {
+      "exact_dimension": 768,
+      "c2sif_dimension": 384,
+      "fusion_weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "exact": {
+        "quantizer": "8bit",
+        "code_bytes": 768,
+        "mean_parent_retention": 1.0003327837750795,
+        "mean_exact_retention": 1.0003327837750795,
+        "parent_floor": 0.995,
+        "exact_floor": 0.995,
+        "both_floors_met": true,
+        "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+      },
+      "c2sif": {
+        "quantizer": "8bit",
+        "code_bytes": 384,
+        "mean_parent_retention": 0.9993191577832423,
+        "mean_exact_retention": 0.996153970767956,
+        "parent_floor": 0.995,
+        "exact_floor": 0.995,
+        "both_floors_met": true,
+        "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+      }
+    },
+    "clothing": {
+      "exact_dimension": 768,
+      "c2sif_dimension": 448,
+      "fusion_weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "exact": {
+        "quantizer": "8bit",
+        "code_bytes": 768,
+        "mean_parent_retention": 0.9999924009528512,
+        "mean_exact_retention": 0.9999924009528512,
+        "parent_floor": 0.995,
+        "exact_floor": 0.995,
+        "both_floors_met": true,
+        "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+      },
+      "c2sif": {
+        "quantizer": "8bit",
+        "code_bytes": 448,
+        "mean_parent_retention": 0.9998915773385089,
+        "mean_exact_retention": 0.9956353609564104,
+        "parent_floor": 0.995,
+        "exact_floor": 0.995,
+        "both_floors_met": true,
+        "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+      }
+    }
+  },
+  "source_validation": "/root/MITRec_v12_score_fusion/formal_m3_c2sif_sq8_results/m3_scalar_quantization_validation.json",
+  "source_validation_sha256": "1fdfa04d753fd93a31e8e0697988eec5678988fc5589163aacd54d9c047a8f2a"
+}

@@ -1,0 +1,19 @@
+{
+  "dataset": "baby",
+  "seed": 2024,
+  "method": "MITRec",
+  "best_epoch": 180,
+  "balanced_valid_score": 0.05893686145219342,
+  "tucker_scale": 0.8,
+  "memory_mode": "ztrg",
+  "valid_results": {
+    "precision@10": 0.00719979429159148,
+    "precision@20": 0.005440987400359792,
+    "recall@10": 0.06812811470692673,
+    "recall@20": 0.10296924169513524,
+    "ndcg@10": 0.03728764708487698,
+    "ndcg@20": 0.04612635681103423
+  },
+  "test_results": null,
+  "embedding_path": "formal_m3_teachers/baby/seed2024/A4/best_embeddings.npz"
+}

@@ -1,0 +1,166 @@
+{
+  "dataset": "baby",
+  "seed": 999,
+  "method": "Complementarity-aware user-item residual dynamic gate V4 with complementarity supervision and validation calibration",
+  "evaluation_protocol": "A0/A3 fixed; gate trained on validation split with pairwise loss; test evaluated once",
+  "feature_names": [
+    "z0",
+    "z3",
+    "z3_minus_z0",
+    "abs_z3_minus_z0",
+    "max_z0_z3",
+    "min_z0_z3",
+    "rank0_percentile",
+    "rank3_percentile",
+    "rank3_minus_rank0",
+    "top0_flag",
+    "top3_flag",
+    "both_top_flag",
+    "item_popularity_norm",
+    "user_activity_norm",
+    "tail_flag",
+    "mid_flag",
+    "head_flag"
+  ],
+  "degree_thresholds_from_train": {
+    "median": 8.0,
+    "p90": 36.0
+  },
+  "complementarity_supervision": {
+    "rank_margin": 0.0,
+    "alpha_scale": 0.2,
+    "preference_beta": 5.0,
+    "negative_preference_weight": 0.0,
+    "alpha_is_A3_weight": true
+  },
+  "gate_meta": {
+    "best_dev_loss": 1.9639160633087158,
+    "input_dim": 17,
+    "hidden_dim": 64,
+    "dropout": 0.1,
+    "alpha_scale": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs_ran": 16,
+    "alpha_reg": 0.02,
+    "preference_beta": 5.0,
+    "negative_preference_weight": 0.0
+  },
+  "selected_gamma": 1.0,
+  "gamma_selection_table": [
+    {
+      "gamma": 0.0,
+      "dev_pairwise_loss": 1.9684807062149048,
+      "dev_margin": -1.5133709907531738,
+      "alpha_mean": 0.5,
+      "alpha_std": 0.0
+    },
+    {
+      "gamma": 0.25,
+      "dev_pairwise_loss": 1.9518321752548218,
+      "dev_margin": -1.4933528900146484,
+      "alpha_mean": 0.5188094973564148,
+      "alpha_std": 0.03679302707314491
+    },
+    {
+      "gamma": 0.5,
+      "dev_pairwise_loss": 1.9355199337005615,
+      "dev_margin": -1.473334789276123,
+      "alpha_mean": 0.5376190543174744,
+      "alpha_std": 0.07358606159687042
+    },
+    {
+      "gamma": 0.75,
+      "dev_pairwise_loss": 1.9195533990859985,
+      "dev_margin": -1.453316569328308,
+      "alpha_mean": 0.5564286708831787,
+      "alpha_std": 0.11037907749414444
+    },
+    {
+      "gamma": 1.0,
+      "dev_pairwise_loss": 1.90394127368927,
+      "dev_margin": -1.4332985877990723,
+      "alpha_mean": 0.5752381682395935,
+      "alpha_std": 0.14717210829257965
+    }
+  ],
+  "test_results": {
+    "A0": {
+      "users": 19445,
+      "recall@10": 0.06844569746986821,
+      "ndcg@10": 0.037001817077030666,
+      "recall@20": 0.10480237484865924,
+      "ndcg@20": 0.046369593544942564
+    },
+    "A3": {
+      "users": 19445,
+      "recall@10": 0.06809244225675186,
+      "ndcg@10": 0.03697315247691546,
+      "recall@20": 0.10386925679674457,
+      "ndcg@20": 0.04619285963152625
+    },
+    "Fixed_0.5": {
+      "users": 19445,
+      "recall@10": 0.071043990579861,
+      "ndcg@10": 0.03838939855209766,
+      "recall@20": 0.10689023170766551,
+      "ndcg@20": 0.04758791025102493
+    },
+    "CAGateV4": {
+      "users": 19445,
+      "recall@10": 0.07092521846314596,
+      "ndcg@10": 0.038213577256097885,
+      "recall@20": 0.10635024713579613,
+      "ndcg@20": 0.04731458509835196
+    },
+    "cagate_v4_alpha_mean_all_scored_items": 0.5039726744082008,
+    "cagate_v4_alpha_std_all_scored_items": 0.19390158885952127
+  },
+  "comparisons": {
+    "A3_vs_A0": {
+      "changes_percent": {
+        "recall@10": -0.51611018102616,
+        "recall@20": -0.8903596442944681,
+        "ndcg@10": -0.07746808773074856,
+        "ndcg@20": -0.38114182140720787
+      },
+      "average_percent": -0.4662699336146462,
+      "worst_percent": -0.8903596442944681,
+      "positive_count": 0
+    },
+    "Fixed_0.5_vs_A0": {
+      "changes_percent": {
+        "recall@10": 3.796137969280866,
+        "recall@20": 1.9921846828578602,
+        "ndcg@10": 3.750036037901365,
+        "ndcg@20": 2.627404324563553
+      },
+      "average_percent": 3.041440753650911,
+      "worst_percent": 1.9921846828578602,
+      "positive_count": 4
+    },
+    "CAGateV4_vs_A0": {
+      "changes_percent": {
+        "recall@10": 3.6226104560762313,
+        "recall@20": 1.476943904536617,
+        "ndcg@10": 3.2748666816674628,
+        "ndcg@20": 2.037955222733373
+      },
+      "average_percent": 2.603094066253421,
+      "worst_percent": 1.476943904536617,
+      "positive_count": 4
+    },
+    "CAGateV4_vs_Fixed_0.5": {
+      "changes_percent": {
+        "recall@10": -0.1671810884293122,
+        "recall@20": -0.5051767249847342,
+        "ndcg@10": -0.45799440113959733,
+        "ndcg@20": -0.5743583847897221
+      },
+      "average_percent": -0.4261776498358415,
+      "worst_percent": -0.5743583847897221,
+      "positive_count": 0
+    }
+  },
+  "model_path": "formal_dynamic_gate_v4b_results/baby/seed999/cagate_v4_model.pt"
+}

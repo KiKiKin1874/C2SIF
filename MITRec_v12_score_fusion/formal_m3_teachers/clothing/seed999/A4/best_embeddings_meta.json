@@ -1,0 +1,19 @@
+{
+  "dataset": "clothing",
+  "seed": 999,
+  "method": "MITRec",
+  "best_epoch": 350,
+  "balanced_valid_score": 0.061414251381490134,
+  "tucker_scale": 0.8,
+  "memory_mode": "ztrg",
+  "valid_results": {
+    "precision@10": 0.007339985274329025,
+    "precision@20": 0.005242846624521103,
+    "recall@10": 0.07240274514628996,
+    "recall@20": 0.10319583514800211,
+    "ndcg@10": 0.03991811615547405,
+    "ndcg@20": 0.047696818216331274
+  },
+  "test_results": null,
+  "embedding_path": "formal_m3_teachers/clothing/seed999/A4/best_embeddings.npz"
+}

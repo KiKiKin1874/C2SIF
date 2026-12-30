@@ -1,0 +1,1503 @@
+{
+  "artifact_type": "c2sif_opq_pq_posthoc_test_diagnostic",
+  "status": "POST_HOC_DIAGNOSTIC_EXECUTED",
+  "dataset": "sports",
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "protocol": {
+    "executed_after_sq8_final_test": true,
+    "new_hyperparameter_search": false,
+    "changes_to_frozen_sq8_allowed": false,
+    "purpose": "Report the test behavior of validation-locked OPQ-PQ candidates to address baseline-selection transparency.",
+    "test_mask": "train plus validation interactions",
+    "test_targets": "test interactions",
+    "evaluation_device": "cuda",
+    "evaluation_batch_size": 128,
+    "faiss_threads": 16,
+    "quantizer": "Faiss OPQMatrix + IndexPQ",
+    "metric": "inner_product",
+    "validation_reproduction_tolerance": 5e-07,
+    "interpretation_constraint": "These results are report-only and cannot replace, tune, or revise the previously frozen SQ8 deployment result."
+  },
+  "locked_candidates": {
+    "exact_opq_pq": {
+      "parent_representation": "exact_fp32",
+      "dimension": 384,
+      "subvector_dim": 2,
+      "subquantizers": 192,
+      "nbits": 8,
+      "code_bytes_per_item": 192,
+      "opq_niter": 10,
+      "pq_niter": 25,
+      "faiss_seed_base": 20260728,
+      "validation_parent_retention": 0.9952088861210827,
+      "validation_exact_retention": 0.9952088861210827,
+      "validation_source": "sports_opq_pq_validation_highrate.json",
+      "validation_status": "passed_99.5_percent_end_to_end_floor"
+    },
+    "c2sif_opq_pq": {
+      "parent_representation": "c2sif_fp32",
+      "dimension": 288,
+      "subvector_dim": 1,
+      "subquantizers": 288,
+      "nbits": 8,
+      "code_bytes_per_item": 288,
+      "opq_niter": 10,
+      "pq_niter": 25,
+      "faiss_seed_base": 20260728,
+      "validation_parent_retention": 0.998272923297858,
+      "validation_exact_retention": 0.9949324084956955,
+      "validation_source": "sports_opq_pq_validation_ultrahighrate.json",
+      "validation_status": "missed_99.5_percent_end_to_end_floor_by_0.0068_percentage_points"
+    }
+  },
+  "source_files": {
+    "opq_highrate": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pq_results/sports_opq_pq_validation_highrate.json",
+      "sha256": "3030918d8f12f0aa3ceb4ecbb53584712ef8856831ccbefd6f20fed2bd4386cb"
+    },
+    "opq_ultrahighrate": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pq_results/sports_opq_pq_validation_ultrahighrate.json",
+      "sha256": "6394be5c42d7e2c7722cc29c87e5c80caae3f298c57b43b0a940cd9f68216fc7"
+    },
+    "sq8_frozen_manifest": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pq_results/frozen_scalar_quantization_before_final_test.json",
+      "sha256": "9cef88932a846dc03a500b2ed0e259b43289527da6a3f6806f481e4e4b874dcc"
+    },
+    "sq8_final_test": {
+      "path": "/root/MITRec_v12_score_fusion/formal_c2sif_pq_results/c2sif_scalar_quantization_final_test.json",
+      "sha256": "f80e42cb9db87673af23b0c8f7f6eb47ef4b7c6cf92315856f8b182e9161561c"
+    }
+  },
+  "data_audit": {
+    "num_users": 35598,
+    "num_items": 18357,
+    "train_rows": 218409,
+    "validation_rows": 37899,
+    "test_rows": 40029,
+    "validation_candidates_locked_before_test": true,
+    "post_hoc_results_used_for_selection": false
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "paths": {
+        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz"
+      },
+      "dimensions": {
+        "teacher_dim": 192,
+        "exact_dim": 384,
+        "c2sif_dim": 288,
+        "num_users": 35598,
+        "num_items": 18357
+      },
+      "locked_training_seeds": {
+        "exact_opq_pq": 20262770,
+        "c2sif_opq_pq": 20361770
+      },
+      "validation_reproduction": {
+        "exact_opq_pq": {
+          "expected_balanced": 0.06970963556207642,
+          "observed_balanced": 0.06970963556207642,
+          "absolute_balanced_difference": 0.0,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        },
+        "c2sif_opq_pq": {
+          "expected_balanced": 0.06978369085760511,
+          "observed_balanced": 0.06978369085760511,
+          "absolute_balanced_difference": 0.0,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        }
+      },
+      "test_metrics": {
+        "exact_fp32": {
+          "recall@10": 0.08431149600878236,
+          "recall@20": 0.12266137432368679,
+          "ndcg@10": 0.04680596076583422,
+          "ndcg@20": 0.056691951534919766,
+          "balanced_score": 0.07237762003767706
+        },
+        "c2sif_fp32": {
+          "recall@10": 0.08383862300093549,
+          "recall@20": 0.1224989120130701,
+          "ndcg@10": 0.04655047001567357,
+          "ndcg@20": 0.05651501877364786,
+          "balanced_score": 0.07209681487394004
+        },
+        "exact_opq_pq": {
+          "recall@10": 0.08376403570023998,
+          "recall@20": 0.12263890115103666,
+          "ndcg@10": 0.046417259113521056,
+          "ndcg@20": 0.056416255247576,
+          "balanced_score": 0.0720182224443043
+        },
+        "c2sif_opq_pq": {
+          "recall@10": 0.08379287404232624,
+          "recall@20": 0.12218101025828987,
+          "ndcg@10": 0.04640563173619457,
+          "ndcg@20": 0.05629258593988111,
+          "balanced_score": 0.07191312670439799
+        }
+      },
+      "retention": {
+        "c2sif_fp32_vs_exact_fp32": 0.9961202763562709,
+        "exact_opq_pq_vs_exact_fp32": 0.9950344099020433,
+        "c2sif_opq_pq_vs_c2sif_fp32": 0.9974522013231344,
+        "c2sif_opq_pq_vs_exact_fp32": 0.9935823624341714
+      },
+      "storage": {
+        "exact_opq_pq": {
+          "dimension": 384,
+          "subvector_dim": 2,
+          "subquantizers": 192,
+          "nbits": 8,
+          "code_bytes_per_item": 192,
+          "raw_codes_bytes": 3524544,
+          "serialized_pq_index_bytes": 3917846,
+          "opq_matrix_bytes": 591360,
+          "serialized_system_bytes": 4509206,
+          "opq_train_seconds": 67.94126289337873,
+          "rotation_apply_seconds": 1.4213017225265503,
+          "pq_train_seconds": 5.120837550610304,
+          "pq_add_seconds": 0.06977903842926025,
+          "decode_seconds": 0.10914023220539093,
+          "training_seed": 20262770,
+          "opq_niter": 10,
+          "pq_niter": 25,
+          "rotation_score_audit": {
+            "relative_frobenius_error": 1.8634803824985786e-06,
+            "max_absolute_error": 1.576542854309082e-05,
+            "audited_users": 64,
+            "audited_items": 512
+          }
+        },
+        "c2sif_opq_pq": {
+          "dimension": 288,
+          "subvector_dim": 1,
+          "subquantizers": 288,
+          "nbits": 8,
+          "code_bytes_per_item": 288,
+          "raw_codes_bytes": 5286816,
+          "serialized_pq_index_bytes": 5581814,
+          "opq_matrix_bytes": 332928,
+          "serialized_system_bytes": 5914742,
+          "opq_train_seconds": 79.77719079330564,
+          "rotation_apply_seconds": 0.9524930827319622,
+          "pq_train_seconds": 6.967261258512735,
+          "pq_add_seconds": 0.24986258149147034,
+          "decode_seconds": 0.2968496344983578,
+          "training_seed": 20361770,
+          "opq_niter": 10,
+          "pq_niter": 25,
+          "rotation_score_audit": {
+            "relative_frobenius_error": 1.9406621537978997e-06,
+            "max_absolute_error": 1.8835067749023438e-05,
+            "audited_users": 64,
+            "audited_items": 512
+          }
+        }
+      }
+    },
+    {
+      "seed": 999,
+      "paths": {
+        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz"
+      },
+      "dimensions": {
+        "teacher_dim": 192,
+        "exact_dim": 384,
+        "c2sif_dim": 288,
+        "num_users": 35598,
+        "num_items": 18357
+      },
+      "locked_training_seeds": {
+        "exact_opq_pq": 20263727,
+        "c2sif_opq_pq": 20362727
+      },
+      "validation_reproduction": {
+        "exact_opq_pq": {
+          "expected_balanced": 0.06919502843566906,
+          "observed_balanced": 0.06919502843566906,
+          "absolute_balanced_difference": 0.0,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        },
+        "c2sif_opq_pq": {
+          "expected_balanced": 0.06918788287745385,
+          "observed_balanced": 0.06918788287745385,
+          "absolute_balanced_difference": 0.0,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        }
+      },
+      "test_metrics": {
+        "exact_fp32": {
+          "recall@10": 0.0835726570156875,
+          "recall@20": 0.12080631201859925,
+          "ndcg@10": 0.04651289317745447,
+          "ndcg@20": 0.05609896768158324,
+          "balanced_score": 0.07164246414194435
+        },
+        "c2sif_fp32": {
+          "recall@10": 0.08310821144758444,
+          "recall@20": 0.12030300658945525,
+          "ndcg@10": 0.04632122467895461,
+          "ndcg@20": 0.055905667318706415,
+          "balanced_score": 0.0713327671511655
+        },
+        "exact_opq_pq": {
+          "recall@10": 0.08283365081148665,
+          "recall@20": 0.12003496718649255,
+          "ndcg@10": 0.04636702655760969,
+          "ndcg@20": 0.05596962967302507,
+          "balanced_score": 0.07127201956257741
+        },
+        "c2sif_opq_pq": {
+          "recall@10": 0.08278214979083005,
+          "recall@20": 0.1202913018120333,
+          "ndcg@10": 0.046070988105995116,
+          "ndcg@20": 0.05573362721050007,
+          "balanced_score": 0.07110971534880767
+        }
+      },
+      "retention": {
+        "c2sif_fp32_vs_exact_fp32": 0.9956771867845688,
+        "exact_opq_pq_vs_exact_fp32": 0.9948292596604021,
+        "c2sif_opq_pq_vs_c2sif_fp32": 0.9968730807556484,
+        "c2sif_opq_pq_vs_exact_fp32": 0.9925637846280503
+      },
+      "storage": {
+        "exact_opq_pq": {
+          "dimension": 384,
+          "subvector_dim": 2,
+          "subquantizers": 192,
+          "nbits": 8,
+          "code_bytes_per_item": 192,
+          "raw_codes_bytes": 3524544,
+          "serialized_pq_index_bytes": 3917846,
+          "opq_matrix_bytes": 591360,
+          "serialized_system_bytes": 4509206,
+          "opq_train_seconds": 55.09681078419089,
+          "rotation_apply_seconds": 1.6414330415427685,
+          "pq_train_seconds": 4.280683074146509,
+          "pq_add_seconds": 0.060018543154001236,
+          "decode_seconds": 0.10738338157534599,
+          "training_seed": 20263727,
+          "opq_niter": 10,
+          "pq_niter": 25,
+          "rotation_score_audit": {
+            "relative_frobenius_error": 2.1282466376216365e-06,
+            "max_absolute_error": 2.288818359375e-05,
+            "audited_users": 64,
+            "audited_items": 512
+          }
+        },
+        "c2sif_opq_pq": {
+          "dimension": 288,
+          "subvector_dim": 1,
+          "subquantizers": 288,
+          "nbits": 8,
+          "code_bytes_per_item": 288,
+          "raw_codes_bytes": 5286816,
+          "serialized_pq_index_bytes": 5581814,
+          "opq_matrix_bytes": 332928,
+          "serialized_system_bytes": 5914742,
+          "opq_train_seconds": 77.67554673552513,
+          "rotation_apply_seconds": 0.9144792668521404,
+          "pq_train_seconds": 7.932769104838371,
+          "pq_add_seconds": 0.24294768646359444,
+          "decode_seconds": 0.31231464073061943,
+          "training_seed": 20362727,
+          "opq_niter": 10,
+          "pq_niter": 25,
+          "rotation_score_audit": {
+            "relative_frobenius_error": 2.0283270515276678e-06,
+            "max_absolute_error": 1.9550323486328125e-05,
+            "audited_users": 64,
+            "audited_items": 512
+          }
+        }
+      }
+    },
+    {
+      "seed": 2024,
+      "paths": {
+        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz"
+      },
+      "dimensions": {
+        "teacher_dim": 192,
+        "exact_dim": 384,
+        "c2sif_dim": 288,
+        "num_users": 35598,
+        "num_items": 18357
+      },
+      "locked_training_seeds": {
+        "exact_opq_pq": 20264752,
+        "c2sif_opq_pq": 20363752
+      },
+      "validation_reproduction": {
+        "exact_opq_pq": {
+          "expected_balanced": 0.06919515106257736,
+          "observed_balanced": 0.06919515106257736,
+          "absolute_balanced_difference": 0.0,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        },
+        "c2sif_opq_pq": {
+          "expected_balanced": 0.06907165600226027,
+          "observed_balanced": 0.06907165600226027,
+          "absolute_balanced_difference": 0.0,
+          "tolerance": 5e-07,
+          "within_tolerance": true
+        }
+      },
+      "test_metrics": {
+        "exact_fp32": {
+          "recall@10": 0.08454931479118231,
+          "recall@20": 0.12346584924960113,
+          "ndcg@10": 0.046549124338105846,
+          "ndcg@20": 0.05657140814460868,
+          "balanced_score": 0.07240880185089593
+        },
+        "c2sif_fp32": {
+          "recall@10": 0.08387355897468825,
+          "recall@20": 0.12295083904303523,
+          "ndcg@10": 0.04629150325753228,
+          "ndcg@20": 0.05636509748496056,
+          "balanced_score": 0.07202230705096352
+        },
+        "exact_opq_pq": {
+          "recall@10": 0.08346752581962424,
+          "recall@20": 0.12300421282807936,
+          "ndcg@10": 0.046282613611986115,
+          "ndcg@20": 0.056498299383208106,
+          "balanced_score": 0.07198179865158334
+        },
+        "c2sif_opq_pq": {
+          "recall@10": 0.08394870364573719,
+          "recall@20": 0.1230213352453366,
+          "ndcg@10": 0.04616122779966823,
+          "ndcg@20": 0.05622647776527395,
+          "balanced_score": 0.07195370564435043
+        }
+      },
+      "retention": {
+        "c2sif_fp32_vs_exact_fp32": 0.9946623229489657,
+        "exact_opq_pq_vs_exact_fp32": 0.9941028826828004,
+        "c2sif_opq_pq_vs_c2sif_fp32": 0.9990474977903089,
+        "c2sif_opq_pq_vs_exact_fp32": 0.9937149048884604
+      },
+      "storage": {
+        "exact_opq_pq": {
+          "dimension": 384,
+          "subvector_dim": 2,
+          "subquantizers": 192,
+          "nbits": 8,
+          "code_bytes_per_item": 192,
+          "raw_codes_bytes": 3524544,
+          "serialized_pq_index_bytes": 3917846,
+          "opq_matrix_bytes": 591360,
+          "serialized_system_bytes": 4509206,
+          "opq_train_seconds": 64.54282980412245,
+          "rotation_apply_seconds": 1.8162086643278599,
+          "pq_train_seconds": 4.932778846472502,
+          "pq_add_seconds": 0.06031531095504761,
+          "decode_seconds": 0.10850466042757034,
+          "training_seed": 20264752,
+          "opq_niter": 10,
+          "pq_niter": 25,
+          "rotation_score_audit": {
+            "relative_frobenius_error": 1.974111725783412e-06,
+            "max_absolute_error": 1.621246337890625e-05,
+            "audited_users": 64,
+            "audited_items": 512
+          }
+        },
+        "c2sif_opq_pq": {
+          "dimension": 288,
+          "subvector_dim": 1,
+          "subquantizers": 288,
+          "nbits": 8,
+          "code_bytes_per_item": 288,
+          "raw_codes_bytes": 5286816,
+          "serialized_pq_index_bytes": 5581814,
+          "opq_matrix_bytes": 332928,
+          "serialized_system_bytes": 5914742,
+          "opq_train_seconds": 82.01184851303697,
+          "rotation_apply_seconds": 0.9318485930562019,
+          "pq_train_seconds": 7.097752418369055,
+          "pq_add_seconds": 0.26300743222236633,
+          "decode_seconds": 0.31843386217951775,
+          "training_seed": 20363752,
+          "opq_niter": 10,
+          "pq_niter": 25,
+          "rotation_score_audit": {
+            "relative_frobenius_error": 1.8162699469182387e-06,
+            "max_absolute_error": 1.9073486328125e-05,
+            "audited_users": 64,
+            "audited_items": 512
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "metrics": {
+      "exact_fp32": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08414448927188406,
+          "std": 0.00041583934416685776,
+          "median": 0.08431149600878236,
+          "min": 0.0835726570156875,
+          "max": 0.08454931479118231,
+          "values": [
+            0.08431149600878236,
+            0.0835726570156875,
+            0.08454931479118231
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12231117853062906,
+          "std": 0.001113631414450879,
+          "median": 0.12266137432368679,
+          "min": 0.12080631201859925,
+          "max": 0.12346584924960113,
+          "values": [
+            0.12266137432368679,
+            0.12080631201859925,
+            0.12346584924960113
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.046622659427131515,
+          "std": 0.0001304548704295626,
+          "median": 0.046549124338105846,
+          "min": 0.04651289317745447,
+          "max": 0.04680596076583422,
+          "values": [
+            0.04680596076583422,
+            0.04651289317745447,
+            0.046549124338105846
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.05645410912037056,
+          "std": 0.00025589940522904636,
+          "median": 0.05657140814460868,
+          "min": 0.05609896768158324,
+          "max": 0.056691951534919766,
+          "values": [
+            0.056691951534919766,
+            0.05609896768158324,
+            0.05657140814460868
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.07214296201017245,
+          "std": 0.0003541343092147925,
+          "median": 0.07237762003767706,
+          "min": 0.07164246414194435,
+          "max": 0.07240880185089593,
+          "values": [
+            0.07237762003767706,
+            0.07164246414194435,
+            0.07240880185089593
+          ]
+        }
+      },
+      "c2sif_fp32": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08360679780773606,
+          "std": 0.00035284217384211287,
+          "median": 0.08383862300093549,
+          "min": 0.08310821144758444,
+          "max": 0.08387355897468825,
+          "values": [
+            0.08383862300093549,
+            0.08310821144758444,
+            0.08387355897468825
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12191758588185353,
+          "std": 0.001156491599244389,
+          "median": 0.1224989120130701,
+          "min": 0.12030300658945525,
+          "max": 0.12295083904303523,
+          "values": [
+            0.1224989120130701,
+            0.12030300658945525,
+            0.12295083904303523
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.04638773265072015,
+          "std": 0.00011571063963418221,
+          "median": 0.04632122467895461,
+          "min": 0.04629150325753228,
+          "max": 0.04655047001567357,
+          "values": [
+            0.04655047001567357,
+            0.04632122467895461,
+            0.04629150325753228
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.05626192785910494,
+          "std": 0.00025924284327531614,
+          "median": 0.05636509748496056,
+          "min": 0.055905667318706415,
+          "max": 0.05651501877364786,
+          "values": [
+            0.05651501877364786,
+            0.055905667318706415,
+            0.05636509748496056
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.07181729635868969,
+          "std": 0.00034396149845507056,
+          "median": 0.07202230705096352,
+          "min": 0.0713327671511655,
+          "max": 0.07209681487394004,
+          "values": [
+            0.07209681487394004,
+            0.0713327671511655,
+            0.07202230705096352
+          ]
+        }
+      },
+      "exact_opq_pq": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08335507077711696,
+          "std": 0.0003880623770685344,
+          "median": 0.08346752581962424,
+          "min": 0.08283365081148665,
+          "max": 0.08376403570023998,
+          "values": [
+            0.08376403570023998,
+            0.08283365081148665,
+            0.08346752581962424
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12189269372186952,
+          "std": 0.0013220499399363946,
+          "median": 0.12263890115103666,
+          "min": 0.12003496718649255,
+          "max": 0.12300421282807936,
+          "values": [
+            0.12263890115103666,
+            0.12003496718649255,
+            0.12300421282807936
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.04635563309437229,
+          "std": 5.555604392146454e-05,
+          "median": 0.04636702655760969,
+          "min": 0.046282613611986115,
+          "max": 0.046417259113521056,
+          "values": [
+            0.046417259113521056,
+            0.04636702655760969,
+            0.046282613611986115
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.056294728101269724,
+          "std": 0.00023230662364392857,
+          "median": 0.056416255247576,
+          "min": 0.05596962967302507,
+          "max": 0.056498299383208106,
+          "values": [
+            0.056416255247576,
+            0.05596962967302507,
+            0.056498299383208106
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.07175734688615501,
+          "std": 0.00034350024883765616,
+          "median": 0.07198179865158334,
+          "min": 0.07127201956257741,
+          "max": 0.0720182224443043,
+          "values": [
+            0.0720182224443043,
+            0.07127201956257741,
+            0.07198179865158334
+          ]
+        }
+      },
+      "c2sif_opq_pq": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08350790915963116,
+          "std": 0.0005171174672333415,
+          "median": 0.08379287404232624,
+          "min": 0.08278214979083005,
+          "max": 0.08394870364573719,
+          "values": [
+            0.08379287404232624,
+            0.08278214979083005,
+            0.08394870364573719
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12183121577188659,
+          "std": 0.0011416472817167996,
+          "median": 0.12218101025828987,
+          "min": 0.1202913018120333,
+          "max": 0.1230213352453366,
+          "values": [
+            0.12218101025828987,
+            0.1202913018120333,
+            0.1230213352453366
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.046212615880619305,
+          "std": 0.00014136746668674938,
+          "median": 0.04616122779966823,
+          "min": 0.046070988105995116,
+          "max": 0.04640563173619457,
+          "values": [
+            0.04640563173619457,
+            0.046070988105995116,
+            0.04616122779966823
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.05608423030521838,
+          "std": 0.000249378521137398,
+          "median": 0.05622647776527395,
+          "min": 0.05573362721050007,
+          "max": 0.05629258593988111,
+          "values": [
+            0.05629258593988111,
+            0.05573362721050007,
+            0.05622647776527395
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.0716588492325187,
+          "std": 0.0003886495244403657,
+          "median": 0.07191312670439799,
+          "min": 0.07110971534880767,
+          "max": 0.07195370564435043,
+          "values": [
+            0.07191312670439799,
+            0.07110971534880767,
+            0.07195370564435043
+          ]
+        }
+      }
+    },
+    "retention": {
+      "c2sif_fp32_vs_exact_fp32": {
+        "count": 3,
+        "mean": 0.9954865953632684,
+        "std": 0.0006102736281773616,
+        "median": 0.9956771867845688,
+        "min": 0.9946623229489657,
+        "max": 0.9961202763562709,
+        "values": [
+          0.9961202763562709,
+          0.9956771867845688,
+          0.9946623229489657
+        ]
+      },
+      "exact_opq_pq_vs_exact_fp32": {
+        "count": 3,
+        "mean": 0.994655517415082,
+        "std": 0.0003996461067029564,
+        "median": 0.9948292596604021,
+        "min": 0.9941028826828004,
+        "max": 0.9950344099020433,
+        "values": [
+          0.9950344099020433,
+          0.9948292596604021,
+          0.9941028826828004
+        ]
+      },
+      "c2sif_opq_pq_vs_c2sif_fp32": {
+        "count": 3,
+        "mean": 0.9977909266230306,
+        "std": 0.0009194467473242556,
+        "median": 0.9974522013231344,
+        "min": 0.9968730807556484,
+        "max": 0.9990474977903089,
+        "values": [
+          0.9974522013231344,
+          0.9968730807556484,
+          0.9990474977903089
+        ]
+      },
+      "c2sif_opq_pq_vs_exact_fp32": {
+        "count": 3,
+        "mean": 0.9932870173168941,
+        "std": 0.0005142574045529762,
+        "median": 0.9935823624341714,
+        "min": 0.9925637846280503,
+        "max": 0.9937149048884604,
+        "values": [
+          0.9935823624341714,
+          0.9925637846280503,
+          0.9937149048884604
+        ]
+      }
+    },
+    "storage": {
+      "exact_opq_pq": {
+        "code_bytes_per_item": {
+          "count": 3,
+          "mean": 192.0,
+          "std": 0.0,
+          "median": 192.0,
+          "min": 192.0,
+          "max": 192.0,
+          "values": [
+            192.0,
+            192.0,
+            192.0
+          ]
+        },
+        "serialized_pq_index_bytes": {
+          "count": 3,
+          "mean": 3917846.0,
+          "std": 0.0,
+          "median": 3917846.0,
+          "min": 3917846.0,
+          "max": 3917846.0,
+          "values": [
+            3917846.0,
+            3917846.0,
+            3917846.0
+          ]
+        },
+        "opq_matrix_bytes": {
+          "count": 3,
+          "mean": 591360.0,
+          "std": 0.0,
+          "median": 591360.0,
+          "min": 591360.0,
+          "max": 591360.0,
+          "values": [
+            591360.0,
+            591360.0,
+            591360.0
+          ]
+        },
+        "serialized_system_bytes": {
+          "count": 3,
+          "mean": 4509206.0,
+          "std": 0.0,
+          "median": 4509206.0,
+          "min": 4509206.0,
+          "max": 4509206.0,
+          "values": [
+            4509206.0,
+            4509206.0,
+            4509206.0
+          ]
+        }
+      },
+      "c2sif_opq_pq": {
+        "code_bytes_per_item": {
+          "count": 3,
+          "mean": 288.0,
+          "std": 0.0,
+          "median": 288.0,
+          "min": 288.0,
+          "max": 288.0,
+          "values": [
+            288.0,
+            288.0,
+            288.0
+          ]
+        },
+        "serialized_pq_index_bytes": {
+          "count": 3,
+          "mean": 5581814.0,
+          "std": 0.0,
+          "median": 5581814.0,
+          "min": 5581814.0,
+          "max": 5581814.0,
+          "values": [
+            5581814.0,
+            5581814.0,
+            5581814.0
+          ]
+        },
+        "opq_matrix_bytes": {
+          "count": 3,
+          "mean": 332928.0,
+          "std": 0.0,
+          "median": 332928.0,
+          "min": 332928.0,
+          "max": 332928.0,
+          "values": [
+            332928.0,
+            332928.0,
+            332928.0
+          ]
+        },
+        "serialized_system_bytes": {
+          "count": 3,
+          "mean": 5914742.0,
+          "std": 0.0,
+          "median": 5914742.0,
+          "min": 5914742.0,
+          "max": 5914742.0,
+          "values": [
+            5914742.0,
+            5914742.0,
+            5914742.0
+          ]
+        }
+      }
+    },
+    "validation_reproduction": {
+      "exact_opq_pq": {
+        "maximum_absolute_balanced_difference": 0.0,
+        "all_within_tolerance": true
+      },
+      "c2sif_opq_pq": {
+        "maximum_absolute_balanced_difference": 0.0,
+        "all_within_tolerance": true
+      }
+    }
+  },
+  "locked_sq8_final_snapshot": {
+    "source_sha256": "f80e42cb9db87673af23b0c8f7f6eb47ef4b7c6cf92315856f8b182e9161561c",
+    "sports_metrics": {
+      "exact_fp32": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08414448927188406,
+          "std": 0.00041583934416685776,
+          "median": 0.08431149600878236,
+          "min": 0.0835726570156875,
+          "max": 0.08454931479118231,
+          "values": [
+            0.08431149600878236,
+            0.0835726570156875,
+            0.08454931479118231
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12231117853062906,
+          "std": 0.001113631414450879,
+          "median": 0.12266137432368679,
+          "min": 0.12080631201859925,
+          "max": 0.12346584924960113,
+          "values": [
+            0.12266137432368679,
+            0.12080631201859925,
+            0.12346584924960113
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.046622659427131515,
+          "std": 0.0001304548704295626,
+          "median": 0.046549124338105846,
+          "min": 0.04651289317745447,
+          "max": 0.04680596076583422,
+          "values": [
+            0.04680596076583422,
+            0.04651289317745447,
+            0.046549124338105846
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.05645410912037056,
+          "std": 0.00025589940522904636,
+          "median": 0.05657140814460868,
+          "min": 0.05609896768158324,
+          "max": 0.056691951534919766,
+          "values": [
+            0.056691951534919766,
+            0.05609896768158324,
+            0.05657140814460868
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.07214296201017245,
+          "std": 0.0003541343092147925,
+          "median": 0.07237762003767706,
+          "min": 0.07164246414194435,
+          "max": 0.07240880185089593,
+          "values": [
+            0.07237762003767706,
+            0.07164246414194435,
+            0.07240880185089593
+          ]
+        }
+      },
+      "c2sif_fp32": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08360679780773606,
+          "std": 0.00035284217384211287,
+          "median": 0.08383862300093549,
+          "min": 0.08310821144758444,
+          "max": 0.08387355897468825,
+          "values": [
+            0.08383862300093549,
+            0.08310821144758444,
+            0.08387355897468825
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12191758588185353,
+          "std": 0.001156491599244389,
+          "median": 0.1224989120130701,
+          "min": 0.12030300658945525,
+          "max": 0.12295083904303523,
+          "values": [
+            0.1224989120130701,
+            0.12030300658945525,
+            0.12295083904303523
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.04638773265072015,
+          "std": 0.00011571063963418221,
+          "median": 0.04632122467895461,
+          "min": 0.04629150325753228,
+          "max": 0.04655047001567357,
+          "values": [
+            0.04655047001567357,
+            0.04632122467895461,
+            0.04629150325753228
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.05626192785910494,
+          "std": 0.00025924284327531614,
+          "median": 0.05636509748496056,
+          "min": 0.055905667318706415,
+          "max": 0.05651501877364786,
+          "values": [
+            0.05651501877364786,
+            0.055905667318706415,
+            0.05636509748496056
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.07181729635868969,
+          "std": 0.00034396149845507056,
+          "median": 0.07202230705096352,
+          "min": 0.0713327671511655,
+          "max": 0.07209681487394004,
+          "values": [
+            0.07209681487394004,
+            0.0713327671511655,
+            0.07202230705096352
+          ]
+        }
+      },
+      "exact_sq8": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08410753933325425,
+          "std": 0.00044662660548709757,
+          "median": 0.08429209952048314,
+          "min": 0.08349212814702447,
+          "max": 0.08453839033225516,
+          "values": [
+            0.08429209952048314,
+            0.08349212814702447,
+            0.08453839033225516
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12226513973943604,
+          "std": 0.0010980665531416115,
+          "median": 0.12260519139206141,
+          "min": 0.12078290246375532,
+          "max": 0.12340732536249135,
+          "values": [
+            0.12260519139206141,
+            0.12078290246375532,
+            0.12340732536249135
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.0466150029312652,
+          "std": 0.00012739876468295357,
+          "median": 0.04654039854863213,
+          "min": 0.04651027939451436,
+          "max": 0.04679433085064911,
+          "values": [
+            0.04679433085064911,
+            0.04651027939451436,
+            0.04654039854863213
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.05644936489699638,
+          "std": 0.00023945095859830568,
+          "median": 0.05655613648273387,
+          "min": 0.0561176716954591,
+          "max": 0.056674286512796185,
+          "values": [
+            0.056674286512796185,
+            0.0561176716954591,
+            0.05655613648273387
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.07212377634100144,
+          "std": 0.00035177463396079685,
+          "median": 0.0723550350762436,
+          "min": 0.07162669233954033,
+          "max": 0.07238960160722037,
+          "values": [
+            0.0723550350762436,
+            0.07162669233954033,
+            0.07238960160722037
+          ]
+        }
+      },
+      "c2sif_sq8": {
+        "recall@10": {
+          "count": 3,
+          "mean": 0.08381982475681558,
+          "std": 0.00046700202288739245,
+          "median": 0.08407722210183022,
+          "min": 0.0831643943792098,
+          "max": 0.08421785778940674,
+          "values": [
+            0.08421785778940674,
+            0.0831643943792098,
+            0.08407722210183022
+          ]
+        },
+        "recall@20": {
+          "count": 3,
+          "mean": 0.12188293974068455,
+          "std": 0.0011419598026192906,
+          "median": 0.12240995570466327,
+          "min": 0.12029738829629272,
+          "max": 0.12294147522109766,
+          "values": [
+            0.12240995570466327,
+            0.12029738829629272,
+            0.12294147522109766
+          ]
+        },
+        "ndcg@10": {
+          "count": 3,
+          "mean": 0.04646448732184672,
+          "std": 0.00016622379156099057,
+          "median": 0.046347335544859675,
+          "min": 0.04634656358092718,
+          "max": 0.046699562839753316,
+          "values": [
+            0.046699562839753316,
+            0.046347335544859675,
+            0.04634656358092718
+          ]
+        },
+        "ndcg@20": {
+          "count": 3,
+          "mean": 0.05626707263667199,
+          "std": 0.00026176035973974715,
+          "median": 0.056355321457195344,
+          "min": 0.055911601413107526,
+          "max": 0.0565342950397131,
+          "values": [
+            0.0565342950397131,
+            0.055911601413107526,
+            0.056355321457195344
+          ]
+        },
+        "balanced_score": {
+          "count": 3,
+          "mean": 0.07188927122748391,
+          "std": 0.00038181283284768105,
+          "median": 0.07208291002634415,
+          "min": 0.07135593198810064,
+          "max": 0.07222897166800696,
+          "values": [
+            0.07222897166800696,
+            0.07135593198810064,
+            0.07208291002634415
+          ]
+        }
+      }
+    },
+    "sports_retention": {
+      "c2sif_fp32_vs_exact_fp32": {
+        "count": 3,
+        "mean": 0.9954865953632684,
+        "std": 0.0006102736281773616,
+        "median": 0.9956771867845688,
+        "min": 0.9946623229489657,
+        "max": 0.9961202763562709,
+        "values": [
+          0.9961202763562709,
+          0.9956771867845688,
+          0.9946623229489657
+        ]
+      },
+      "exact_sq8_vs_exact_fp32": {
+        "count": 3,
+        "mean": 0.999734215351799,
+        "std": 3.7519532044498333e-05,
+        "median": 0.9997348355008677,
+        "min": 0.9996879565614109,
+        "max": 0.9997798539931183,
+        "values": [
+          0.9996879565614109,
+          0.9997798539931183,
+          0.9997348355008677
+        ]
+      },
+      "c2sif_sq8_vs_c2sif_fp32": {
+        "count": 3,
+        "mean": 1.0009997455991737,
+        "std": 0.0006258531265370367,
+        "median": 1.0008414472940688,
+        "min": 1.0003247432822289,
+        "max": 1.0018330462212235,
+        "values": [
+          1.0018330462212235,
+          1.0003247432822289,
+          1.0008414472940688
+        ]
+      },
+      "c2sif_sq8_vs_exact_fp32": {
+        "count": 3,
+        "mean": 0.9964820053320329,
+        "std": 0.0010553784846403995,
+        "median": 0.9960005262622458,
+        "min": 0.9954992788691234,
+        "max": 0.9979462108647297,
+        "values": [
+          0.9979462108647297,
+          0.9960005262622458,
+          0.9954992788691234
+        ]
+      }
+    },
+    "sports_storage": {
+      "exact_fp32": {
+        "serialized_index_bytes": {
+          "count": 3,
+          "mean": 28196397.0,
+          "std": 0.0,
+          "median": 28196397.0,
+          "min": 28196397.0,
+          "max": 28196397.0,
+          "values": [
+            28196397.0,
+            28196397.0,
+            28196397.0
+          ]
+        },
+        "raw_item_storage_bytes": {
+          "count": 3,
+          "mean": 28196352.0,
+          "std": 0.0,
+          "median": 28196352.0,
+          "min": 28196352.0,
+          "max": 28196352.0,
+          "values": [
+            28196352.0,
+            28196352.0,
+            28196352.0
+          ]
+        },
+        "code_bytes_per_item": {
+          "count": 3,
+          "mean": 1536.0,
+          "std": 0.0,
+          "median": 1536.0,
+          "min": 1536.0,
+          "max": 1536.0,
+          "values": [
+            1536.0,
+            1536.0,
+            1536.0
+          ]
+        },
+        "serialized_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "raw_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "c2sif_fp32": {
+        "serialized_index_bytes": {
+          "count": 3,
+          "mean": 21147309.0,
+          "std": 0.0,
+          "median": 21147309.0,
+          "min": 21147309.0,
+          "max": 21147309.0,
+          "values": [
+            21147309.0,
+            21147309.0,
+            21147309.0
+          ]
+        },
+        "raw_item_storage_bytes": {
+          "count": 3,
+          "mean": 21147264.0,
+          "std": 0.0,
+          "median": 21147264.0,
+          "min": 21147264.0,
+          "max": 21147264.0,
+          "values": [
+            21147264.0,
+            21147264.0,
+            21147264.0
+          ]
+        },
+        "code_bytes_per_item": {
+          "count": 3,
+          "mean": 1152.0,
+          "std": 0.0,
+          "median": 1152.0,
+          "min": 1152.0,
+          "max": 1152.0,
+          "values": [
+            1152.0,
+            1152.0,
+            1152.0
+          ]
+        },
+        "serialized_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.2499996010128528,
+          "std": 0.0,
+          "median": 0.2499996010128528,
+          "min": 0.2499996010128528,
+          "max": 0.2499996010128528,
+          "values": [
+            0.2499996010128528,
+            0.2499996010128528,
+            0.2499996010128528
+          ]
+        },
+        "raw_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.25,
+          "std": 0.0,
+          "median": 0.25,
+          "min": 0.25,
+          "max": 0.25,
+          "values": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        }
+      },
+      "exact_sq8": {
+        "serialized_index_bytes": {
+          "count": 3,
+          "mean": 7052241.0,
+          "std": 0.0,
+          "median": 7052241.0,
+          "min": 7052241.0,
+          "max": 7052241.0,
+          "values": [
+            7052241.0,
+            7052241.0,
+            7052241.0
+          ]
+        },
+        "raw_item_storage_bytes": {
+          "count": 3,
+          "mean": 7049088.0,
+          "std": 0.0,
+          "median": 7049088.0,
+          "min": 7049088.0,
+          "max": 7049088.0,
+          "values": [
+            7049088.0,
+            7049088.0,
+            7049088.0
+          ]
+        },
+        "code_bytes_per_item": {
+          "count": 3,
+          "mean": 384.0,
+          "std": 0.0,
+          "median": 384.0,
+          "min": 384.0,
+          "max": 384.0,
+          "values": [
+            384.0,
+            384.0,
+            384.0
+          ]
+        },
+        "serialized_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.7498885761893621,
+          "std": 0.0,
+          "median": 0.7498885761893621,
+          "min": 0.7498885761893621,
+          "max": 0.7498885761893621,
+          "values": [
+            0.7498885761893621,
+            0.7498885761893621,
+            0.7498885761893621
+          ]
+        },
+        "raw_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.75,
+          "std": 0.0,
+          "median": 0.75,
+          "min": 0.75,
+          "max": 0.75,
+          "values": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        }
+      },
+      "c2sif_sq8": {
+        "serialized_index_bytes": {
+          "count": 3,
+          "mean": 5289201.0,
+          "std": 0.0,
+          "median": 5289201.0,
+          "min": 5289201.0,
+          "max": 5289201.0,
+          "values": [
+            5289201.0,
+            5289201.0,
+            5289201.0
+          ]
+        },
+        "raw_item_storage_bytes": {
+          "count": 3,
+          "mean": 5286816.0,
+          "std": 0.0,
+          "median": 5286816.0,
+          "min": 5286816.0,
+          "max": 5286816.0,
+          "values": [
+            5286816.0,
+            5286816.0,
+            5286816.0
+          ]
+        },
+        "code_bytes_per_item": {
+          "count": 3,
+          "mean": 288.0,
+          "std": 0.0,
+          "median": 288.0,
+          "min": 288.0,
+          "max": 288.0,
+          "values": [
+            288.0,
+            288.0,
+            288.0
+          ]
+        },
+        "serialized_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.8124157139651567,
+          "std": 0.0,
+          "median": 0.8124157139651567,
+          "min": 0.8124157139651567,
+          "max": 0.8124157139651567,
+          "values": [
+            0.8124157139651567,
+            0.8124157139651567,
+            0.8124157139651567
+          ]
+        },
+        "raw_reduction_vs_exact_fp32": {
+          "count": 3,
+          "mean": 0.8125,
+          "std": 0.0,
+          "median": 0.8125,
+          "min": 0.8125,
+          "max": 0.8125,
+          "values": [
+            0.8125,
+            0.8125,
+            0.8125
+          ]
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.8.10 (default, Jun  4 2021, 15:09:15) \n[GCC 7.5.0]",
+    "numpy": "1.24.2",
+    "torch": "2.0.0+cu118",
+    "faiss": "1.7.4",
+    "faiss_compile_options": "OPTIMIZE AVX2",
+    "faiss_gpu_count": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "artifact_type": "c2sif_cross_dataset_dimension_freeze",
+  "created_before_baby_clothing_test": true,
+  "selection_source": "validation_only",
+  "quality_floor_policy": 0.995,
+  "selection_rule": "Choose the smallest candidate dimension whose three-seed mean validation Balanced-score retention reaches 99.5%.",
+  "frozen_datasets": {
+    "baby": {
+      "dataset": "baby",
+      "validation_result_path": "/root/MITRec_v12_score_fusion/formal_c2sif_pareto_results/baby/c2sif_dynamic_dimension_quality_pareto_validation.json",
+      "validation_result_sha256": "1eda95e17573d2d7e6d81b306e3ffc55d8ce7e61b4660be8d14f527c26505da5",
+      "exact_dimension": 512,
+      "selected_dimension": 320,
+      "selected_retention": 0.9968528827221795,
+      "quality_floor": 0.995,
+      "selection_split": "validation",
+      "test_targets_used_for_selection": false
+    },
+    "clothing": {
+      "dataset": "clothing",
+      "validation_result_path": "/root/MITRec_v12_score_fusion/formal_c2sif_pareto_results/clothing/c2sif_dynamic_dimension_quality_pareto_validation.json",
+      "validation_result_sha256": "35057ce37c513004553a441283837d9263db5966bb9fc94600550d0ff90ed5d6",
+      "exact_dimension": 512,
+      "selected_dimension": 384,
+      "selected_retention": 0.9953747450081476,
+      "quality_floor": 0.995,
+      "selection_split": "validation",
+      "test_targets_used_for_selection": false
+    },
+    "sports": {
+      "dataset": "sports",
+      "validation_result_path": "/root/MITRec_v12_score_fusion/formal_c2sif_pareto_results/sports/c2sif_dimension_quality_pareto_validation.json",
+      "validation_result_sha256": "f01ecf9c8a7b721d42dfae4f27967c89d39c3c320f60df24cb0126c2fd370cbf",
+      "exact_dimension": 384,
+      "selected_dimension": 288,
+      "selected_retention": 0.9969190491538775,
+      "quality_floor": 0.995,
+      "selection_split": "validation",
+      "test_targets_used_for_selection": false
+    }
+  },
+  "test_execution_policy": {
+    "sports_test_already_evaluated": true,
+    "sports_must_not_be_re_evaluated": true,
+    "baby_test_evaluations_allowed": 1,
+    "clothing_test_evaluations_allowed": 1,
+    "no_post_test_dimension_tuning": true,
+    "no_user_adapter": true
+  }
+}

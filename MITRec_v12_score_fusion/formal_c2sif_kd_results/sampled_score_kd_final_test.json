@@ -1,0 +1,2235 @@
+{
+  "artifact_type": "c2sif_sampled_score_kd_final_test",
+  "status": "FINAL_TEST_EXECUTED",
+  "protocol_version": "c2sif-sampled-score-kd-v1",
+  "frozen_manifest": {
+    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/sampled_score_kd_frozen_manifest.json",
+    "sha256": "5fc03227fb65be1f109d8a1ec86414f97858c9255d56d946b10a2b500dea8ad1"
+  },
+  "datasets": [
+    "sports",
+    "baby",
+    "clothing"
+  ],
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "protocol": {
+    "student": "transductive same-dimension user/item embedding tables",
+    "training_labels_used": false,
+    "selection_split": "validation",
+    "test_targets_used_for_selection": false,
+    "post_test_tuning_allowed": false,
+    "interpretation": "Direct sampled score-distillation baseline; iterative training is permitted, unlike C²SIF."
+  },
+  "results": {
+    "sports": {
+      "config": {
+        "teacher_dimension": 192,
+        "exact_dimension": 384,
+        "target_dimension": 288
+      },
+      "selection": {
+        "selected_candidate_id": "score_mse",
+        "selected_candidate": {
+          "candidate_id": "score_mse",
+          "steps": 1000,
+          "batch_size": 16384,
+          "learning_rate": 0.03,
+          "pairwise_weight": 0.0
+        },
+        "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+        "validation_balanced_mean": 0.03630592246742247,
+        "validation_top20_overlap_mean": 0.347265625
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed42/score_mse.pt",
+            "sha256": "b34cda55820a165ccc34d4432f1269279878bd68409472f2e224509fa10fa313",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 21260844,
+              "target_dimension": 288,
+              "num_users": 35598,
+              "num_items": 18357,
+              "teacher_scale": {
+                "mean": -0.03295426070690155,
+                "std": 1.285773515701294,
+                "sample_pairs": 53955
+              },
+              "initial_factor_std": 0.2752543024220894,
+              "labels_used_for_training": false,
+              "dataset": "sports",
+              "seed": 42
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.08431149600878236,
+              "recall@20": 0.12266137432368679,
+              "ndcg@10": 0.04680596076583422,
+              "ndcg@20": 0.056691951534919766,
+              "balanced_score": 0.07237762003767706
+            },
+            "c2sif": {
+              "recall@10": 0.08383862300093549,
+              "recall@20": 0.1224989120130701,
+              "ndcg@10": 0.04655047001567357,
+              "ndcg@20": 0.05651501877364786,
+              "balanced_score": 0.07209681487394004
+            },
+            "kd": {
+              "recall@10": 0.04305102970828574,
+              "recall@20": 0.06583190423574715,
+              "ndcg@10": 0.022804022079814804,
+              "ndcg@20": 0.02872368454716341,
+              "balanced_score": 0.0369120266391707
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9961202763562709,
+            "kd_vs_exact_balanced": 0.5099922686039647,
+            "kd_vs_c2sif_balanced": 0.5119786040993726
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.02903926773059919,
+              "top20_overlap": 0.97958984375,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 0.8918639555364855,
+              "top20_overlap": 0.33310546875,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 54678528,
+              "item_bytes": 28196352,
+              "total_embedding_bytes": 82874880,
+              "dimension": 384
+            },
+            "c2sif": {
+              "user_bytes": 41008896,
+              "item_bytes": 21147264,
+              "total_embedding_bytes": 62156160,
+              "dimension": 288
+            },
+            "kd": {
+              "user_bytes": 41008896,
+              "item_bytes": 21147264,
+              "total_embedding_bytes": 62156160,
+              "dimension": 288
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed999/score_mse.pt",
+            "sha256": "7df029c56190cd8d6e9a9ff45fae82562d06d45b675d8da63feb99a962e01a7e",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 21261801,
+              "target_dimension": 288,
+              "num_users": 35598,
+              "num_items": 18357,
+              "teacher_scale": {
+                "mean": -0.02049073576927185,
+                "std": 1.3014609813690186,
+                "sample_pairs": 53955
+              },
+              "initial_factor_std": 0.27692837301604,
+              "labels_used_for_training": false,
+              "dataset": "sports",
+              "seed": 999
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.0835726570156875,
+              "recall@20": 0.12080631201859925,
+              "ndcg@10": 0.04651289317745447,
+              "ndcg@20": 0.05609896768158324,
+              "balanced_score": 0.07164246414194435
+            },
+            "c2sif": {
+              "recall@10": 0.08310821144758444,
+              "recall@20": 0.12030300658945525,
+              "ndcg@10": 0.04632122467895461,
+              "ndcg@20": 0.055905667318706415,
+              "balanced_score": 0.0713327671511655
+            },
+            "kd": {
+              "recall@10": 0.041154822323708214,
+              "recall@20": 0.06304426100271372,
+              "ndcg@10": 0.022132998448813262,
+              "ndcg@20": 0.027825945465440427,
+              "balanced_score": 0.035554053219320675
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9956771867845688,
+            "kd_vs_exact_balanced": 0.49627066356732036,
+            "kd_vs_c2sif_balanced": 0.49842526288060535
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.02752438622634455,
+              "top20_overlap": 0.9811523437499999,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 0.8953853393828188,
+              "top20_overlap": 0.34267578125,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 54678528,
+              "item_bytes": 28196352,
+              "total_embedding_bytes": 82874880,
+              "dimension": 384
+            },
+            "c2sif": {
+              "user_bytes": 41008896,
+              "item_bytes": 21147264,
+              "total_embedding_bytes": 62156160,
+              "dimension": 288
+            },
+            "kd": {
+              "user_bytes": 41008896,
+              "item_bytes": 21147264,
+              "total_embedding_bytes": 62156160,
+              "dimension": 288
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed2024/score_mse.pt",
+            "sha256": "8cd0fc850781a35bbdb4c6a21003e8540d6d469e51cc3b7d8657dc50c6d6df46",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 21262826,
+              "target_dimension": 288,
+              "num_users": 35598,
+              "num_items": 18357,
+              "teacher_scale": {
+                "mean": 0.02015813998878002,
+                "std": 1.2518359422683716,
+                "sample_pairs": 53955
+              },
+              "initial_factor_std": 0.2715973864183001,
+              "labels_used_for_training": false,
+              "dataset": "sports",
+              "seed": 2024
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.08454931479118231,
+              "recall@20": 0.12346584924960113,
+              "ndcg@10": 0.046549124338105846,
+              "ndcg@20": 0.05657140814460868,
+              "balanced_score": 0.07240880185089593
+            },
+            "c2sif": {
+              "recall@10": 0.08387355897468825,
+              "recall@20": 0.12295083904303523,
+              "ndcg@10": 0.04629150325753228,
+              "ndcg@20": 0.05636509748496056,
+              "balanced_score": 0.07202230705096352
+            },
+            "kd": {
+              "recall@10": 0.044858280784456424,
+              "recall@20": 0.07129733300515367,
+              "ndcg@10": 0.02431490125023062,
+              "ndcg@20": 0.03116381566535486,
+              "balanced_score": 0.039455700805453055
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9946623229489657,
+            "kd_vs_exact_balanced": 0.544901998056813,
+            "kd_vs_c2sif_balanced": 0.54782611694921
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.028076298516619913,
+              "top20_overlap": 0.98134765625,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 0.8517594289338037,
+              "top20_overlap": 0.366015625,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 54678528,
+              "item_bytes": 28196352,
+              "total_embedding_bytes": 82874880,
+              "dimension": 384
+            },
+            "c2sif": {
+              "user_bytes": 41008896,
+              "item_bytes": 21147264,
+              "total_embedding_bytes": 62156160,
+              "dimension": 288
+            },
+            "kd": {
+              "user_bytes": 41008896,
+              "item_bytes": 21147264,
+              "total_embedding_bytes": 62156160,
+              "dimension": 288
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "metrics": {
+          "exact": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.08414448927188406,
+              "std": 0.00041583934416685776,
+              "median": 0.08431149600878236,
+              "min": 0.0835726570156875,
+              "max": 0.08454931479118231,
+              "values": [
+                0.08431149600878236,
+                0.0835726570156875,
+                0.08454931479118231
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.12231117853062906,
+              "std": 0.001113631414450879,
+              "median": 0.12266137432368679,
+              "min": 0.12080631201859925,
+              "max": 0.12346584924960113,
+              "values": [
+                0.12266137432368679,
+                0.12080631201859925,
+                0.12346584924960113
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.046622659427131515,
+              "std": 0.0001304548704295626,
+              "median": 0.046549124338105846,
+              "min": 0.04651289317745447,
+              "max": 0.04680596076583422,
+              "values": [
+                0.04680596076583422,
+                0.04651289317745447,
+                0.046549124338105846
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.05645410912037056,
+              "std": 0.00025589940522904636,
+              "median": 0.05657140814460868,
+              "min": 0.05609896768158324,
+              "max": 0.056691951534919766,
+              "values": [
+                0.056691951534919766,
+                0.05609896768158324,
+                0.05657140814460868
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.07214296201017245,
+              "std": 0.0003541343092147925,
+              "median": 0.07237762003767706,
+              "min": 0.07164246414194435,
+              "max": 0.07240880185089593,
+              "values": [
+                0.07237762003767706,
+                0.07164246414194435,
+                0.07240880185089593
+              ]
+            }
+          },
+          "c2sif": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.08360679780773606,
+              "std": 0.00035284217384211287,
+              "median": 0.08383862300093549,
+              "min": 0.08310821144758444,
+              "max": 0.08387355897468825,
+              "values": [
+                0.08383862300093549,
+                0.08310821144758444,
+                0.08387355897468825
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.12191758588185353,
+              "std": 0.001156491599244389,
+              "median": 0.1224989120130701,
+              "min": 0.12030300658945525,
+              "max": 0.12295083904303523,
+              "values": [
+                0.1224989120130701,
+                0.12030300658945525,
+                0.12295083904303523
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.04638773265072015,
+              "std": 0.00011571063963418221,
+              "median": 0.04632122467895461,
+              "min": 0.04629150325753228,
+              "max": 0.04655047001567357,
+              "values": [
+                0.04655047001567357,
+                0.04632122467895461,
+                0.04629150325753228
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.05626192785910494,
+              "std": 0.00025924284327531614,
+              "median": 0.05636509748496056,
+              "min": 0.055905667318706415,
+              "max": 0.05651501877364786,
+              "values": [
+                0.05651501877364786,
+                0.055905667318706415,
+                0.05636509748496056
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.07181729635868969,
+              "std": 0.00034396149845507056,
+              "median": 0.07202230705096352,
+              "min": 0.0713327671511655,
+              "max": 0.07209681487394004,
+              "values": [
+                0.07209681487394004,
+                0.0713327671511655,
+                0.07202230705096352
+              ]
+            }
+          },
+          "kd": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.04302137760548346,
+              "std": 0.001512075963264263,
+              "median": 0.04305102970828574,
+              "min": 0.041154822323708214,
+              "max": 0.044858280784456424,
+              "values": [
+                0.04305102970828574,
+                0.041154822323708214,
+                0.044858280784456424
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.06672449941453819,
+              "std": 0.0034279093710564835,
+              "median": 0.06583190423574715,
+              "min": 0.06304426100271372,
+              "max": 0.07129733300515367,
+              "values": [
+                0.06583190423574715,
+                0.06304426100271372,
+                0.07129733300515367
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.02308397392628623,
+              "std": 0.0009124891728911271,
+              "median": 0.022804022079814804,
+              "min": 0.022132998448813262,
+              "max": 0.02431490125023062,
+              "values": [
+                0.022804022079814804,
+                0.022132998448813262,
+                0.02431490125023062
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.029237815225986234,
+              "std": 0.0014103408888277835,
+              "median": 0.02872368454716341,
+              "min": 0.027825945465440427,
+              "max": 0.03116381566535486,
+              "values": [
+                0.02872368454716341,
+                0.027825945465440427,
+                0.03116381566535486
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.03730726022131481,
+              "std": 0.0016171725655051998,
+              "median": 0.0369120266391707,
+              "min": 0.035554053219320675,
+              "max": 0.039455700805453055,
+              "values": [
+                0.0369120266391707,
+                0.035554053219320675,
+                0.039455700805453055
+              ]
+            }
+          }
+        },
+        "retention": {
+          "c2sif_vs_exact_balanced": {
+            "count": 3,
+            "mean": 0.9954865953632684,
+            "std": 0.0006102736281773616,
+            "median": 0.9956771867845688,
+            "min": 0.9946623229489657,
+            "max": 0.9961202763562709,
+            "values": [
+              0.9961202763562709,
+              0.9956771867845688,
+              0.9946623229489657
+            ]
+          },
+          "kd_vs_exact_balanced": {
+            "count": 3,
+            "mean": 0.5170549767426994,
+            "std": 0.02047214462380435,
+            "median": 0.5099922686039647,
+            "min": 0.49627066356732036,
+            "max": 0.544901998056813,
+            "values": [
+              0.5099922686039647,
+              0.49627066356732036,
+              0.544901998056813
+            ]
+          },
+          "kd_vs_c2sif_balanced": {
+            "count": 3,
+            "mean": 0.5194099946430626,
+            "std": 0.02084114951622596,
+            "median": 0.5119786040993726,
+            "min": 0.49842526288060535,
+            "max": 0.54782611694921,
+            "values": [
+              0.5119786040993726,
+              0.49842526288060535,
+              0.54782611694921
+            ]
+          }
+        },
+        "fidelity": {
+          "c2sif": {
+            "row_centered_relative_frobenius_error": {
+              "count": 3,
+              "mean": 0.028213317491187884,
+              "std": 0.000625991023645411,
+              "median": 0.028076298516619913,
+              "min": 0.02752438622634455,
+              "max": 0.02903926773059919,
+              "values": [
+                0.02903926773059919,
+                0.02752438622634455,
+                0.028076298516619913
+              ]
+            },
+            "top20_overlap": {
+              "count": 3,
+              "mean": 0.9806966145833333,
+              "std": 0.0007866566389058672,
+              "median": 0.9811523437499999,
+              "min": 0.97958984375,
+              "max": 0.98134765625,
+              "values": [
+                0.97958984375,
+                0.9811523437499999,
+                0.98134765625
+              ]
+            }
+          },
+          "kd": {
+            "row_centered_relative_frobenius_error": {
+              "count": 3,
+              "mean": 0.8796695746177027,
+              "std": 0.019787743851867014,
+              "median": 0.8918639555364855,
+              "min": 0.8517594289338037,
+              "max": 0.8953853393828188,
+              "values": [
+                0.8918639555364855,
+                0.8953853393828188,
+                0.8517594289338037
+              ]
+            },
+            "top20_overlap": {
+              "count": 3,
+              "mean": 0.347265625,
+              "std": 0.013821953439773845,
+              "median": 0.34267578125,
+              "min": 0.33310546875,
+              "max": 0.366015625,
+              "values": [
+                0.33310546875,
+                0.34267578125,
+                0.366015625
+              ]
+            }
+          }
+        },
+        "storage": {
+          "exact": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 54678528.0,
+              "std": 0.0,
+              "median": 54678528.0,
+              "min": 54678528.0,
+              "max": 54678528.0,
+              "values": [
+                54678528.0,
+                54678528.0,
+                54678528.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 28196352.0,
+              "std": 0.0,
+              "median": 28196352.0,
+              "min": 28196352.0,
+              "max": 28196352.0,
+              "values": [
+                28196352.0,
+                28196352.0,
+                28196352.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 82874880.0,
+              "std": 0.0,
+              "median": 82874880.0,
+              "min": 82874880.0,
+              "max": 82874880.0,
+              "values": [
+                82874880.0,
+                82874880.0,
+                82874880.0
+              ]
+            }
+          },
+          "c2sif": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 41008896.0,
+              "std": 0.0,
+              "median": 41008896.0,
+              "min": 41008896.0,
+              "max": 41008896.0,
+              "values": [
+                41008896.0,
+                41008896.0,
+                41008896.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 21147264.0,
+              "std": 0.0,
+              "median": 21147264.0,
+              "min": 21147264.0,
+              "max": 21147264.0,
+              "values": [
+                21147264.0,
+                21147264.0,
+                21147264.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 62156160.0,
+              "std": 0.0,
+              "median": 62156160.0,
+              "min": 62156160.0,
+              "max": 62156160.0,
+              "values": [
+                62156160.0,
+                62156160.0,
+                62156160.0
+              ]
+            }
+          },
+          "kd": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 41008896.0,
+              "std": 0.0,
+              "median": 41008896.0,
+              "min": 41008896.0,
+              "max": 41008896.0,
+              "values": [
+                41008896.0,
+                41008896.0,
+                41008896.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 21147264.0,
+              "std": 0.0,
+              "median": 21147264.0,
+              "min": 21147264.0,
+              "max": 21147264.0,
+              "values": [
+                21147264.0,
+                21147264.0,
+                21147264.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 62156160.0,
+              "std": 0.0,
+              "median": 62156160.0,
+              "min": 62156160.0,
+              "max": 62156160.0,
+              "values": [
+                62156160.0,
+                62156160.0,
+                62156160.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "baby": {
+      "config": {
+        "teacher_dimension": 256,
+        "exact_dimension": 512,
+        "target_dimension": 320
+      },
+      "selection": {
+        "selected_candidate_id": "score_mse",
+        "selected_candidate": {
+          "candidate_id": "score_mse",
+          "steps": 1000,
+          "batch_size": 16384,
+          "learning_rate": 0.03,
+          "pairwise_weight": 0.0
+        },
+        "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+        "validation_balanced_mean": 0.05249325502761858,
+        "validation_top20_overlap_mean": 0.7033203125
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed42/score_mse.pt",
+            "sha256": "7b375cc688977642a753cb932b383ff12abee24722d20c76877947e21f5f2c74",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 22260844,
+              "target_dimension": 320,
+              "num_users": 19445,
+              "num_items": 7050,
+              "teacher_scale": {
+                "mean": 1.2695845365524292,
+                "std": 1.4969440698623657,
+                "sample_pairs": 26495
+              },
+              "initial_factor_std": 0.28927792426693416,
+              "labels_used_for_training": false,
+              "dataset": "baby",
+              "seed": 42
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.06943660793365089,
+              "recall@20": 0.10718373352598089,
+              "ndcg@10": 0.03815215209298618,
+              "ndcg@20": 0.047871912921054145,
+              "balanced_score": 0.060719655663902916
+            },
+            "c2sif": {
+              "recall@10": 0.06935089609684622,
+              "recall@20": 0.10676803111747826,
+              "ndcg@10": 0.03807990336686621,
+              "ndcg@20": 0.04772854382328923,
+              "balanced_score": 0.06056780476941158
+            },
+            "kd": {
+              "recall@10": 0.06235732040309054,
+              "recall@20": 0.09622215061016812,
+              "ndcg@10": 0.03386534943639772,
+              "ndcg@20": 0.04259965120710422,
+              "balanced_score": 0.05424141707465015
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9974991476346331,
+            "kd_vs_exact_balanced": 0.8933090361198474,
+            "kd_vs_c2sif_balanced": 0.8955486711323499
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.031179174186514585,
+              "top20_overlap": 0.980859375,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 0.42584171957803185,
+              "top20_overlap": 0.6955078125,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 39823360,
+              "item_bytes": 14438400,
+              "total_embedding_bytes": 54261760,
+              "dimension": 512
+            },
+            "c2sif": {
+              "user_bytes": 24889600,
+              "item_bytes": 9024000,
+              "total_embedding_bytes": 33913600,
+              "dimension": 320
+            },
+            "kd": {
+              "user_bytes": 24889600,
+              "item_bytes": 9024000,
+              "total_embedding_bytes": 33913600,
+              "dimension": 320
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed999/score_mse.pt",
+            "sha256": "ebde02ffdc8517ed22d4808274106b3b099f2c0c4c691972169919dca6e9061a",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 22261801,
+              "target_dimension": 320,
+              "num_users": 19445,
+              "num_items": 7050,
+              "teacher_scale": {
+                "mean": 1.46688711643219,
+                "std": 1.5096787214279175,
+                "sample_pairs": 26495
+              },
+              "initial_factor_std": 0.29050577641837827,
+              "labels_used_for_training": false,
+              "dataset": "baby",
+              "seed": 999
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.0710182770288196,
+              "recall@20": 0.10649767149510016,
+              "ndcg@10": 0.03842959607122278,
+              "ndcg@20": 0.047548868235308545,
+              "balanced_score": 0.060971806401448364
+            },
+            "c2sif": {
+              "recall@10": 0.07120378193276113,
+              "recall@20": 0.10649638581754806,
+              "ndcg@10": 0.03844223394374928,
+              "ndcg@20": 0.047506932738136304,
+              "balanced_score": 0.061002956683751546
+            },
+            "kd": {
+              "recall@10": 0.06377885121649585,
+              "recall@20": 0.09789077825976773,
+              "ndcg@10": 0.034432614191421226,
+              "ndcg@20": 0.043165230707644275,
+              "balanced_score": 0.05519257216498825
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 1.0005108964969496,
+            "kd_vs_exact_balanced": 0.9052146462840761,
+            "kd_vs_c2sif_balanced": 0.9047524114464615
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.029617483817581558,
+              "top20_overlap": 0.98046875,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 0.4067435030438079,
+              "top20_overlap": 0.71298828125,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 39823360,
+              "item_bytes": 14438400,
+              "total_embedding_bytes": 54261760,
+              "dimension": 512
+            },
+            "c2sif": {
+              "user_bytes": 24889600,
+              "item_bytes": 9024000,
+              "total_embedding_bytes": 33913600,
+              "dimension": 320
+            },
+            "kd": {
+              "user_bytes": 24889600,
+              "item_bytes": 9024000,
+              "total_embedding_bytes": 33913600,
+              "dimension": 320
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed2024/score_mse.pt",
+            "sha256": "f01c99d2bcb1c32e6aa084b5818a0199487ca7c83b4db5698c30fe92b4e951e9",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 22262826,
+              "target_dimension": 320,
+              "num_users": 19445,
+              "num_items": 7050,
+              "teacher_scale": {
+                "mean": 1.401121973991394,
+                "std": 1.5139710903167725,
+                "sample_pairs": 26495
+              },
+              "initial_factor_std": 0.29091847113571945,
+              "labels_used_for_training": false,
+              "dataset": "baby",
+              "seed": 2024
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.0708283436799765,
+              "recall@20": 0.10728440597430056,
+              "ndcg@10": 0.03846957062289433,
+              "ndcg@20": 0.047841629296583914,
+              "balanced_score": 0.06115285632393559
+            },
+            "c2sif": {
+              "recall@10": 0.0706740623737281,
+              "recall@20": 0.10720726532117636,
+              "ndcg@10": 0.038348903108350874,
+              "ndcg@20": 0.04772122954714229,
+              "balanced_score": 0.06102210869700285
+            },
+            "kd": {
+              "recall@10": 0.06157589374997451,
+              "recall@20": 0.09764864232079457,
+              "ndcg@10": 0.03357039254815327,
+              "ndcg@20": 0.042879697730296526,
+              "balanced_score": 0.05424019810891306
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9978619538842118,
+            "kd_vs_exact_balanced": 0.8869609920032979,
+            "kd_vs_c2sif_balanced": 0.8888614187070385
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.029458995207973595,
+              "top20_overlap": 0.9802734375,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 0.4052941238264613,
+              "top20_overlap": 0.70146484375,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 39823360,
+              "item_bytes": 14438400,
+              "total_embedding_bytes": 54261760,
+              "dimension": 512
+            },
+            "c2sif": {
+              "user_bytes": 24889600,
+              "item_bytes": 9024000,
+              "total_embedding_bytes": 33913600,
+              "dimension": 320
+            },
+            "kd": {
+              "user_bytes": 24889600,
+              "item_bytes": 9024000,
+              "total_embedding_bytes": 33913600,
+              "dimension": 320
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "metrics": {
+          "exact": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.07042774288081566,
+              "std": 0.0007051146629540366,
+              "median": 0.0708283436799765,
+              "min": 0.06943660793365089,
+              "max": 0.0710182770288196,
+              "values": [
+                0.06943660793365089,
+                0.0710182770288196,
+                0.0708283436799765
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.1069886036651272,
+              "std": 0.00034956595194446984,
+              "median": 0.10718373352598089,
+              "min": 0.10649767149510016,
+              "max": 0.10728440597430056,
+              "values": [
+                0.10718373352598089,
+                0.10649767149510016,
+                0.10728440597430056
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.0383504395957011,
+              "std": 0.00014115698470148564,
+              "median": 0.03842959607122278,
+              "min": 0.03815215209298618,
+              "max": 0.03846957062289433,
+              "values": [
+                0.03815215209298618,
+                0.03842959607122278,
+                0.03846957062289433
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.04775413681764887,
+              "std": 0.00014567238962770324,
+              "median": 0.047841629296583914,
+              "min": 0.047548868235308545,
+              "max": 0.047871912921054145,
+              "values": [
+                0.047871912921054145,
+                0.047548868235308545,
+                0.047841629296583914
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.06094810612976229,
+              "std": 0.00017764567753758564,
+              "median": 0.060971806401448364,
+              "min": 0.060719655663902916,
+              "max": 0.06115285632393559,
+              "values": [
+                0.060719655663902916,
+                0.060971806401448364,
+                0.06115285632393559
+              ]
+            }
+          },
+          "c2sif": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.07040958013444515,
+              "std": 0.0007792131165073359,
+              "median": 0.0706740623737281,
+              "min": 0.06935089609684622,
+              "max": 0.07120378193276113,
+              "values": [
+                0.06935089609684622,
+                0.07120378193276113,
+                0.0706740623737281
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.1068238940854009,
+              "std": 0.00029289124324971923,
+              "median": 0.10676803111747826,
+              "min": 0.10649638581754806,
+              "max": 0.10720726532117636,
+              "values": [
+                0.10676803111747826,
+                0.10649638581754806,
+                0.10720726532117636
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.03829034680632212,
+              "std": 0.00015360662337405133,
+              "median": 0.038348903108350874,
+              "min": 0.03807990336686621,
+              "max": 0.03844223394374928,
+              "values": [
+                0.03807990336686621,
+                0.03844223394374928,
+                0.038348903108350874
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.04765223536952261,
+              "std": 0.00010278785815041931,
+              "median": 0.04772122954714229,
+              "min": 0.047506932738136304,
+              "max": 0.04772854382328923,
+              "values": [
+                0.04772854382328923,
+                0.047506932738136304,
+                0.04772122954714229
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.06086429005005532,
+              "std": 0.0002097925024584928,
+              "median": 0.061002956683751546,
+              "min": 0.06056780476941158,
+              "max": 0.06102210869700285,
+              "values": [
+                0.06056780476941158,
+                0.061002956683751546,
+                0.06102210869700285
+              ]
+            }
+          },
+          "kd": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.06257068845652031,
+              "std": 0.0009119209923722657,
+              "median": 0.06235732040309054,
+              "min": 0.06157589374997451,
+              "max": 0.06377885121649585,
+              "values": [
+                0.06235732040309054,
+                0.06377885121649585,
+                0.06157589374997451
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.09725385706357681,
+              "std": 0.000736193411063268,
+              "median": 0.09764864232079457,
+              "min": 0.09622215061016812,
+              "max": 0.09789077825976773,
+              "values": [
+                0.09622215061016812,
+                0.09789077825976773,
+                0.09764864232079457
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.03395611872532407,
+              "std": 0.00035780426528952985,
+              "median": 0.03386534943639772,
+              "min": 0.03357039254815327,
+              "max": 0.034432614191421226,
+              "values": [
+                0.03386534943639772,
+                0.034432614191421226,
+                0.03357039254815327
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.04288152654834834,
+              "std": 0.00023090048547572058,
+              "median": 0.042879697730296526,
+              "min": 0.04259965120710422,
+              "max": 0.043165230707644275,
+              "values": [
+                0.04259965120710422,
+                0.043165230707644275,
+                0.042879697730296526
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.05455806244951715,
+              "std": 0.00044866639851882126,
+              "median": 0.05424141707465015,
+              "min": 0.05424019810891306,
+              "max": 0.05519257216498825,
+              "values": [
+                0.05424141707465015,
+                0.05519257216498825,
+                0.05424019810891306
+              ]
+            }
+          }
+        },
+        "retention": {
+          "c2sif_vs_exact_balanced": {
+            "count": 3,
+            "mean": 0.9986239993385981,
+            "std": 0.0013424337993185615,
+            "median": 0.9978619538842118,
+            "min": 0.9974991476346331,
+            "max": 1.0005108964969496,
+            "values": [
+              0.9974991476346331,
+              1.0005108964969496,
+              0.9978619538842118
+            ]
+          },
+          "kd_vs_exact_balanced": {
+            "count": 3,
+            "mean": 0.8951615581357405,
+            "std": 0.007566278346059329,
+            "median": 0.8933090361198474,
+            "min": 0.8869609920032979,
+            "max": 0.9052146462840761,
+            "values": [
+              0.8933090361198474,
+              0.9052146462840761,
+              0.8869609920032979
+            ]
+          },
+          "kd_vs_c2sif_balanced": {
+            "count": 3,
+            "mean": 0.8963875004286166,
+            "std": 0.006514529325658903,
+            "median": 0.8955486711323499,
+            "min": 0.8888614187070385,
+            "max": 0.9047524114464615,
+            "values": [
+              0.8955486711323499,
+              0.9047524114464615,
+              0.8888614187070385
+            ]
+          }
+        },
+        "fidelity": {
+          "c2sif": {
+            "row_centered_relative_frobenius_error": {
+              "count": 3,
+              "mean": 0.03008521773735658,
+              "std": 0.0007762453196143005,
+              "median": 0.029617483817581558,
+              "min": 0.029458995207973595,
+              "max": 0.031179174186514585,
+              "values": [
+                0.031179174186514585,
+                0.029617483817581558,
+                0.029458995207973595
+              ]
+            },
+            "top20_overlap": {
+              "count": 3,
+              "mean": 0.9805338541666666,
+              "std": 0.0002435974861181011,
+              "median": 0.98046875,
+              "min": 0.9802734375,
+              "max": 0.980859375,
+              "values": [
+                0.980859375,
+                0.98046875,
+                0.9802734375
+              ]
+            }
+          },
+          "kd": {
+            "row_centered_relative_frobenius_error": {
+              "count": 3,
+              "mean": 0.41262644881610033,
+              "std": 0.009363322452074736,
+              "median": 0.4067435030438079,
+              "min": 0.4052941238264613,
+              "max": 0.42584171957803185,
+              "values": [
+                0.42584171957803185,
+                0.4067435030438079,
+                0.4052941238264613
+              ]
+            },
+            "top20_overlap": {
+              "count": 3,
+              "mean": 0.7033203125,
+              "std": 0.007255975475041313,
+              "median": 0.70146484375,
+              "min": 0.6955078125,
+              "max": 0.71298828125,
+              "values": [
+                0.6955078125,
+                0.71298828125,
+                0.70146484375
+              ]
+            }
+          }
+        },
+        "storage": {
+          "exact": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 39823360.0,
+              "std": 0.0,
+              "median": 39823360.0,
+              "min": 39823360.0,
+              "max": 39823360.0,
+              "values": [
+                39823360.0,
+                39823360.0,
+                39823360.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 14438400.0,
+              "std": 0.0,
+              "median": 14438400.0,
+              "min": 14438400.0,
+              "max": 14438400.0,
+              "values": [
+                14438400.0,
+                14438400.0,
+                14438400.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 54261760.0,
+              "std": 0.0,
+              "median": 54261760.0,
+              "min": 54261760.0,
+              "max": 54261760.0,
+              "values": [
+                54261760.0,
+                54261760.0,
+                54261760.0
+              ]
+            }
+          },
+          "c2sif": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 24889600.0,
+              "std": 0.0,
+              "median": 24889600.0,
+              "min": 24889600.0,
+              "max": 24889600.0,
+              "values": [
+                24889600.0,
+                24889600.0,
+                24889600.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 9024000.0,
+              "std": 0.0,
+              "median": 9024000.0,
+              "min": 9024000.0,
+              "max": 9024000.0,
+              "values": [
+                9024000.0,
+                9024000.0,
+                9024000.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 33913600.0,
+              "std": 0.0,
+              "median": 33913600.0,
+              "min": 33913600.0,
+              "max": 33913600.0,
+              "values": [
+                33913600.0,
+                33913600.0,
+                33913600.0
+              ]
+            }
+          },
+          "kd": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 24889600.0,
+              "std": 0.0,
+              "median": 24889600.0,
+              "min": 24889600.0,
+              "max": 24889600.0,
+              "values": [
+                24889600.0,
+                24889600.0,
+                24889600.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 9024000.0,
+              "std": 0.0,
+              "median": 9024000.0,
+              "min": 9024000.0,
+              "max": 9024000.0,
+              "values": [
+                9024000.0,
+                9024000.0,
+                9024000.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 33913600.0,
+              "std": 0.0,
+              "median": 33913600.0,
+              "min": 33913600.0,
+              "max": 33913600.0,
+              "values": [
+                33913600.0,
+                33913600.0,
+                33913600.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "clothing": {
+      "config": {
+        "teacher_dimension": 256,
+        "exact_dimension": 512,
+        "target_dimension": 384
+      },
+      "selection": {
+        "selected_candidate_id": "score_mse",
+        "selected_candidate": {
+          "candidate_id": "score_mse",
+          "steps": 1000,
+          "batch_size": 16384,
+          "learning_rate": 0.03,
+          "pairwise_weight": 0.0
+        },
+        "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+        "validation_balanced_mean": 0.006983627653939153,
+        "validation_top20_overlap_mean": 0.07132161458333333
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed42/score_mse.pt",
+            "sha256": "4c07c021c72371d466aeec541aa30cc62fcd302ac8a5e4b287a4921d334b14f3",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 23260844,
+              "target_dimension": 384,
+              "num_users": 39387,
+              "num_items": 23033,
+              "teacher_scale": {
+                "mean": 0.024771640077233315,
+                "std": 1.4021824598312378,
+                "sample_pairs": 62420
+              },
+              "initial_factor_std": 0.2674973345999258,
+              "labels_used_for_training": false,
+              "dataset": "clothing",
+              "seed": 42
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.07417839098469763,
+              "recall@20": 0.10698417534429418,
+              "ndcg@10": 0.04145076427680392,
+              "ndcg@20": 0.04979000011507017,
+              "balanced_score": 0.06361622662360802
+            },
+            "c2sif": {
+              "recall@10": 0.07375947103649137,
+              "recall@20": 0.10640784305191345,
+              "ndcg@10": 0.04115371063927856,
+              "ndcg@20": 0.049453082195145694,
+              "balanced_score": 0.0632191204570642
+            },
+            "kd": {
+              "recall@10": 0.007630267177833635,
+              "recall@20": 0.011961706001617644,
+              "ndcg@10": 0.0042156286466920176,
+              "ndcg@20": 0.005322171049840736,
+              "balanced_score": 0.0067269935480140765
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9937577849611648,
+            "kd_vs_exact_balanced": 0.1057433599105937,
+            "kd_vs_c2sif_balanced": 0.10640757889984837
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.03218987071002975,
+              "top20_overlap": 0.97783203125,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 1.4175695295127784,
+              "top20_overlap": 0.0734375,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 80664576,
+              "item_bytes": 47171584,
+              "total_embedding_bytes": 127836160,
+              "dimension": 512
+            },
+            "c2sif": {
+              "user_bytes": 60498432,
+              "item_bytes": 35378688,
+              "total_embedding_bytes": 95877120,
+              "dimension": 384
+            },
+            "kd": {
+              "user_bytes": 60498432,
+              "item_bytes": 35378688,
+              "total_embedding_bytes": 95877120,
+              "dimension": 384
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed999/score_mse.pt",
+            "sha256": "d4a885ba0e8e20f225a44f6a97bdea61b7d23332ea0d3c6fe910fa88724cd58d",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 23261801,
+              "target_dimension": 384,
+              "num_users": 39387,
+              "num_items": 23033,
+              "teacher_scale": {
+                "mean": -0.00047547038411721587,
+                "std": 1.4265553951263428,
+                "sample_pairs": 62420
+              },
+              "initial_factor_std": 0.26981215718355106,
+              "labels_used_for_training": false,
+              "dataset": "clothing",
+              "seed": 999
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.07484539859054291,
+              "recall@20": 0.10686611608616335,
+              "ndcg@10": 0.04128839914154879,
+              "ndcg@20": 0.04943245664177518,
+              "balanced_score": 0.063564018076104
+            },
+            "c2sif": {
+              "recall@10": 0.07454496105193036,
+              "recall@20": 0.10632659797104922,
+              "ndcg@10": 0.04115131709750687,
+              "ndcg@20": 0.049238035784855375,
+              "balanced_score": 0.06330473097616511
+            },
+            "kd": {
+              "recall@10": 0.00861621008623827,
+              "recall@20": 0.012345020776736826,
+              "ndcg@10": 0.004829839614717875,
+              "ndcg@20": 0.005787626058266923,
+              "balanced_score": 0.007384316782570506
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9959208510130928,
+            "kd_vs_exact_balanced": 0.11617133413009548,
+            "kd_vs_c2sif_balanced": 0.11664715525528065
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.032762762122470084,
+              "top20_overlap": 0.9765625,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 1.4221682591358324,
+              "top20_overlap": 0.071484375,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 80664576,
+              "item_bytes": 47171584,
+              "total_embedding_bytes": 127836160,
+              "dimension": 512
+            },
+            "c2sif": {
+              "user_bytes": 60498432,
+              "item_bytes": 35378688,
+              "total_embedding_bytes": 95877120,
+              "dimension": 384
+            },
+            "kd": {
+              "user_bytes": 60498432,
+              "item_bytes": 35378688,
+              "total_embedding_bytes": 95877120,
+              "dimension": 384
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "selected_candidate_id": "score_mse",
+          "checkpoint": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed2024/score_mse.pt",
+            "sha256": "e44a485007c924ce75d2f19b9c474bd45378c11b2a3f2e123d62660b01c685ee",
+            "metadata": {
+              "artifact_type": "c2sif_sampled_score_kd_checkpoint",
+              "protocol_version": "c2sif-sampled-score-kd-v1",
+              "candidate": {
+                "candidate_id": "score_mse",
+                "steps": 1000,
+                "batch_size": 16384,
+                "learning_rate": 0.03,
+                "pairwise_weight": 0.0
+              },
+              "training_seed": 23262826,
+              "target_dimension": 384,
+              "num_users": 39387,
+              "num_items": 23033,
+              "teacher_scale": {
+                "mean": 0.028687523677945137,
+                "std": 1.4322789907455444,
+                "sample_pairs": 62420
+              },
+              "initial_factor_std": 0.2703528826920419,
+              "labels_used_for_training": false,
+              "dataset": "clothing",
+              "seed": 2024
+            }
+          },
+          "test_metrics": {
+            "exact": {
+              "recall@10": 0.07492217035594291,
+              "recall@20": 0.10677755653001295,
+              "ndcg@10": 0.041371362177998715,
+              "ndcg@20": 0.04948286346009531,
+              "balanced_score": 0.0636152506897432
+            },
+            "c2sif": {
+              "recall@10": 0.07427474861780597,
+              "recall@20": 0.1065744438278523,
+              "ndcg@10": 0.041141355849291045,
+              "ndcg@20": 0.04937352552143616,
+              "balanced_score": 0.06332376830765533
+            },
+            "kd": {
+              "recall@10": 0.008336325618677663,
+              "recall@20": 0.01301934285786826,
+              "ndcg@10": 0.0046839257365097935,
+              "ndcg@20": 0.005873335810265434,
+              "balanced_score": 0.00739204567688278
+            }
+          },
+          "retention": {
+            "c2sif_vs_exact_balanced": 0.9954180423887747,
+            "kd_vs_exact_balanced": 0.11619926977784609,
+            "kd_vs_c2sif_balanced": 0.11673414066214283
+          },
+          "fidelity": {
+            "c2sif": {
+              "row_centered_relative_frobenius_error": 0.03282060834568393,
+              "top20_overlap": 0.98095703125,
+              "sample_users": 512,
+              "sample_items": 4096
+            },
+            "kd": {
+              "row_centered_relative_frobenius_error": 1.4141216130624297,
+              "top20_overlap": 0.06904296875,
+              "sample_users": 512,
+              "sample_items": 4096
+            }
+          },
+          "storage": {
+            "exact": {
+              "user_bytes": 80664576,
+              "item_bytes": 47171584,
+              "total_embedding_bytes": 127836160,
+              "dimension": 512
+            },
+            "c2sif": {
+              "user_bytes": 60498432,
+              "item_bytes": 35378688,
+              "total_embedding_bytes": 95877120,
+              "dimension": 384
+            },
+            "kd": {
+              "user_bytes": 60498432,
+              "item_bytes": 35378688,
+              "total_embedding_bytes": 95877120,
+              "dimension": 384
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "metrics": {
+          "exact": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.07464865331039448,
+              "std": 0.0003339994682810348,
+              "median": 0.07484539859054291,
+              "min": 0.07417839098469763,
+              "max": 0.07492217035594291,
+              "values": [
+                0.07417839098469763,
+                0.07484539859054291,
+                0.07492217035594291
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.10687594932015683,
+              "std": 8.463786769456211e-05,
+              "median": 0.10686611608616335,
+              "min": 0.10677755653001295,
+              "max": 0.10698417534429418,
+              "values": [
+                0.10698417534429418,
+                0.10686611608616335,
+                0.10677755653001295
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.04137017519878381,
+              "std": 6.629060253332405e-05,
+              "median": 0.041371362177998715,
+              "min": 0.04128839914154879,
+              "max": 0.04145076427680392,
+              "values": [
+                0.04145076427680392,
+                0.04128839914154879,
+                0.041371362177998715
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.049568440072313556,
+              "std": 0.00015801234391237638,
+              "median": 0.04948286346009531,
+              "min": 0.04943245664177518,
+              "max": 0.04979000011507017,
+              "values": [
+                0.04979000011507017,
+                0.04943245664177518,
+                0.04948286346009531
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.06359849846315174,
+              "std": 2.4384570667382055e-05,
+              "median": 0.0636152506897432,
+              "min": 0.063564018076104,
+              "max": 0.06361622662360802,
+              "values": [
+                0.06361622662360802,
+                0.063564018076104,
+                0.0636152506897432
+              ]
+            }
+          },
+          "c2sif": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.07419306023540924,
+              "std": 0.00032583573054790517,
+              "median": 0.07427474861780597,
+              "min": 0.07375947103649137,
+              "max": 0.07454496105193036,
+              "values": [
+                0.07375947103649137,
+                0.07454496105193036,
+                0.07427474861780597
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.10643629495027165,
+              "std": 0.0001031633819846076,
+              "median": 0.10640784305191345,
+              "min": 0.10632659797104922,
+              "max": 0.1065744438278523,
+              "values": [
+                0.10640784305191345,
+                0.10632659797104922,
+                0.1065744438278523
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.041148794528692155,
+              "std": 5.349936072989051e-06,
+              "median": 0.04115131709750687,
+              "min": 0.041141355849291045,
+              "max": 0.04115371063927856,
+              "values": [
+                0.04115371063927856,
+                0.04115131709750687,
+                0.041141355849291045
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.049354881167145745,
+              "std": 8.877668089037798e-05,
+              "median": 0.04937352552143616,
+              "min": 0.049238035784855375,
+              "max": 0.049453082195145694,
+              "values": [
+                0.049453082195145694,
+                0.049238035784855375,
+                0.04937352552143616
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.06328253991362821,
+              "std": 4.5512823106780746e-05,
+              "median": 0.06330473097616511,
+              "min": 0.0632191204570642,
+              "max": 0.06332376830765533,
+              "values": [
+                0.0632191204570642,
+                0.06330473097616511,
+                0.06332376830765533
+              ]
+            }
+          },
+          "kd": {
+            "recall@10": {
+              "count": 3,
+              "mean": 0.008194267627583188,
+              "std": 0.00041485435941118396,
+              "median": 0.008336325618677663,
+              "min": 0.007630267177833635,
+              "max": 0.00861621008623827,
+              "values": [
+                0.007630267177833635,
+                0.00861621008623827,
+                0.008336325618677663
+              ]
+            },
+            "recall@20": {
+              "count": 3,
+              "mean": 0.012442023212074244,
+              "std": 0.00043719258477316694,
+              "median": 0.012345020776736826,
+              "min": 0.011961706001617644,
+              "max": 0.01301934285786826,
+              "values": [
+                0.011961706001617644,
+                0.012345020776736826,
+                0.01301934285786826
+              ]
+            },
+            "ndcg@10": {
+              "count": 3,
+              "mean": 0.0045764646659732285,
+              "std": 0.0002620110552011928,
+              "median": 0.0046839257365097935,
+              "min": 0.0042156286466920176,
+              "max": 0.004829839614717875,
+              "values": [
+                0.0042156286466920176,
+                0.004829839614717875,
+                0.0046839257365097935
+              ]
+            },
+            "ndcg@20": {
+              "count": 3,
+              "mean": 0.005661044306124364,
+              "std": 0.00024216090142040376,
+              "median": 0.005787626058266923,
+              "min": 0.005322171049840736,
+              "max": 0.005873335810265434,
+              "values": [
+                0.005322171049840736,
+                0.005787626058266923,
+                0.005873335810265434
+              ]
+            },
+            "balanced_score": {
+              "count": 3,
+              "mean": 0.007167785335822454,
+              "std": 0.0003117028329475601,
+              "median": 0.007384316782570506,
+              "min": 0.0067269935480140765,
+              "max": 0.00739204567688278,
+              "values": [
+                0.0067269935480140765,
+                0.007384316782570506,
+                0.00739204567688278
+              ]
+            }
+          }
+        },
+        "retention": {
+          "c2sif_vs_exact_balanced": {
+            "count": 3,
+            "mean": 0.9950322261210108,
+            "std": 0.0009242490034632692,
+            "median": 0.9954180423887747,
+            "min": 0.9937577849611648,
+            "max": 0.9959208510130928,
+            "values": [
+              0.9937577849611648,
+              0.9959208510130928,
+              0.9954180423887747
+            ]
+          },
+          "kd_vs_exact_balanced": {
+            "count": 3,
+            "mean": 0.11270465460617843,
+            "std": 0.004922391896844849,
+            "median": 0.11617133413009548,
+            "min": 0.1057433599105937,
+            "max": 0.11619926977784609,
+            "values": [
+              0.1057433599105937,
+              0.11617133413009548,
+              0.11619926977784609
+            ]
+          },
+          "kd_vs_c2sif_balanced": {
+            "count": 3,
+            "mean": 0.11326295827242394,
+            "std": 0.004847615315575472,
+            "median": 0.11664715525528065,
+            "min": 0.10640757889984837,
+            "max": 0.11673414066214283,
+            "values": [
+              0.10640757889984837,
+              0.11664715525528065,
+              0.11673414066214283
+            ]
+          }
+        },
+        "fidelity": {
+          "c2sif": {
+            "row_centered_relative_frobenius_error": {
+              "count": 3,
+              "mean": 0.03259108039272792,
+              "std": 0.00028467929734246595,
+              "median": 0.032762762122470084,
+              "min": 0.03218987071002975,
+              "max": 0.03282060834568393,
+              "values": [
+                0.03218987071002975,
+                0.032762762122470084,
+                0.03282060834568393
+              ]
+            },
+            "top20_overlap": {
+              "count": 3,
+              "mean": 0.9784505208333333,
+              "std": 0.0018465956515212073,
+              "median": 0.97783203125,
+              "min": 0.9765625,
+              "max": 0.98095703125,
+              "values": [
+                0.97783203125,
+                0.9765625,
+                0.98095703125
+              ]
+            }
+          },
+          "kd": {
+            "row_centered_relative_frobenius_error": {
+              "count": 3,
+              "mean": 1.4179531339036802,
+              "std": 0.003296209186746843,
+              "median": 1.4175695295127784,
+              "min": 1.4141216130624297,
+              "max": 1.4221682591358324,
+              "values": [
+                1.4175695295127784,
+                1.4221682591358324,
+                1.4141216130624297
+              ]
+            },
+            "top20_overlap": {
+              "count": 3,
+              "mean": 0.07132161458333333,
+              "std": 0.0017977475613911557,
+              "median": 0.071484375,
+              "min": 0.06904296875,
+              "max": 0.0734375,
+              "values": [
+                0.0734375,
+                0.071484375,
+                0.06904296875
+              ]
+            }
+          }
+        },
+        "storage": {
+          "exact": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 80664576.0,
+              "std": 0.0,
+              "median": 80664576.0,
+              "min": 80664576.0,
+              "max": 80664576.0,
+              "values": [
+                80664576.0,
+                80664576.0,
+                80664576.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 47171584.0,
+              "std": 0.0,
+              "median": 47171584.0,
+              "min": 47171584.0,
+              "max": 47171584.0,
+              "values": [
+                47171584.0,
+                47171584.0,
+                47171584.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 127836160.0,
+              "std": 0.0,
+              "median": 127836160.0,
+              "min": 127836160.0,
+              "max": 127836160.0,
+              "values": [
+                127836160.0,
+                127836160.0,
+                127836160.0
+              ]
+            }
+          },
+          "c2sif": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 60498432.0,
+              "std": 0.0,
+              "median": 60498432.0,
+              "min": 60498432.0,
+              "max": 60498432.0,
+              "values": [
+                60498432.0,
+                60498432.0,
+                60498432.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 35378688.0,
+              "std": 0.0,
+              "median": 35378688.0,
+              "min": 35378688.0,
+              "max": 35378688.0,
+              "values": [
+                35378688.0,
+                35378688.0,
+                35378688.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 95877120.0,
+              "std": 0.0,
+              "median": 95877120.0,
+              "min": 95877120.0,
+              "max": 95877120.0,
+              "values": [
+                95877120.0,
+                95877120.0,
+                95877120.0
+              ]
+            }
+          },
+          "kd": {
+            "user_bytes": {
+              "count": 3,
+              "mean": 60498432.0,
+              "std": 0.0,
+              "median": 60498432.0,
+              "min": 60498432.0,
+              "max": 60498432.0,
+              "values": [
+                60498432.0,
+                60498432.0,
+                60498432.0
+              ]
+            },
+            "item_bytes": {
+              "count": 3,
+              "mean": 35378688.0,
+              "std": 0.0,
+              "median": 35378688.0,
+              "min": 35378688.0,
+              "max": 35378688.0,
+              "values": [
+                35378688.0,
+                35378688.0,
+                35378688.0
+              ]
+            },
+            "total_embedding_bytes": {
+              "count": 3,
+              "mean": 95877120.0,
+              "std": 0.0,
+              "median": 95877120.0,
+              "min": 95877120.0,
+              "max": 95877120.0,
+              "values": [
+                95877120.0,
+                95877120.0,
+                95877120.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.8.10 (default, Jun  4 2021, 15:09:15) \n[GCC 7.5.0]",
+    "numpy": "1.24.2",
+    "torch": "2.0.0+cu118",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  }
+}

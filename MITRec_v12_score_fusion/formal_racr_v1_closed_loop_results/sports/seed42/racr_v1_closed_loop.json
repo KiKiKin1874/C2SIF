@@ -1,0 +1,248 @@
+{
+  "dataset": "sports",
+  "seed": 42,
+  "selected_gamma": 1.0,
+  "selected_tau": 0.75,
+  "candidate_k": 100,
+  "degree_thresholds_from_train": {
+    "median": 7.0,
+    "p90": 23.0
+  },
+  "analysis": {
+    "all_targets": {
+      "target_count": 40029,
+      "route_mean": 0.040583768913066025,
+      "route_std": 0.11144409265634461,
+      "correction_mean": 0.0157555066828877,
+      "correction_std": 0.04991955515975337,
+      "Static_Hit@20_percent": 12.143695820530116,
+      "RACR_Hit@20_percent": 11.896375128032176,
+      "RACR_minus_Static_Hit@20_pp": -0.2473206924979401
+    },
+    "group_head": {
+      "target_count": 16126,
+      "route_mean": 0.07126240274172191,
+      "route_std": 0.14438726538272043,
+      "correction_mean": 0.02740666237079503,
+      "correction_std": 0.06429653768101526,
+      "Static_Hit@20_percent": 23.874488403819917,
+      "RACR_Hit@20_percent": 23.502418454669478,
+      "RACR_minus_Static_Hit@20_pp": -0.3720699491504398
+    },
+    "group_head__hittype_a0_only_hit": {
+      "target_count": 589,
+      "route_mean": 0.011374228777177801,
+      "route_std": 0.061129460605314656,
+      "correction_mean": 0.0011328655608316715,
+      "correction_std": 0.00871905512204957,
+      "Static_Hit@20_percent": 57.38539898132428,
+      "RACR_Hit@20_percent": 92.52971137521223,
+      "RACR_minus_Static_Hit@20_pp": 35.14431239388795
+    },
+    "group_head__hittype_a3_only_hit": {
+      "target_count": 589,
+      "route_mean": 0.25877320441847224,
+      "route_std": 0.12086896007730584,
+      "correction_mean": 0.14152775032814852,
+      "correction_std": 0.06605932171992096,
+      "Static_Hit@20_percent": 58.064516129032256,
+      "RACR_Hit@20_percent": 16.6383701188455,
+      "RACR_minus_Static_Hit@20_pp": -41.426146010186756
+    },
+    "group_head__hittype_both_hit": {
+      "target_count": 3150,
+      "route_mean": 0.19376574735403818,
+      "route_std": 0.2143655818381175,
+      "correction_mean": 0.07359473497807537,
+      "correction_std": 0.10506289753293031,
+      "Static_Hit@20_percent": 99.96825396825396,
+      "RACR_Hit@20_percent": 99.74603174603175,
+      "RACR_minus_Static_Hit@20_pp": -0.22222222222221433
+    },
+    "group_head__hittype_neither_hit": {
+      "target_count": 11798,
+      "route_mean": 0.03218329922830577,
+      "route_std": 0.08855575373636626,
+      "correction_mean": 0.010689042164086544,
+      "correction_std": 0.030790769818598417,
+      "Static_Hit@20_percent": 0.17799627055433123,
+      "RACR_Hit@20_percent": 0.04238006441769791,
+      "RACR_minus_Static_Hit@20_pp": -0.13561620613663333
+    },
+    "group_mid": {
+      "target_count": 13008,
+      "route_mean": 0.027329874183874055,
+      "route_std": 0.08711773642679706,
+      "correction_mean": 0.010495510905483759,
+      "correction_std": 0.039843266480053666,
+      "Static_Hit@20_percent": 6.43450184501845,
+      "RACR_Hit@20_percent": 6.203874538745388,
+      "RACR_minus_Static_Hit@20_pp": -0.23062730627306216
+    },
+    "group_mid__hittype_a0_only_hit": {
+      "target_count": 151,
+      "route_mean": 0.011927762419430128,
+      "route_std": 0.059223874638849934,
+      "correction_mean": 0.0011377148054433535,
+      "correction_std": 0.007633895526269485,
+      "Static_Hit@20_percent": 56.95364238410596,
+      "RACR_Hit@20_percent": 92.05298013245033,
+      "RACR_minus_Static_Hit@20_pp": 35.09933774834437
+    },
+    "group_mid__hittype_a3_only_hit": {
+      "target_count": 190,
+      "route_mean": 0.2320792577927932,
+      "route_std": 0.11315668057063899,
+      "correction_mean": 0.12524662114942148,
+      "correction_std": 0.07154150640350548,
+      "Static_Hit@20_percent": 53.1578947368421,
+      "RACR_Hit@20_percent": 13.157894736842104,
+      "RACR_minus_Static_Hit@20_pp": -40.0
+    },
+    "group_mid__hittype_both_hit": {
+      "target_count": 642,
+      "route_mean": 0.2171201248042376,
+      "route_std": 0.19778707838908316,
+      "correction_mean": 0.08844244141936236,
+      "correction_std": 0.11162404779035309,
+      "Static_Hit@20_percent": 99.84423676012462,
+      "RACR_Hit@20_percent": 99.84423676012462,
+      "RACR_minus_Static_Hit@20_pp": 0.0
+    },
+    "group_mid__hittype_neither_hit": {
+      "target_count": 12025,
+      "route_mean": 0.01415548708137618,
+      "route_std": 0.055794134361685524,
+      "correction_mean": 0.00463841210089731,
+      "correction_std": 0.020064841804912702,
+      "Static_Hit@20_percent": 0.07484407484407485,
+      "RACR_Hit@20_percent": 0.016632016632016633,
+      "RACR_minus_Static_Hit@20_pp": -0.058212058212058215
+    },
+    "group_tail": {
+      "target_count": 10895,
+      "route_mean": 0.010999832567625432,
+      "route_std": 0.056872563679377826,
+      "correction_mean": 0.004790429899893372,
+      "correction_std": 0.02805650866431902,
+      "Static_Hit@20_percent": 1.5970628728774667,
+      "RACR_Hit@20_percent": 1.5144561725562184,
+      "RACR_minus_Static_Hit@20_pp": -0.08260670032124828
+    },
+    "group_tail__hittype_a0_only_hit": {
+      "target_count": 24,
+      "route_mean": 0.026533142208031532,
+      "route_std": 0.0854006337283527,
+      "correction_mean": 0.0047394216551174635,
+      "correction_std": 0.022125507186451978,
+      "Static_Hit@20_percent": 58.333333333333336,
+      "RACR_Hit@20_percent": 91.66666666666667,
+      "RACR_minus_Static_Hit@20_pp": 33.333333333333336
+    },
+    "group_tail__hittype_a3_only_hit": {
+      "target_count": 56,
+      "route_mean": 0.26533284563837306,
+      "route_std": 0.0951487758715393,
+      "correction_mean": 0.13964040240043532,
+      "correction_std": 0.06642328249999846,
+      "Static_Hit@20_percent": 46.42857142857143,
+      "RACR_Hit@20_percent": 10.714285714285714,
+      "RACR_minus_Static_Hit@20_pp": -35.714285714285715
+    },
+    "group_tail__hittype_both_hit": {
+      "target_count": 134,
+      "route_mean": 0.26965223180113906,
+      "route_std": 0.1846501865603983,
+      "correction_mean": 0.12167742716467769,
+      "correction_std": 0.1214335463316568,
+      "Static_Hit@20_percent": 100.0,
+      "RACR_Hit@20_percent": 100.0,
+      "RACR_minus_Static_Hit@20_pp": 0.0
+    },
+    "group_tail__hittype_neither_hit": {
+      "target_count": 10681,
+      "route_mean": 0.00638651268553364,
+      "route_std": 0.040092437270855937,
+      "correction_mean": 0.002617109808550162,
+      "correction_std": 0.01795098521128674,
+      "Static_Hit@20_percent": 0.0,
+      "RACR_Hit@20_percent": 0.02808725774740193,
+      "RACR_minus_Static_Hit@20_pp": 0.02808725774740193
+    },
+    "hittype_a0_only_hit": {
+      "target_count": 764,
+      "route_mean": 0.011959827602204756,
+      "route_std": 0.06172633139747779,
+      "correction_mean": 0.0012471189406735863,
+      "correction_std": 0.009268236633781887,
+      "Static_Hit@20_percent": 57.32984293193717,
+      "RACR_Hit@20_percent": 92.40837696335079,
+      "RACR_minus_Static_Hit@20_pp": 35.07853403141362
+    },
+    "hittype_a3_only_hit": {
+      "target_count": 835,
+      "route_mean": 0.2531390607651015,
+      "route_std": 0.11814939852671433,
+      "correction_mean": 0.13769648562406459,
+      "correction_std": 0.06770962878449409,
+      "Static_Hit@20_percent": 56.16766467065868,
+      "RACR_Hit@20_percent": 15.449101796407186,
+      "RACR_minus_Static_Hit@20_pp": -40.7185628742515
+    },
+    "hittype_both_hit": {
+      "target_count": 3926,
+      "route_mean": 0.20017489132727787,
+      "route_std": 0.21136515956424443,
+      "correction_mean": 0.07766384050235234,
+      "correction_std": 0.10721780050533093,
+      "Static_Hit@20_percent": 99.9490575649516,
+      "RACR_Hit@20_percent": 99.77075904228222,
+      "RACR_minus_Static_Hit@20_pp": -0.17829852266937962
+    },
+    "hittype_neither_hit": {
+      "target_count": 34504,
+      "route_mean": 0.017914810991284627,
+      "route_std": 0.06617884772793632,
+      "correction_mean": 0.006081601403614289,
+      "correction_std": 0.02399867537341227,
+      "Static_Hit@20_percent": 0.08694644099234872,
+      "RACR_Hit@20_percent": 0.02898214699744957,
+      "RACR_minus_Static_Hit@20_pp": -0.05796429399489915
+    }
+  },
+  "previous_test_results": {
+    "A0": {
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "ndcg@10": 0.044882337008261386,
+      "recall@20": 0.11805679291774013,
+      "ndcg@20": 0.05436910834020905
+    },
+    "A3": {
+      "users": 35598,
+      "recall@10": 0.08152315048910365,
+      "ndcg@10": 0.04505969426073165,
+      "recall@20": 0.12045483427372862,
+      "ndcg@20": 0.05509798845240569
+    },
+    "StaticFusion": {
+      "users": 35598,
+      "recall@10": 0.08433490556362627,
+      "ndcg@10": 0.04680101417410159,
+      "recall@20": 0.1227512670142874,
+      "ndcg@20": 0.05670011189783343
+    },
+    "RACR": {
+      "users": 35598,
+      "recall@10": 0.08224150054800652,
+      "ndcg@10": 0.04549229693559869,
+      "recall@20": 0.12002764334004853,
+      "ndcg@20": 0.05522101352297969
+    },
+    "racr_route_mean_routeable": 0.08916761730201882,
+    "racr_route_std_routeable": 0.12567710166402962,
+    "racr_intervention_mean_per_user": 0.09033027817773272,
+    "racr_routeable_fraction": 0.007294695801469444
+  },
+  "note": "Route and correction are measured on test targets. Popularity groups use training interactions only; test labels are used only for post-hoc analysis."
+}

@@ -1,0 +1,119 @@
+{
+  "dataset": "sports",
+  "seed": 42,
+  "method": "Complementarity-aware user-item residual dynamic gate V2",
+  "evaluation_protocol": "A0/A3 fixed; gate trained on validation split with pairwise loss; test evaluated once",
+  "feature_names": [
+    "z0",
+    "z3",
+    "z3_minus_z0",
+    "abs_z3_minus_z0",
+    "max_z0_z3",
+    "min_z0_z3",
+    "rank0_percentile",
+    "rank3_percentile",
+    "rank3_minus_rank0",
+    "top0_flag",
+    "top3_flag",
+    "both_top_flag",
+    "item_popularity_norm",
+    "user_activity_norm",
+    "tail_flag",
+    "mid_flag",
+    "head_flag"
+  ],
+  "degree_thresholds_from_train": {
+    "median": 7.0,
+    "p90": 23.0
+  },
+  "gate_meta": {
+    "best_dev_loss": 1.918373465538025,
+    "input_dim": 17,
+    "hidden_dim": 64,
+    "dropout": 0.1,
+    "alpha_scale": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs_ran": 50,
+    "alpha_reg": 0.01
+  },
+  "test_results": {
+    "A0": {
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "ndcg@10": 0.044882337008261386,
+      "recall@20": 0.11805679291774013,
+      "ndcg@20": 0.05436910834020905
+    },
+    "A3": {
+      "users": 35598,
+      "recall@10": 0.08152315048910365,
+      "ndcg@10": 0.04505969426073165,
+      "recall@20": 0.12045483427372862,
+      "ndcg@20": 0.05509798845240569
+    },
+    "Fixed_0.5": {
+      "users": 35598,
+      "recall@10": 0.08433490556362627,
+      "ndcg@10": 0.04680101417410159,
+      "recall@20": 0.1227512670142874,
+      "ndcg@20": 0.05670011189783343
+    },
+    "DynamicGateV2": {
+      "users": 35598,
+      "recall@10": 0.08392584031383964,
+      "ndcg@10": 0.04660082068382396,
+      "recall@20": 0.12235424096413478,
+      "ndcg@20": 0.05650243823550194
+    },
+    "dynamic_gate_v2_alpha_mean_all_scored_items": 0.49961710935753156,
+    "dynamic_gate_v2_alpha_std_all_scored_items": 0.1985714985207791
+  },
+  "comparisons": {
+    "A3_vs_A0": {
+      "changes_percent": {
+        "recall@10": 0.2615670304073922,
+        "recall@20": 2.0312607997571175,
+        "ndcg@10": 0.39516046688392636,
+        "ndcg@20": 1.3406144305986232
+      },
+      "average_percent": 1.0071506819117648,
+      "worst_percent": 0.2615670304073922,
+      "positive_count": 4
+    },
+    "Fixed_0.5_vs_A0": {
+      "changes_percent": {
+        "recall@10": 3.7196150595376976,
+        "recall@20": 3.976454027358087,
+        "ndcg@10": 4.274904770415669,
+        "ndcg@20": 4.2873676409007295
+      },
+      "average_percent": 4.064585374553046,
+      "worst_percent": 3.7196150595376976,
+      "positive_count": 4
+    },
+    "DynamicGateV2_vs_A0": {
+      "changes_percent": {
+        "recall@10": 3.216524554383888,
+        "recall@20": 3.6401531332373507,
+        "ndcg@10": 3.8288640701714214,
+        "ndcg@20": 3.9237904766504563
+      },
+      "average_percent": 3.652333058610779,
+      "worst_percent": 3.216524554383888,
+      "positive_count": 4
+    },
+    "DynamicGateV2_vs_Fixed_0.5": {
+      "changes_percent": {
+        "recall@10": -0.4850485656594678,
+        "recall@20": -0.3234394722022835,
+        "ndcg@10": -0.42775459850699965,
+        "ndcg@20": -0.3486301097388909
+      },
+      "average_percent": -0.39621818652691043,
+      "worst_percent": -0.4850485656594678,
+      "positive_count": 0
+    }
+  },
+  "model_path": "formal_dynamic_gate_v2_results/sports/seed42/dynamic_gate_v2_model.pt"
+}

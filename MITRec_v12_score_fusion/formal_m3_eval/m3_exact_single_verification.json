@@ -1,0 +1,349 @@
+{
+  "validation_only": true,
+  "test_used": false,
+  "construction": "concat(sqrt(w_m)*U_m), concat(sqrt(w_m)*V_m)",
+  "results": [
+    {
+      "dataset": "sports",
+      "seed": 42,
+      "weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "teacher_dim": 192,
+      "teacher_count": 3,
+      "exact_dim": 576,
+      "max_abs_score_error": 1.049041748046875e-05,
+      "mean_abs_score_error": 1.9642525466982562e-07,
+      "top20_mean_set_overlap": 1.0,
+      "top20_exact_set_match_rate": 1.0,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.0834095451475157,
+          "exact_single": 0.0834095451475157,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.11989878573881263,
+          "exact_single": 0.11989878573881263,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.04620815375974138,
+          "exact_single": 0.04620815375974138,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.05550955563115882,
+          "exact_single": 0.05550955563115882,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "sports",
+      "seed": 999,
+      "weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "teacher_dim": 192,
+      "teacher_count": 3,
+      "exact_dim": 576,
+      "max_abs_score_error": 1.621246337890625e-05,
+      "mean_abs_score_error": 1.9526975586694827e-07,
+      "top20_mean_set_overlap": 1.0,
+      "top20_exact_set_match_rate": 1.0,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.08170260958755468,
+          "exact_single": 0.08170260958755468,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.11979424707030965,
+          "exact_single": 0.11979424707030965,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.04570767107557714,
+          "exact_single": 0.04570767107557714,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.055421311615419536,
+          "exact_single": 0.055421311615419536,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "sports",
+      "seed": 2024,
+      "weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "teacher_dim": 192,
+      "teacher_count": 3,
+      "exact_dim": 576,
+      "max_abs_score_error": 1.1444091796875e-05,
+      "mean_abs_score_error": 1.8740157171934533e-07,
+      "top20_mean_set_overlap": 0.9999985954267093,
+      "top20_exact_set_match_rate": 0.9999719085341873,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.08163607071476267,
+          "exact_single": 0.08163607071476267,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.12044422836667562,
+          "exact_single": 0.12044422836667562,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.04482044089554154,
+          "exact_single": 0.04482044089554154,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.05469520325844292,
+          "exact_single": 0.05469520325844292,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "baby",
+      "seed": 42,
+      "weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "teacher_dim": 256,
+      "teacher_count": 3,
+      "exact_dim": 768,
+      "max_abs_score_error": 2.47955322265625e-05,
+      "mean_abs_score_error": 5.438050495406209e-07,
+      "top20_mean_set_overlap": 1.0,
+      "top20_exact_set_match_rate": 1.0,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.06959844004457015,
+          "exact_single": 0.06959844004457015,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.10385978767953569,
+          "exact_single": 0.10385978767953569,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.037696875819433096,
+          "exact_single": 0.037696875819433096,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.046463694052514964,
+          "exact_single": 0.046463694052514964,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "baby",
+      "seed": 999,
+      "weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "teacher_dim": 256,
+      "teacher_count": 3,
+      "exact_dim": 768,
+      "max_abs_score_error": 3.62396240234375e-05,
+      "mean_abs_score_error": 5.739993013081105e-07,
+      "top20_mean_set_overlap": 0.9999974286448959,
+      "top20_exact_set_match_rate": 0.9999485728979172,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.06942328178378576,
+          "exact_single": 0.06942328178378576,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.10530525658450574,
+          "exact_single": 0.10530525658450574,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.03781876107780861,
+          "exact_single": 0.03781876107780861,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.04692311656229468,
+          "exact_single": 0.04692311656229468,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "baby",
+      "seed": 2024,
+      "weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "teacher_dim": 256,
+      "teacher_count": 3,
+      "exact_dim": 768,
+      "max_abs_score_error": 3.0517578125e-05,
+      "mean_abs_score_error": 5.371819002074586e-07,
+      "top20_mean_set_overlap": 1.0,
+      "top20_exact_set_match_rate": 1.0,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.06914686111009072,
+          "exact_single": 0.06914686111009072,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.10510946626014768,
+          "exact_single": 0.10510946626014768,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.037569867184644126,
+          "exact_single": 0.037569867184644126,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.04673761469890427,
+          "exact_single": 0.04673761469890427,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "clothing",
+      "seed": 42,
+      "weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "teacher_dim": 256,
+      "teacher_count": 3,
+      "exact_dim": 768,
+      "max_abs_score_error": 2.86102294921875e-05,
+      "mean_abs_score_error": 3.9389280499871256e-07,
+      "top20_mean_set_overlap": 1.0,
+      "top20_exact_set_match_rate": 1.0,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.07501004170971419,
+          "exact_single": 0.07501004170971419,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.10907500392228855,
+          "exact_single": 0.10907500392228855,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.04129128960299329,
+          "exact_single": 0.04129128960299329,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.04990440242685668,
+          "exact_single": 0.04990440242685668,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "clothing",
+      "seed": 999,
+      "weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "teacher_dim": 256,
+      "teacher_count": 3,
+      "exact_dim": 768,
+      "max_abs_score_error": 2.86102294921875e-05,
+      "mean_abs_score_error": 3.9484546209912093e-07,
+      "top20_mean_set_overlap": 1.0,
+      "top20_exact_set_match_rate": 1.0,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.07445486699047518,
+          "exact_single": 0.07445486699047518,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.10640120747897427,
+          "exact_single": 0.10640120747897427,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.04102555527480568,
+          "exact_single": 0.04102555527480568,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.04910551974035903,
+          "exact_single": 0.04910551974035903,
+          "absolute_delta": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "clothing",
+      "seed": 2024,
+      "weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "teacher_dim": 256,
+      "teacher_count": 3,
+      "exact_dim": 768,
+      "max_abs_score_error": 2.86102294921875e-05,
+      "mean_abs_score_error": 3.988986731832111e-07,
+      "top20_mean_set_overlap": 0.9999974610912229,
+      "top20_exact_set_match_rate": 0.9999492218244599,
+      "metrics": {
+        "recall@10": {
+          "direct_fusion": 0.07534205285747672,
+          "exact_single": 0.07534205285747672,
+          "absolute_delta": 0.0
+        },
+        "recall@20": {
+          "direct_fusion": 0.10793063961622115,
+          "exact_single": 0.10793063961622115,
+          "absolute_delta": 0.0
+        },
+        "ndcg@10": {
+          "direct_fusion": 0.04134852912107287,
+          "exact_single": 0.04134852912107287,
+          "absolute_delta": 0.0
+        },
+        "ndcg@20": {
+          "direct_fusion": 0.04955736848541172,
+          "exact_single": 0.04955736848541172,
+          "absolute_delta": 0.0
+        }
+      }
+    }
+  ]
+}

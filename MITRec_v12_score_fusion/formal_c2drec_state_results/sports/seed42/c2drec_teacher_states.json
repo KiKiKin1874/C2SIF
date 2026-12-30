@@ -1,0 +1,3671 @@
+{
+  "dataset": "sports",
+  "seed": 42,
+  "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+  "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz",
+  "protocol": {
+    "sampled_train_edges": 30000,
+    "negative_pool_size": 64,
+    "thresholds": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "validation_test_targets_used": false,
+    "negative_exclusion": "training positives only"
+  },
+  "embedding_shapes": {
+    "user": [
+      35598,
+      192
+    ],
+    "item": [
+      18357,
+      192
+    ]
+  },
+  "popularity_boundaries": {
+    "item_median_degree": 7.0,
+    "item_p90_degree": 23.0,
+    "user_median_degree": 4.0,
+    "user_p90_degree": 11.0
+  },
+  "results": {
+    "random": {
+      "margin_a0": {
+        "count": 30000,
+        "mean": 9.306776324359577,
+        "std": 1.9834248515672874,
+        "min": -1.474046230316162,
+        "p25": 8.072664737701416,
+        "median": 9.297844409942627,
+        "p75": 10.537140369415283,
+        "p90": 11.729627513885498,
+        "max": 21.160497665405273
+      },
+      "margin_a3": {
+        "count": 30000,
+        "mean": 9.04462204577128,
+        "std": 2.1067773542530244,
+        "min": -1.7827978134155273,
+        "p25": 7.73624575138092,
+        "median": 9.000022411346436,
+        "p75": 10.324971199035645,
+        "p90": 11.646186828613283,
+        "max": 20.588727951049805
+      },
+      "margin_correlation": 0.8610439236333329,
+      "a0_positive_margin_rate": 0.9998,
+      "a3_positive_margin_rate": 0.9997,
+      "sign_disagreement_rate": 0.00016666666666666666,
+      "a0_scale": 9.297844409942627,
+      "a3_scale": 9.000022411346436,
+      "threshold_rows": [
+        {
+          "tau_normalized": 0.0,
+          "tau_a0_raw": 0.0,
+          "tau_a3_raw": 0.0,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 29990,
+                "rate": 0.9996666666666667
+              },
+              "a0_specific": {
+                "count": 4,
+                "rate": 0.00013333333333333334
+              },
+              "a3_specific": {
+                "count": 1,
+                "rate": 3.3333333333333335e-05
+              },
+              "uncertain": {
+                "count": 5,
+                "rate": 0.00016666666666666666
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6788,
+                  "rate": 0.9994110718492344
+                },
+                "a0_specific": {
+                  "count": 1,
+                  "rate": 0.00014723203769140164
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3,
+                  "rate": 0.00044169611307420494
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 10555,
+                  "rate": 0.9995265151515151
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.0001893939393939394
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 9.46969696969697e-05
+                },
+                "uncertain": {
+                  "count": 2,
+                  "rate": 0.0001893939393939394
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12647,
+                  "rate": 0.999920936116382
+                },
+                "a0_specific": {
+                  "count": 1,
+                  "rate": 7.906388361796332e-05
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 0,
+                  "rate": 0.0
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8440,
+                  "rate": 1.0
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 0,
+                  "rate": 0.0
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12889,
+                  "rate": 0.9998448529982158
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2,
+                  "rate": 0.0001551470017841905
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 8661,
+                  "rate": 0.9990771715307417
+                },
+                "a0_specific": {
+                  "count": 4,
+                  "rate": 0.0004614142346291383
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00011535355865728458
+                },
+                "uncertain": {
+                  "count": 3,
+                  "rate": 0.0003460606759718537
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.25,
+          "tau_a0_raw": 2.3244611024856567,
+          "tau_a3_raw": 2.250005602836609,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 29905,
+                "rate": 0.9968333333333333
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 95,
+                "rate": 0.0031666666666666666
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6761,
+                  "rate": 0.9954358068315665
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 31,
+                  "rate": 0.0045641931684334515
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 10524,
+                  "rate": 0.9965909090909091
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 36,
+                  "rate": 0.003409090909090909
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12620,
+                  "rate": 0.997786211258697
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 28,
+                  "rate": 0.002213788741302973
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8430,
+                  "rate": 0.9988151658767772
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 10,
+                  "rate": 0.001184834123222749
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12863,
+                  "rate": 0.9978279419750213
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 28,
+                  "rate": 0.0021720580249786673
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 8612,
+                  "rate": 0.9934248471565348
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 57,
+                  "rate": 0.006575152843465221
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.5,
+          "tau_a0_raw": 4.6489222049713135,
+          "tau_a3_raw": 4.500011205673218,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 29385,
+                "rate": 0.9795
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 615,
+                "rate": 0.0205
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6608,
+                  "rate": 0.9729093050647821
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 184,
+                  "rate": 0.027090694935217905
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 10318,
+                  "rate": 0.9770833333333333
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 242,
+                  "rate": 0.022916666666666665
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12459,
+                  "rate": 0.985056925996205
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 189,
+                  "rate": 0.014943074003795066
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8407,
+                  "rate": 0.9960900473933649
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 33,
+                  "rate": 0.003909952606635071
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12640,
+                  "rate": 0.9805290512760841
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 251,
+                  "rate": 0.01947094872391591
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 8338,
+                  "rate": 0.9618179720844388
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 331,
+                  "rate": 0.0381820279155612
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.75,
+          "tau_a0_raw": 6.97338330745697,
+          "tau_a3_raw": 6.750016808509827,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 25447,
+                "rate": 0.8482333333333333
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 4553,
+                "rate": 0.15176666666666666
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 5395,
+                  "rate": 0.7943168433451119
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1397,
+                  "rate": 0.2056831566548881
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 8868,
+                  "rate": 0.8397727272727272
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1692,
+                  "rate": 0.16022727272727272
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 11184,
+                  "rate": 0.8842504743833017
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1464,
+                  "rate": 0.1157495256166983
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 7925,
+                  "rate": 0.9389810426540285
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 515,
+                  "rate": 0.06101895734597156
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 10810,
+                  "rate": 0.8385695446435497
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2081,
+                  "rate": 0.16143045535645023
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 6712,
+                  "rate": 0.7742530857076941
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1957,
+                  "rate": 0.22574691429230592
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 1.0,
+          "tau_a0_raw": 9.297844409942627,
+          "tau_a3_raw": 9.000022411346436,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 12297,
+                "rate": 0.4099
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 17703,
+                "rate": 0.5901
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 2029,
+                  "rate": 0.29873380447585396
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4763,
+                  "rate": 0.701266195524146
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 3994,
+                  "rate": 0.378219696969697
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6566,
+                  "rate": 0.6217803030303031
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 6274,
+                  "rate": 0.4960468058191018
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6374,
+                  "rate": 0.5039531941808981
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 4751,
+                  "rate": 0.5629146919431279
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3689,
+                  "rate": 0.437085308056872
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 4637,
+                  "rate": 0.35970832363664573
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 8254,
+                  "rate": 0.6402916763633543
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 2909,
+                  "rate": 0.33556350213404085
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 5760,
+                  "rate": 0.6644364978659592
+                }
+              }
+            }
+          }
+        }
+      ],
+      "recommended_threshold": {
+        "tau_normalized": 0.0,
+        "tau_a0_raw": 0.0,
+        "tau_a3_raw": 0.0,
+        "states": {
+          "overall": {
+            "count": 30000,
+            "consensus": {
+              "count": 29990,
+              "rate": 0.9996666666666667
+            },
+            "a0_specific": {
+              "count": 4,
+              "rate": 0.00013333333333333334
+            },
+            "a3_specific": {
+              "count": 1,
+              "rate": 3.3333333333333335e-05
+            },
+            "uncertain": {
+              "count": 5,
+              "rate": 0.00016666666666666666
+            }
+          },
+          "by_positive_item_group": {
+            "tail": {
+              "count": 6792,
+              "consensus": {
+                "count": 6788,
+                "rate": 0.9994110718492344
+              },
+              "a0_specific": {
+                "count": 1,
+                "rate": 0.00014723203769140164
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 3,
+                "rate": 0.00044169611307420494
+              }
+            },
+            "mid": {
+              "count": 10560,
+              "consensus": {
+                "count": 10555,
+                "rate": 0.9995265151515151
+              },
+              "a0_specific": {
+                "count": 2,
+                "rate": 0.0001893939393939394
+              },
+              "a3_specific": {
+                "count": 1,
+                "rate": 9.46969696969697e-05
+              },
+              "uncertain": {
+                "count": 2,
+                "rate": 0.0001893939393939394
+              }
+            },
+            "head": {
+              "count": 12648,
+              "consensus": {
+                "count": 12647,
+                "rate": 0.999920936116382
+              },
+              "a0_specific": {
+                "count": 1,
+                "rate": 7.906388361796332e-05
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "by_user_activity_group": {
+            "low": {
+              "count": 8440,
+              "consensus": {
+                "count": 8440,
+                "rate": 1.0
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 0,
+                "rate": 0.0
+              }
+            },
+            "mid": {
+              "count": 12891,
+              "consensus": {
+                "count": 12889,
+                "rate": 0.9998448529982158
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 2,
+                "rate": 0.0001551470017841905
+              }
+            },
+            "high": {
+              "count": 8669,
+              "consensus": {
+                "count": 8661,
+                "rate": 0.9990771715307417
+              },
+              "a0_specific": {
+                "count": 4,
+                "rate": 0.0004614142346291383
+              },
+              "a3_specific": {
+                "count": 1,
+                "rate": 0.00011535355865728458
+              },
+              "uncertain": {
+                "count": 3,
+                "rate": 0.0003460606759718537
+              }
+            }
+          }
+        }
+      }
+    },
+    "hard_a0": {
+      "margin_a0": {
+        "count": 30000,
+        "mean": 5.148243638459841,
+        "std": 2.080544701851934,
+        "min": -7.649971008300781,
+        "p25": 3.8720595836639404,
+        "median": 5.211238622665405,
+        "p75": 6.491430640220642,
+        "p90": 7.6599170684814455,
+        "max": 18.48752784729004
+      },
+      "margin_a3": {
+        "count": 30000,
+        "mean": 5.080599941221873,
+        "std": 2.3475621814576595,
+        "min": -7.609282493591309,
+        "p25": 3.5951071977615356,
+        "median": 5.123227596282959,
+        "p75": 6.590531945228577,
+        "p90": 7.937869596481324,
+        "max": 19.246829986572266
+      },
+      "margin_correlation": 0.8830122879530982,
+      "a0_positive_margin_rate": 0.9868,
+      "a3_positive_margin_rate": 0.9804333333333334,
+      "sign_disagreement_rate": 0.011833333333333333,
+      "a0_scale": 5.213008642196655,
+      "a3_scale": 5.123995542526245,
+      "threshold_rows": [
+        {
+          "tau_normalized": 0.0,
+          "tau_a0_raw": 0.0,
+          "tau_a3_raw": 0.0,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 29331,
+                "rate": 0.9777
+              },
+              "a0_specific": {
+                "count": 273,
+                "rate": 0.0091
+              },
+              "a3_specific": {
+                "count": 82,
+                "rate": 0.0027333333333333333
+              },
+              "uncertain": {
+                "count": 314,
+                "rate": 0.010466666666666668
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6592,
+                  "rate": 0.9705535924617197
+                },
+                "a0_specific": {
+                  "count": 71,
+                  "rate": 0.010453474676089517
+                },
+                "a3_specific": {
+                  "count": 31,
+                  "rate": 0.0045641931684334515
+                },
+                "uncertain": {
+                  "count": 98,
+                  "rate": 0.014428739693757362
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 10314,
+                  "rate": 0.9767045454545454
+                },
+                "a0_specific": {
+                  "count": 101,
+                  "rate": 0.009564393939393939
+                },
+                "a3_specific": {
+                  "count": 23,
+                  "rate": 0.002178030303030303
+                },
+                "uncertain": {
+                  "count": 122,
+                  "rate": 0.011553030303030303
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12425,
+                  "rate": 0.9823687539531942
+                },
+                "a0_specific": {
+                  "count": 101,
+                  "rate": 0.007985452245414295
+                },
+                "a3_specific": {
+                  "count": 28,
+                  "rate": 0.002213788741302973
+                },
+                "uncertain": {
+                  "count": 94,
+                  "rate": 0.0074320050600885515
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8423,
+                  "rate": 0.9979857819905213
+                },
+                "a0_specific": {
+                  "count": 6,
+                  "rate": 0.0007109004739336493
+                },
+                "a3_specific": {
+                  "count": 3,
+                  "rate": 0.00035545023696682463
+                },
+                "uncertain": {
+                  "count": 8,
+                  "rate": 0.0009478672985781991
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12723,
+                  "rate": 0.986967651850128
+                },
+                "a0_specific": {
+                  "count": 62,
+                  "rate": 0.004809557055309906
+                },
+                "a3_specific": {
+                  "count": 25,
+                  "rate": 0.0019393375223023814
+                },
+                "uncertain": {
+                  "count": 81,
+                  "rate": 0.006283453572259716
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 8185,
+                  "rate": 0.9441688776098742
+                },
+                "a0_specific": {
+                  "count": 205,
+                  "rate": 0.023647479524743338
+                },
+                "a3_specific": {
+                  "count": 54,
+                  "rate": 0.006229092167493368
+                },
+                "uncertain": {
+                  "count": 225,
+                  "rate": 0.02595455069788903
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.25,
+          "tau_a0_raw": 1.3032521605491638,
+          "tau_a3_raw": 1.2809988856315613,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 28194,
+                "rate": 0.9398
+              },
+              "a0_specific": {
+                "count": 91,
+                "rate": 0.003033333333333333
+              },
+              "a3_specific": {
+                "count": 17,
+                "rate": 0.0005666666666666667
+              },
+              "uncertain": {
+                "count": 1698,
+                "rate": 0.0566
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6250,
+                  "rate": 0.9202002355712603
+                },
+                "a0_specific": {
+                  "count": 21,
+                  "rate": 0.0030918727915194345
+                },
+                "a3_specific": {
+                  "count": 9,
+                  "rate": 0.001325088339222615
+                },
+                "uncertain": {
+                  "count": 512,
+                  "rate": 0.07538280329799764
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 9880,
+                  "rate": 0.9356060606060606
+                },
+                "a0_specific": {
+                  "count": 32,
+                  "rate": 0.0030303030303030303
+                },
+                "a3_specific": {
+                  "count": 4,
+                  "rate": 0.0003787878787878788
+                },
+                "uncertain": {
+                  "count": 644,
+                  "rate": 0.06098484848484848
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12064,
+                  "rate": 0.9538266919671095
+                },
+                "a0_specific": {
+                  "count": 38,
+                  "rate": 0.003004427577482606
+                },
+                "a3_specific": {
+                  "count": 4,
+                  "rate": 0.00031625553447185326
+                },
+                "uncertain": {
+                  "count": 542,
+                  "rate": 0.04285262492093612
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8371,
+                  "rate": 0.991824644549763
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.00023696682464454977
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "uncertain": {
+                  "count": 66,
+                  "rate": 0.007819905213270141
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12325,
+                  "rate": 0.9560933984950741
+                },
+                "a0_specific": {
+                  "count": 23,
+                  "rate": 0.001784190520518191
+                },
+                "a3_specific": {
+                  "count": 5,
+                  "rate": 0.0003878675044604763
+                },
+                "uncertain": {
+                  "count": 538,
+                  "rate": 0.04173454347994725
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 7498,
+                  "rate": 0.8649209828123198
+                },
+                "a0_specific": {
+                  "count": 66,
+                  "rate": 0.007613334871380782
+                },
+                "a3_specific": {
+                  "count": 11,
+                  "rate": 0.0012688891452301303
+                },
+                "uncertain": {
+                  "count": 1094,
+                  "rate": 0.12619679317106933
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.5,
+          "tau_a0_raw": 2.6065043210983276,
+          "tau_a3_raw": 2.5619977712631226,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 25430,
+                "rate": 0.8476666666666667
+              },
+              "a0_specific": {
+                "count": 12,
+                "rate": 0.0004
+              },
+              "a3_specific": {
+                "count": 1,
+                "rate": 3.3333333333333335e-05
+              },
+              "uncertain": {
+                "count": 4557,
+                "rate": 0.1519
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 5495,
+                  "rate": 0.809040047114252
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.0002944640753828033
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00014723203769140164
+                },
+                "uncertain": {
+                  "count": 1294,
+                  "rate": 0.19051825677267373
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 8816,
+                  "rate": 0.8348484848484848
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.0001893939393939394
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1742,
+                  "rate": 0.1649621212121212
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 11119,
+                  "rate": 0.8791113219481341
+                },
+                "a0_specific": {
+                  "count": 8,
+                  "rate": 0.0006325110689437065
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1521,
+                  "rate": 0.1202561669829222
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8176,
+                  "rate": 0.9687203791469194
+                },
+                "a0_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "uncertain": {
+                  "count": 262,
+                  "rate": 0.03104265402843602
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 11220,
+                  "rate": 0.8703746800093088
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.0001551470017841905
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1669,
+                  "rate": 0.12947017298890698
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 6034,
+                  "rate": 0.6960433729380552
+                },
+                "a0_specific": {
+                  "count": 9,
+                  "rate": 0.0010381820279155613
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2626,
+                  "rate": 0.3029184450340293
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.75,
+          "tau_a0_raw": 3.9097564816474915,
+          "tau_a3_raw": 3.842996656894684,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 20033,
+                "rate": 0.6677666666666666
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 9967,
+                "rate": 0.3322333333333333
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 4094,
+                  "rate": 0.6027679623085983
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2698,
+                  "rate": 0.39723203769140164
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 6779,
+                  "rate": 0.6419507575757576
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3781,
+                  "rate": 0.3580492424242424
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 9160,
+                  "rate": 0.724225173940544
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3488,
+                  "rate": 0.275774826059456
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 7585,
+                  "rate": 0.898696682464455
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 855,
+                  "rate": 0.10130331753554503
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 8659,
+                  "rate": 0.6717089442246529
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4232,
+                  "rate": 0.3282910557753471
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 3789,
+                  "rate": 0.43707463375245126
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4880,
+                  "rate": 0.5629253662475487
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 1.0,
+          "tau_a0_raw": 5.213008642196655,
+          "tau_a3_raw": 5.123995542526245,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 12627,
+                "rate": 0.4209
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 17373,
+                "rate": 0.5791
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 2312,
+                  "rate": 0.3404004711425206
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4480,
+                  "rate": 0.6595995288574794
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 4060,
+                  "rate": 0.38446969696969696
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6500,
+                  "rate": 0.615530303030303
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 6255,
+                  "rate": 0.49454459203036055
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6393,
+                  "rate": 0.5054554079696395
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 5980,
+                  "rate": 0.7085308056872038
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2460,
+                  "rate": 0.2914691943127962
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 4984,
+                  "rate": 0.38662632844620276
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 7907,
+                  "rate": 0.6133736715537972
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 1663,
+                  "rate": 0.19183296804706426
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 7006,
+                  "rate": 0.8081670319529357
+                }
+              }
+            }
+          }
+        }
+      ],
+      "recommended_threshold": {
+        "tau_normalized": 0.0,
+        "tau_a0_raw": 0.0,
+        "tau_a3_raw": 0.0,
+        "states": {
+          "overall": {
+            "count": 30000,
+            "consensus": {
+              "count": 29331,
+              "rate": 0.9777
+            },
+            "a0_specific": {
+              "count": 273,
+              "rate": 0.0091
+            },
+            "a3_specific": {
+              "count": 82,
+              "rate": 0.0027333333333333333
+            },
+            "uncertain": {
+              "count": 314,
+              "rate": 0.010466666666666668
+            }
+          },
+          "by_positive_item_group": {
+            "tail": {
+              "count": 6792,
+              "consensus": {
+                "count": 6592,
+                "rate": 0.9705535924617197
+              },
+              "a0_specific": {
+                "count": 71,
+                "rate": 0.010453474676089517
+              },
+              "a3_specific": {
+                "count": 31,
+                "rate": 0.0045641931684334515
+              },
+              "uncertain": {
+                "count": 98,
+                "rate": 0.014428739693757362
+              }
+            },
+            "mid": {
+              "count": 10560,
+              "consensus": {
+                "count": 10314,
+                "rate": 0.9767045454545454
+              },
+              "a0_specific": {
+                "count": 101,
+                "rate": 0.009564393939393939
+              },
+              "a3_specific": {
+                "count": 23,
+                "rate": 0.002178030303030303
+              },
+              "uncertain": {
+                "count": 122,
+                "rate": 0.011553030303030303
+              }
+            },
+            "head": {
+              "count": 12648,
+              "consensus": {
+                "count": 12425,
+                "rate": 0.9823687539531942
+              },
+              "a0_specific": {
+                "count": 101,
+                "rate": 0.007985452245414295
+              },
+              "a3_specific": {
+                "count": 28,
+                "rate": 0.002213788741302973
+              },
+              "uncertain": {
+                "count": 94,
+                "rate": 0.0074320050600885515
+              }
+            }
+          },
+          "by_user_activity_group": {
+            "low": {
+              "count": 8440,
+              "consensus": {
+                "count": 8423,
+                "rate": 0.9979857819905213
+              },
+              "a0_specific": {
+                "count": 6,
+                "rate": 0.0007109004739336493
+              },
+              "a3_specific": {
+                "count": 3,
+                "rate": 0.00035545023696682463
+              },
+              "uncertain": {
+                "count": 8,
+                "rate": 0.0009478672985781991
+              }
+            },
+            "mid": {
+              "count": 12891,
+              "consensus": {
+                "count": 12723,
+                "rate": 0.986967651850128
+              },
+              "a0_specific": {
+                "count": 62,
+                "rate": 0.004809557055309906
+              },
+              "a3_specific": {
+                "count": 25,
+                "rate": 0.0019393375223023814
+              },
+              "uncertain": {
+                "count": 81,
+                "rate": 0.006283453572259716
+              }
+            },
+            "high": {
+              "count": 8669,
+              "consensus": {
+                "count": 8185,
+                "rate": 0.9441688776098742
+              },
+              "a0_specific": {
+                "count": 205,
+                "rate": 0.023647479524743338
+              },
+              "a3_specific": {
+                "count": 54,
+                "rate": 0.006229092167493368
+              },
+              "uncertain": {
+                "count": 225,
+                "rate": 0.02595455069788903
+              }
+            }
+          }
+        }
+      }
+    },
+    "hard_a3": {
+      "margin_a0": {
+        "count": 30000,
+        "mean": 5.480029130005836,
+        "std": 2.245554321665822,
+        "min": -7.649971008300781,
+        "p25": 4.081049919128418,
+        "median": 5.551590204238892,
+        "p75": 6.946672677993774,
+        "p90": 8.216808319091797,
+        "max": 18.48752784729004
+      },
+      "margin_a3": {
+        "count": 30000,
+        "mean": 4.734051491769155,
+        "std": 2.170352394363216,
+        "min": -7.609282493591309,
+        "p25": 3.3950566053390503,
+        "median": 4.775378942489624,
+        "p75": 6.120578765869141,
+        "p90": 7.3421581268310545,
+        "max": 19.246829986572266
+      },
+      "margin_correlation": 0.8809620700313674,
+      "a0_positive_margin_rate": 0.9869333333333333,
+      "a3_positive_margin_rate": 0.9800666666666666,
+      "sign_disagreement_rate": 0.012133333333333333,
+      "a0_scale": 5.55253529548645,
+      "a3_scale": 4.7763352394104,
+      "threshold_rows": [
+        {
+          "tau_normalized": 0.0,
+          "tau_a0_raw": 0.0,
+          "tau_a3_raw": 0.0,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 29323,
+                "rate": 0.9774333333333334
+              },
+              "a0_specific": {
+                "count": 285,
+                "rate": 0.0095
+              },
+              "a3_specific": {
+                "count": 79,
+                "rate": 0.0026333333333333334
+              },
+              "uncertain": {
+                "count": 313,
+                "rate": 0.010433333333333333
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6589,
+                  "rate": 0.9701118963486455
+                },
+                "a0_specific": {
+                  "count": 76,
+                  "rate": 0.011189634864546525
+                },
+                "a3_specific": {
+                  "count": 30,
+                  "rate": 0.00441696113074205
+                },
+                "uncertain": {
+                  "count": 97,
+                  "rate": 0.01428150765606596
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 10309,
+                  "rate": 0.9762310606060606
+                },
+                "a0_specific": {
+                  "count": 107,
+                  "rate": 0.010132575757575757
+                },
+                "a3_specific": {
+                  "count": 22,
+                  "rate": 0.0020833333333333333
+                },
+                "uncertain": {
+                  "count": 122,
+                  "rate": 0.011553030303030303
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12425,
+                  "rate": 0.9823687539531942
+                },
+                "a0_specific": {
+                  "count": 102,
+                  "rate": 0.008064516129032258
+                },
+                "a3_specific": {
+                  "count": 27,
+                  "rate": 0.0021347248576850096
+                },
+                "uncertain": {
+                  "count": 94,
+                  "rate": 0.0074320050600885515
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8423,
+                  "rate": 0.9979857819905213
+                },
+                "a0_specific": {
+                  "count": 6,
+                  "rate": 0.0007109004739336493
+                },
+                "a3_specific": {
+                  "count": 3,
+                  "rate": 0.00035545023696682463
+                },
+                "uncertain": {
+                  "count": 8,
+                  "rate": 0.0009478672985781991
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12723,
+                  "rate": 0.986967651850128
+                },
+                "a0_specific": {
+                  "count": 63,
+                  "rate": 0.004887130556202001
+                },
+                "a3_specific": {
+                  "count": 25,
+                  "rate": 0.0019393375223023814
+                },
+                "uncertain": {
+                  "count": 80,
+                  "rate": 0.006205880071367621
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 8177,
+                  "rate": 0.9432460491406159
+                },
+                "a0_specific": {
+                  "count": 216,
+                  "rate": 0.02491636866997347
+                },
+                "a3_specific": {
+                  "count": 51,
+                  "rate": 0.005883031491521513
+                },
+                "uncertain": {
+                  "count": 225,
+                  "rate": 0.02595455069788903
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.25,
+          "tau_a0_raw": 1.3881338238716125,
+          "tau_a3_raw": 1.1940838098526,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 28182,
+                "rate": 0.9394
+              },
+              "a0_specific": {
+                "count": 91,
+                "rate": 0.003033333333333333
+              },
+              "a3_specific": {
+                "count": 17,
+                "rate": 0.0005666666666666667
+              },
+              "uncertain": {
+                "count": 1710,
+                "rate": 0.057
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6243,
+                  "rate": 0.9191696113074205
+                },
+                "a0_specific": {
+                  "count": 23,
+                  "rate": 0.003386336866902238
+                },
+                "a3_specific": {
+                  "count": 9,
+                  "rate": 0.001325088339222615
+                },
+                "uncertain": {
+                  "count": 517,
+                  "rate": 0.07611896348645465
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 9871,
+                  "rate": 0.9347537878787879
+                },
+                "a0_specific": {
+                  "count": 34,
+                  "rate": 0.0032196969696969696
+                },
+                "a3_specific": {
+                  "count": 4,
+                  "rate": 0.0003787878787878788
+                },
+                "uncertain": {
+                  "count": 651,
+                  "rate": 0.06164772727272727
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12068,
+                  "rate": 0.9541429475015812
+                },
+                "a0_specific": {
+                  "count": 34,
+                  "rate": 0.002688172043010753
+                },
+                "a3_specific": {
+                  "count": 4,
+                  "rate": 0.00031625553447185326
+                },
+                "uncertain": {
+                  "count": 542,
+                  "rate": 0.04285262492093612
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8371,
+                  "rate": 0.991824644549763
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.00023696682464454977
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "uncertain": {
+                  "count": 66,
+                  "rate": 0.007819905213270141
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12332,
+                  "rate": 0.9566364130013187
+                },
+                "a0_specific": {
+                  "count": 22,
+                  "rate": 0.0017066170196260958
+                },
+                "a3_specific": {
+                  "count": 5,
+                  "rate": 0.0003878675044604763
+                },
+                "uncertain": {
+                  "count": 532,
+                  "rate": 0.04126910247459468
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 7479,
+                  "rate": 0.8627292651978313
+                },
+                "a0_specific": {
+                  "count": 67,
+                  "rate": 0.007728688430038067
+                },
+                "a3_specific": {
+                  "count": 11,
+                  "rate": 0.0012688891452301303
+                },
+                "uncertain": {
+                  "count": 1112,
+                  "rate": 0.12827315722690044
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.5,
+          "tau_a0_raw": 2.776267647743225,
+          "tau_a3_raw": 2.3881676197052,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 25418,
+                "rate": 0.8472666666666666
+              },
+              "a0_specific": {
+                "count": 14,
+                "rate": 0.00046666666666666666
+              },
+              "a3_specific": {
+                "count": 1,
+                "rate": 3.3333333333333335e-05
+              },
+              "uncertain": {
+                "count": 4567,
+                "rate": 0.15223333333333333
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 5491,
+                  "rate": 0.8084511189634864
+                },
+                "a0_specific": {
+                  "count": 3,
+                  "rate": 0.00044169611307420494
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00014723203769140164
+                },
+                "uncertain": {
+                  "count": 1297,
+                  "rate": 0.19095995288574794
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 8825,
+                  "rate": 0.8357007575757576
+                },
+                "a0_specific": {
+                  "count": 3,
+                  "rate": 0.0002840909090909091
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1732,
+                  "rate": 0.1640151515151515
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 11102,
+                  "rate": 0.8777672359266288
+                },
+                "a0_specific": {
+                  "count": 8,
+                  "rate": 0.0006325110689437065
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1538,
+                  "rate": 0.12160025300442757
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8188,
+                  "rate": 0.9701421800947867
+                },
+                "a0_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "uncertain": {
+                  "count": 250,
+                  "rate": 0.02962085308056872
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 11228,
+                  "rate": 0.8709952680164456
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.0001551470017841905
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1661,
+                  "rate": 0.12884958498177024
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 6002,
+                  "rate": 0.692352059061022
+                },
+                "a0_specific": {
+                  "count": 11,
+                  "rate": 0.0012688891452301303
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2656,
+                  "rate": 0.30637905179374786
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.75,
+          "tau_a0_raw": 4.164401471614838,
+          "tau_a3_raw": 3.5822514295578003,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 20021,
+                "rate": 0.6673666666666667
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 9979,
+                "rate": 0.33263333333333334
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 4076,
+                  "rate": 0.6001177856301532
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2716,
+                  "rate": 0.3998822143698469
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 6772,
+                  "rate": 0.6412878787878787
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3788,
+                  "rate": 0.3587121212121212
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 9173,
+                  "rate": 0.7252530044275775
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3475,
+                  "rate": 0.2747469955724225
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 7581,
+                  "rate": 0.8982227488151658
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 859,
+                  "rate": 0.10177725118483412
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 8690,
+                  "rate": 0.6741137227523079
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4201,
+                  "rate": 0.3258862772476922
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 3750,
+                  "rate": 0.43257584496481716
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4919,
+                  "rate": 0.5674241550351828
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 1.0,
+          "tau_a0_raw": 5.55253529548645,
+          "tau_a3_raw": 4.7763352394104,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 12547,
+                "rate": 0.41823333333333335
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 17453,
+                "rate": 0.5817666666666667
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 2314,
+                  "rate": 0.3406949352179034
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4478,
+                  "rate": 0.6593050647820966
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 4070,
+                  "rate": 0.3854166666666667
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6490,
+                  "rate": 0.6145833333333334
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 6163,
+                  "rate": 0.4872707147375079
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6485,
+                  "rate": 0.5127292852624921
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 5981,
+                  "rate": 0.7086492890995261
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2459,
+                  "rate": 0.29135071090047393
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 4910,
+                  "rate": 0.38088588938018775
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 7981,
+                  "rate": 0.6191141106198123
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 1656,
+                  "rate": 0.19102549313646325
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 7013,
+                  "rate": 0.8089745068635368
+                }
+              }
+            }
+          }
+        }
+      ],
+      "recommended_threshold": {
+        "tau_normalized": 0.0,
+        "tau_a0_raw": 0.0,
+        "tau_a3_raw": 0.0,
+        "states": {
+          "overall": {
+            "count": 30000,
+            "consensus": {
+              "count": 29323,
+              "rate": 0.9774333333333334
+            },
+            "a0_specific": {
+              "count": 285,
+              "rate": 0.0095
+            },
+            "a3_specific": {
+              "count": 79,
+              "rate": 0.0026333333333333334
+            },
+            "uncertain": {
+              "count": 313,
+              "rate": 0.010433333333333333
+            }
+          },
+          "by_positive_item_group": {
+            "tail": {
+              "count": 6792,
+              "consensus": {
+                "count": 6589,
+                "rate": 0.9701118963486455
+              },
+              "a0_specific": {
+                "count": 76,
+                "rate": 0.011189634864546525
+              },
+              "a3_specific": {
+                "count": 30,
+                "rate": 0.00441696113074205
+              },
+              "uncertain": {
+                "count": 97,
+                "rate": 0.01428150765606596
+              }
+            },
+            "mid": {
+              "count": 10560,
+              "consensus": {
+                "count": 10309,
+                "rate": 0.9762310606060606
+              },
+              "a0_specific": {
+                "count": 107,
+                "rate": 0.010132575757575757
+              },
+              "a3_specific": {
+                "count": 22,
+                "rate": 0.0020833333333333333
+              },
+              "uncertain": {
+                "count": 122,
+                "rate": 0.011553030303030303
+              }
+            },
+            "head": {
+              "count": 12648,
+              "consensus": {
+                "count": 12425,
+                "rate": 0.9823687539531942
+              },
+              "a0_specific": {
+                "count": 102,
+                "rate": 0.008064516129032258
+              },
+              "a3_specific": {
+                "count": 27,
+                "rate": 0.0021347248576850096
+              },
+              "uncertain": {
+                "count": 94,
+                "rate": 0.0074320050600885515
+              }
+            }
+          },
+          "by_user_activity_group": {
+            "low": {
+              "count": 8440,
+              "consensus": {
+                "count": 8423,
+                "rate": 0.9979857819905213
+              },
+              "a0_specific": {
+                "count": 6,
+                "rate": 0.0007109004739336493
+              },
+              "a3_specific": {
+                "count": 3,
+                "rate": 0.00035545023696682463
+              },
+              "uncertain": {
+                "count": 8,
+                "rate": 0.0009478672985781991
+              }
+            },
+            "mid": {
+              "count": 12891,
+              "consensus": {
+                "count": 12723,
+                "rate": 0.986967651850128
+              },
+              "a0_specific": {
+                "count": 63,
+                "rate": 0.004887130556202001
+              },
+              "a3_specific": {
+                "count": 25,
+                "rate": 0.0019393375223023814
+              },
+              "uncertain": {
+                "count": 80,
+                "rate": 0.006205880071367621
+              }
+            },
+            "high": {
+              "count": 8669,
+              "consensus": {
+                "count": 8177,
+                "rate": 0.9432460491406159
+              },
+              "a0_specific": {
+                "count": 216,
+                "rate": 0.02491636866997347
+              },
+              "a3_specific": {
+                "count": 51,
+                "rate": 0.005883031491521513
+              },
+              "uncertain": {
+                "count": 225,
+                "rate": 0.02595455069788903
+              }
+            }
+          }
+        }
+      }
+    },
+    "hard_union": {
+      "margin_a0": {
+        "count": 30000,
+        "mean": 5.273750685135523,
+        "std": 2.1616419587778823,
+        "min": -7.649971008300781,
+        "p25": 3.930224061012268,
+        "median": 5.328160285949707,
+        "p75": 6.666917204856873,
+        "p90": 7.900989389419557,
+        "max": 18.48752784729004
+      },
+      "margin_a3": {
+        "count": 30000,
+        "mean": 4.848093219502767,
+        "std": 2.2453482342668227,
+        "min": -7.609282493591309,
+        "p25": 3.449717879295349,
+        "median": 4.880354166030884,
+        "p75": 6.269229054450989,
+        "p90": 7.5731908798217775,
+        "max": 19.246829986572266
+      },
+      "margin_correlation": 0.854715683342178,
+      "a0_positive_margin_rate": 0.9868666666666667,
+      "a3_positive_margin_rate": 0.9801666666666666,
+      "sign_disagreement_rate": 0.0121,
+      "a0_scale": 5.32879376411438,
+      "a3_scale": 4.881215572357178,
+      "threshold_rows": [
+        {
+          "tau_normalized": 0.0,
+          "tau_a0_raw": 0.0,
+          "tau_a3_raw": 0.0,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 29324,
+                "rate": 0.9774666666666667
+              },
+              "a0_specific": {
+                "count": 282,
+                "rate": 0.0094
+              },
+              "a3_specific": {
+                "count": 81,
+                "rate": 0.0027
+              },
+              "uncertain": {
+                "count": 313,
+                "rate": 0.010433333333333333
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6590,
+                  "rate": 0.9702591283863369
+                },
+                "a0_specific": {
+                  "count": 74,
+                  "rate": 0.010895170789163721
+                },
+                "a3_specific": {
+                  "count": 31,
+                  "rate": 0.0045641931684334515
+                },
+                "uncertain": {
+                  "count": 97,
+                  "rate": 0.01428150765606596
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 10309,
+                  "rate": 0.9762310606060606
+                },
+                "a0_specific": {
+                  "count": 106,
+                  "rate": 0.010037878787878788
+                },
+                "a3_specific": {
+                  "count": 23,
+                  "rate": 0.002178030303030303
+                },
+                "uncertain": {
+                  "count": 122,
+                  "rate": 0.011553030303030303
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12425,
+                  "rate": 0.9823687539531942
+                },
+                "a0_specific": {
+                  "count": 102,
+                  "rate": 0.008064516129032258
+                },
+                "a3_specific": {
+                  "count": 27,
+                  "rate": 0.0021347248576850096
+                },
+                "uncertain": {
+                  "count": 94,
+                  "rate": 0.0074320050600885515
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8423,
+                  "rate": 0.9979857819905213
+                },
+                "a0_specific": {
+                  "count": 6,
+                  "rate": 0.0007109004739336493
+                },
+                "a3_specific": {
+                  "count": 3,
+                  "rate": 0.00035545023696682463
+                },
+                "uncertain": {
+                  "count": 8,
+                  "rate": 0.0009478672985781991
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12723,
+                  "rate": 0.986967651850128
+                },
+                "a0_specific": {
+                  "count": 63,
+                  "rate": 0.004887130556202001
+                },
+                "a3_specific": {
+                  "count": 25,
+                  "rate": 0.0019393375223023814
+                },
+                "uncertain": {
+                  "count": 80,
+                  "rate": 0.006205880071367621
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 8178,
+                  "rate": 0.9433614026992733
+                },
+                "a0_specific": {
+                  "count": 213,
+                  "rate": 0.024570307994001613
+                },
+                "a3_specific": {
+                  "count": 53,
+                  "rate": 0.006113738608836083
+                },
+                "uncertain": {
+                  "count": 225,
+                  "rate": 0.02595455069788903
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.25,
+          "tau_a0_raw": 1.332198441028595,
+          "tau_a3_raw": 1.2203038930892944,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 28157,
+                "rate": 0.9385666666666667
+              },
+              "a0_specific": {
+                "count": 94,
+                "rate": 0.0031333333333333335
+              },
+              "a3_specific": {
+                "count": 17,
+                "rate": 0.0005666666666666667
+              },
+              "uncertain": {
+                "count": 1732,
+                "rate": 0.05773333333333333
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 6233,
+                  "rate": 0.9176972909305064
+                },
+                "a0_specific": {
+                  "count": 23,
+                  "rate": 0.003386336866902238
+                },
+                "a3_specific": {
+                  "count": 9,
+                  "rate": 0.001325088339222615
+                },
+                "uncertain": {
+                  "count": 527,
+                  "rate": 0.07759128386336867
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 9860,
+                  "rate": 0.9337121212121212
+                },
+                "a0_specific": {
+                  "count": 35,
+                  "rate": 0.0033143939393939395
+                },
+                "a3_specific": {
+                  "count": 4,
+                  "rate": 0.0003787878787878788
+                },
+                "uncertain": {
+                  "count": 661,
+                  "rate": 0.06259469696969697
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 12064,
+                  "rate": 0.9538266919671095
+                },
+                "a0_specific": {
+                  "count": 36,
+                  "rate": 0.0028462998102466793
+                },
+                "a3_specific": {
+                  "count": 4,
+                  "rate": 0.00031625553447185326
+                },
+                "uncertain": {
+                  "count": 544,
+                  "rate": 0.043010752688172046
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8373,
+                  "rate": 0.9920616113744076
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.00023696682464454977
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "uncertain": {
+                  "count": 64,
+                  "rate": 0.007582938388625593
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 12328,
+                  "rate": 0.9563261189977503
+                },
+                "a0_specific": {
+                  "count": 22,
+                  "rate": 0.0017066170196260958
+                },
+                "a3_specific": {
+                  "count": 5,
+                  "rate": 0.0003878675044604763
+                },
+                "uncertain": {
+                  "count": 536,
+                  "rate": 0.04157939647816306
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 7456,
+                  "rate": 0.8600761333487138
+                },
+                "a0_specific": {
+                  "count": 70,
+                  "rate": 0.00807474910600992
+                },
+                "a3_specific": {
+                  "count": 11,
+                  "rate": 0.0012688891452301303
+                },
+                "uncertain": {
+                  "count": 1132,
+                  "rate": 0.13058022840004613
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.5,
+          "tau_a0_raw": 2.66439688205719,
+          "tau_a3_raw": 2.440607786178589,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 25350,
+                "rate": 0.845
+              },
+              "a0_specific": {
+                "count": 14,
+                "rate": 0.00046666666666666666
+              },
+              "a3_specific": {
+                "count": 1,
+                "rate": 3.3333333333333335e-05
+              },
+              "uncertain": {
+                "count": 4635,
+                "rate": 0.1545
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 5472,
+                  "rate": 0.8056537102473498
+                },
+                "a0_specific": {
+                  "count": 3,
+                  "rate": 0.00044169611307420494
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00014723203769140164
+                },
+                "uncertain": {
+                  "count": 1316,
+                  "rate": 0.19375736160188456
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 8791,
+                  "rate": 0.8324810606060606
+                },
+                "a0_specific": {
+                  "count": 3,
+                  "rate": 0.0002840909090909091
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1766,
+                  "rate": 0.1672348484848485
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 11087,
+                  "rate": 0.8765812776723593
+                },
+                "a0_specific": {
+                  "count": 8,
+                  "rate": 0.0006325110689437065
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1553,
+                  "rate": 0.12278621125869703
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 8185,
+                  "rate": 0.9697867298578199
+                },
+                "a0_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "a3_specific": {
+                  "count": 1,
+                  "rate": 0.00011848341232227489
+                },
+                "uncertain": {
+                  "count": 253,
+                  "rate": 0.029976303317535546
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 11203,
+                  "rate": 0.8690559304941432
+                },
+                "a0_specific": {
+                  "count": 2,
+                  "rate": 0.0001551470017841905
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 1686,
+                  "rate": 0.13078892250407262
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 5962,
+                  "rate": 0.6877379167147306
+                },
+                "a0_specific": {
+                  "count": 11,
+                  "rate": 0.0012688891452301303
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2696,
+                  "rate": 0.31099319414003923
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 0.75,
+          "tau_a0_raw": 3.996595323085785,
+          "tau_a3_raw": 3.6609116792678833,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 19838,
+                "rate": 0.6612666666666667
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 10162,
+                "rate": 0.33873333333333333
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 3998,
+                  "rate": 0.5886336866902238
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2794,
+                  "rate": 0.4113663133097762
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 6710,
+                  "rate": 0.6354166666666666
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3850,
+                  "rate": 0.3645833333333333
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 9130,
+                  "rate": 0.721853257432005
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 3518,
+                  "rate": 0.27814674256799493
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 7584,
+                  "rate": 0.8985781990521327
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 856,
+                  "rate": 0.1014218009478673
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 8593,
+                  "rate": 0.6665890931657745
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4298,
+                  "rate": 0.3334109068342254
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 3661,
+                  "rate": 0.42230937824431886
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 5008,
+                  "rate": 0.5776906217556812
+                }
+              }
+            }
+          }
+        },
+        {
+          "tau_normalized": 1.0,
+          "tau_a0_raw": 5.32879376411438,
+          "tau_a3_raw": 4.881215572357178,
+          "states": {
+            "overall": {
+              "count": 30000,
+              "consensus": {
+                "count": 12277,
+                "rate": 0.40923333333333334
+              },
+              "a0_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "a3_specific": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "uncertain": {
+                "count": 17723,
+                "rate": 0.5907666666666667
+              }
+            },
+            "by_positive_item_group": {
+              "tail": {
+                "count": 6792,
+                "consensus": {
+                  "count": 2185,
+                  "rate": 0.3217020023557126
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 4607,
+                  "rate": 0.6782979976442874
+                }
+              },
+              "mid": {
+                "count": 10560,
+                "consensus": {
+                  "count": 3954,
+                  "rate": 0.3744318181818182
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6606,
+                  "rate": 0.6255681818181819
+                }
+              },
+              "head": {
+                "count": 12648,
+                "consensus": {
+                  "count": 6138,
+                  "rate": 0.4852941176470588
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 6510,
+                  "rate": 0.5147058823529411
+                }
+              }
+            },
+            "by_user_activity_group": {
+              "low": {
+                "count": 8440,
+                "consensus": {
+                  "count": 5993,
+                  "rate": 0.7100710900473933
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 2447,
+                  "rate": 0.2899289099526066
+                }
+              },
+              "mid": {
+                "count": 12891,
+                "consensus": {
+                  "count": 4740,
+                  "rate": 0.3676983942285315
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 8151,
+                  "rate": 0.6323016057714684
+                }
+              },
+              "high": {
+                "count": 8669,
+                "consensus": {
+                  "count": 1544,
+                  "rate": 0.1781058945668474
+                },
+                "a0_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "a3_specific": {
+                  "count": 0,
+                  "rate": 0.0
+                },
+                "uncertain": {
+                  "count": 7125,
+                  "rate": 0.8218941054331527
+                }
+              }
+            }
+          }
+        }
+      ],
+      "recommended_threshold": {
+        "tau_normalized": 0.0,
+        "tau_a0_raw": 0.0,
+        "tau_a3_raw": 0.0,
+        "states": {
+          "overall": {
+            "count": 30000,
+            "consensus": {
+              "count": 29324,
+              "rate": 0.9774666666666667
+            },
+            "a0_specific": {
+              "count": 282,
+              "rate": 0.0094
+            },
+            "a3_specific": {
+              "count": 81,
+              "rate": 0.0027
+            },
+            "uncertain": {
+              "count": 313,
+              "rate": 0.010433333333333333
+            }
+          },
+          "by_positive_item_group": {
+            "tail": {
+              "count": 6792,
+              "consensus": {
+                "count": 6590,
+                "rate": 0.9702591283863369
+              },
+              "a0_specific": {
+                "count": 74,
+                "rate": 0.010895170789163721
+              },
+              "a3_specific": {
+                "count": 31,
+                "rate": 0.0045641931684334515
+              },
+              "uncertain": {
+                "count": 97,
+                "rate": 0.01428150765606596
+              }
+            },
+            "mid": {
+              "count": 10560,
+              "consensus": {
+                "count": 10309,
+                "rate": 0.9762310606060606
+              },
+              "a0_specific": {
+                "count": 106,
+                "rate": 0.010037878787878788
+              },
+              "a3_specific": {
+                "count": 23,
+                "rate": 0.002178030303030303
+              },
+              "uncertain": {
+                "count": 122,
+                "rate": 0.011553030303030303
+              }
+            },
+            "head": {
+              "count": 12648,
+              "consensus": {
+                "count": 12425,
+                "rate": 0.9823687539531942
+              },
+              "a0_specific": {
+                "count": 102,
+                "rate": 0.008064516129032258
+              },
+              "a3_specific": {
+                "count": 27,
+                "rate": 0.0021347248576850096
+              },
+              "uncertain": {
+                "count": 94,
+                "rate": 0.0074320050600885515
+              }
+            }
+          },
+          "by_user_activity_group": {
+            "low": {
+              "count": 8440,
+              "consensus": {
+                "count": 8423,
+                "rate": 0.9979857819905213
+              },
+              "a0_specific": {
+                "count": 6,
+                "rate": 0.0007109004739336493
+              },
+              "a3_specific": {
+                "count": 3,
+                "rate": 0.00035545023696682463
+              },
+              "uncertain": {
+                "count": 8,
+                "rate": 0.0009478672985781991
+              }
+            },
+            "mid": {
+              "count": 12891,
+              "consensus": {
+                "count": 12723,
+                "rate": 0.986967651850128
+              },
+              "a0_specific": {
+                "count": 63,
+                "rate": 0.004887130556202001
+              },
+              "a3_specific": {
+                "count": 25,
+                "rate": 0.0019393375223023814
+              },
+              "uncertain": {
+                "count": 80,
+                "rate": 0.006205880071367621
+              }
+            },
+            "high": {
+              "count": 8669,
+              "consensus": {
+                "count": 8178,
+                "rate": 0.9433614026992733
+              },
+              "a0_specific": {
+                "count": 213,
+                "rate": 0.024570307994001613
+              },
+              "a3_specific": {
+                "count": 53,
+                "rate": 0.006113738608836083
+              },
+              "uncertain": {
+                "count": 225,
+                "rate": 0.02595455069788903
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "recommended_by_mode": {
+    "random": {
+      "tau_normalized": 0.0,
+      "consensus_rate": 0.9996666666666667,
+      "a0_specific_rate": 0.00013333333333333334,
+      "a3_specific_rate": 3.3333333333333335e-05,
+      "uncertain_rate": 0.00016666666666666666,
+      "a0_specific_count": 4,
+      "a3_specific_count": 1
+    },
+    "hard_a0": {
+      "tau_normalized": 0.0,
+      "consensus_rate": 0.9777,
+      "a0_specific_rate": 0.0091,
+      "a3_specific_rate": 0.0027333333333333333,
+      "uncertain_rate": 0.010466666666666668,
+      "a0_specific_count": 273,
+      "a3_specific_count": 82
+    },
+    "hard_a3": {
+      "tau_normalized": 0.0,
+      "consensus_rate": 0.9774333333333334,
+      "a0_specific_rate": 0.0095,
+      "a3_specific_rate": 0.0026333333333333334,
+      "uncertain_rate": 0.010433333333333333,
+      "a0_specific_count": 285,
+      "a3_specific_count": 79
+    },
+    "hard_union": {
+      "tau_normalized": 0.0,
+      "consensus_rate": 0.9774666666666667,
+      "a0_specific_rate": 0.0094,
+      "a3_specific_rate": 0.0027,
+      "uncertain_rate": 0.010433333333333333,
+      "a0_specific_count": 282,
+      "a3_specific_count": 81
+    }
+  },
+  "decision": {
+    "primary_mode": "hard_union",
+    "checks": {
+      "enough_a0_specific": false,
+      "enough_a3_specific": false,
+      "enough_consensus": true,
+      "specific_states_nontrivial": false
+    },
+    "passed_all": false,
+    "next_step_if_pass": "Train Average-KD and conditional-margin KD on the same student backbone.",
+    "next_step_if_fail": "Do not train C²DRec yet; revise negative construction or teacher pair."
+  }
+}

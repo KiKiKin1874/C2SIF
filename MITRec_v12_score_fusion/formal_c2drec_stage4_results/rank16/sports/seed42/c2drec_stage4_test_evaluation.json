@@ -1,0 +1,73 @@
+{
+  "dataset": "sports",
+  "seed": 42,
+  "protocol": {
+    "checkpoint_selection": "validation balanced_score",
+    "test_usage": "single final evaluation only",
+    "validation_best_epoch": 3
+  },
+  "paths": {
+    "stage4_result": "/root/MITRec_v12_score_fusion/formal_c2drec_stage4_results/rank16/sports/seed42/c2drec_stage4_smoke.json",
+    "stage4_model": "/root/MITRec_v12_score_fusion/formal_c2drec_stage4_results/rank16/sports/seed42/c2drec_stage4_smoke_student.pt",
+    "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+    "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz"
+  },
+  "test_metrics": {
+    "a0": {
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.11805679291774013,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.05436910834020905,
+      "balanced_score": 0.06956908321014946,
+      "users": 35598
+    },
+    "a3": {
+      "recall@10": 0.08152315048910365,
+      "recall@20": 0.12045483427372862,
+      "ndcg@10": 0.04505969426073165,
+      "ndcg@20": 0.05509798845240569,
+      "balanced_score": 0.0702679515827142,
+      "users": 35598
+    },
+    "fixed_0.5": {
+      "recall@10": 0.08431149600878236,
+      "recall@20": 0.12266137432368679,
+      "ndcg@10": 0.04680596076583422,
+      "ndcg@20": 0.056691951534919766,
+      "balanced_score": 0.07237762003767706,
+      "users": 35598
+    },
+    "stage4": {
+      "recall@10": 0.08420782512304507,
+      "recall@20": 0.12275033063209366,
+      "ndcg@10": 0.046749918653624364,
+      "ndcg@20": 0.056683074277727605,
+      "balanced_score": 0.07234397110933836,
+      "users": 35598
+    }
+  },
+  "stage4_minus_fixed_0.5": {
+    "recall@10": -0.00010367088573728922,
+    "recall@20": 8.895630840687063e-05,
+    "ndcg@10": -5.604211220985866e-05,
+    "ndcg@20": -8.877257192160815e-06,
+    "balanced_score": -3.364892833869482e-05
+  },
+  "stage4_relative_percent_vs_fixed_0.5": {
+    "recall@10": -0.12296174382493495,
+    "recall@20": 0.07252185856985995,
+    "ndcg@10": -0.11973285302321222,
+    "ndcg@20": -0.015658760991307228,
+    "balanced_score": -0.046490791381615555
+  },
+  "decision": {
+    "checks": {
+      "balanced_above_fixed_0.5_on_test": false,
+      "at_least_three_metrics_not_below_fixed_on_test": false,
+      "validation_checkpoint_was_after_epoch_zero": true
+    },
+    "passed_all": false,
+    "metric_wins_vs_fixed": 1,
+    "interpretation": "Stage-4 did not yet establish a sufficiently broad improvement over Fixed-0.5 on the untouched test split."
+  }
+}

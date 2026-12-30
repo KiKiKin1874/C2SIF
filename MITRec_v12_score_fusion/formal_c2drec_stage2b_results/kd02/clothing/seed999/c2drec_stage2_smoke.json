@@ -1,0 +1,33 @@
+{
+  "artifact_type": "c2sif_embedding_input_manifest",
+  "dataset": "clothing",
+  "seed": 999,
+  "a0_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A0/best_embeddings.npz",
+  "a3_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A3/best_embeddings.npz",
+  "stage2_training_run": false,
+  "purpose": "Compatibility manifest for post-training C2SIF single-index consolidation. No Stage-2 student training was performed.",
+  "embedding_shapes": {
+    "user_a0": [
+      39387,
+      256
+    ],
+    "item_a0": [
+      23033,
+      256
+    ],
+    "user_a3": [
+      39387,
+      256
+    ],
+    "item_a3": [
+      23033,
+      256
+    ],
+    "teacher_dim": 256,
+    "exact_fusion_dim": 512
+  },
+  "dataset_counts": {
+    "num_users": 39387,
+    "num_items": 23033
+  }
+}

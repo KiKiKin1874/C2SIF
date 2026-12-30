@@ -1,0 +1,10 @@
+{
+  "artifact_type": "m3_extension_final_lock",
+  "status": "FINAL",
+  "artifacts": {
+    "formal_m3_c2sif_sq8_results/m3_scalar_quantization_final_test.json": "aab6d08c8dc1e90669a62e2e026216de5f73fba2ef66dd371ef34d464786ea98",
+    "formal_m3_c2sif_sq8_results/m3_sq8_system_latency.json": "30af2fbfe94ac9368aebd5e0228cbd4da3d63cfc9617492d7633021597a1a703",
+    "formal_m3_c2sif_latency_results/m3_fp32_system_latency.json": "c86d8a1e628b108f6104f1ea5be7853673653ab78466d199aa8d950c345377da"
+  },
+  "note": "M3 weights, dimensions, candidate depths, quantizers and final-test outputs are frozen. No post-test retuning."
+}

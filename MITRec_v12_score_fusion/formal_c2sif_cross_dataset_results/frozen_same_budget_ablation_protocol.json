@@ -1,0 +1,57 @@
+{
+  "artifact_type": "c2sif_same_budget_ablation_freeze",
+  "dimension_freeze_manifest_path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/frozen_dimensions_before_final_test.json",
+  "dimension_freeze_manifest_sha256": "c7e0f4a709aef6c4b29b3b0e8a73dbbaeb6d6d950fce19c59e3f9f1bfec49000",
+  "selection_source": "validation_only",
+  "datasets": {
+    "baby": {
+      "exact_dimension": 512,
+      "target_dimension": 320
+    },
+    "clothing": {
+      "exact_dimension": 512,
+      "target_dimension": 384
+    }
+  },
+  "model_seeds": [
+    42,
+    999,
+    2024
+  ],
+  "random_projection_seeds": [
+    101,
+    202,
+    303
+  ],
+  "methods": [
+    "a0",
+    "a3",
+    "fixed_dual",
+    "exact_single",
+    "random_orthogonal",
+    "item_pca",
+    "score_optimal"
+  ],
+  "metrics": [
+    "recall@10",
+    "recall@20",
+    "ndcg@10",
+    "ndcg@20",
+    "balanced_score"
+  ],
+  "fidelity": [
+    "row_centered_relative_frobenius_error",
+    "top20_overlap"
+  ],
+  "protocol_constraints": {
+    "split": "test",
+    "dimension_scan": false,
+    "training": false,
+    "hyperparameter_search": false,
+    "adapter": false,
+    "post_test_tuning": false,
+    "same_target_dimension_for_random_pca_score_optimal": true,
+    "random_projection_aggregation": "Average the three fixed projection seeds within each model seed, then aggregate across model seeds.",
+    "fixed_dual_metric_representation": "Fixed Dual metrics equal Exact Single metrics because the concatenated representation is mathematically equivalent."
+  }
+}

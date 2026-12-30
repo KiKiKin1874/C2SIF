@@ -1,0 +1,116 @@
+{
+  "dataset": "sports",
+  "fixed_alpha": 0.4,
+  "item_degree_thresholds": {
+    "median": 16.0,
+    "p90": 96.0
+  },
+  "overall": {
+    "targets": 37899,
+    "a0_hit10_percent": 7.889390221377873,
+    "a0_hit20_percent": 11.646745296709677,
+    "a3_hit10_percent": 7.979102350985515,
+    "a3_hit20_percent": 11.607166416000423,
+    "fixed_hit10_percent": 8.142695057917097,
+    "fixed_hit20_percent": 11.910604501438032,
+    "only_a0_hit20_percent": 1.9235336024697223,
+    "only_a3_hit20_percent": 1.8839547217604686,
+    "both_hit20_percent": 9.723211694239954,
+    "neither_hit20_percent": 86.46929998152986
+  },
+  "user_groups": {
+    "degree<=3": {
+      "targets": 11416,
+      "a0_hit10_percent": 8.321653819201122,
+      "a0_hit20_percent": 11.720392431674842,
+      "a3_hit10_percent": 8.400490539593552,
+      "a3_hit20_percent": 11.825508058864752,
+      "fixed_hit10_percent": 8.53188507358094,
+      "fixed_hit20_percent": 12.053258584442887,
+      "only_a0_hit20_percent": 1.8220042046250877,
+      "only_a3_hit20_percent": 1.9271198318149965,
+      "both_hit20_percent": 9.898388227049756,
+      "neither_hit20_percent": 86.35248773651017
+    },
+    "degree=4-5": {
+      "targets": 11223,
+      "a0_hit10_percent": 7.992515370221866,
+      "a0_hit20_percent": 11.81502272119754,
+      "a3_hit10_percent": 8.143990020493629,
+      "a3_hit20_percent": 11.761561079925153,
+      "fixed_hit10_percent": 8.161810567584425,
+      "fixed_hit20_percent": 12.091241201104875,
+      "only_a0_hit20_percent": 1.9691704535329233,
+      "only_a3_hit20_percent": 1.9157088122605364,
+      "both_hit20_percent": 9.845852267664618,
+      "neither_hit20_percent": 86.26926846654193
+    },
+    "degree=6-10": {
+      "targets": 8728,
+      "a0_hit10_percent": 7.974335472043996,
+      "a0_hit20_percent": 12.11044912923923,
+      "a3_hit10_percent": 7.985792850595784,
+      "a3_hit20_percent": 11.85838680109991,
+      "fixed_hit10_percent": 8.318056828597618,
+      "fixed_hit20_percent": 12.179193400549954,
+      "only_a0_hit20_percent": 2.1310724106324472,
+      "only_a3_hit20_percent": 1.8790100824931255,
+      "both_hit20_percent": 9.979376718606783,
+      "neither_hit20_percent": 86.01054078826765
+    },
+    "degree>10": {
+      "targets": 6532,
+      "a0_hit10_percent": 6.843233312921004,
+      "a0_hit20_percent": 10.609308022045315,
+      "a3_hit10_percent": 6.950398040416411,
+      "a3_hit20_percent": 10.624617268830374,
+      "fixed_hit10_percent": 7.195345988977342,
+      "fixed_hit20_percent": 10.99203919167177,
+      "only_a0_hit20_percent": 1.745254133496632,
+      "only_a3_hit20_percent": 1.7605633802816902,
+      "both_hit20_percent": 8.864053888548682,
+      "neither_hit20_percent": 87.630128597673
+    }
+  },
+  "item_groups": {
+    "tail<=median": {
+      "targets": 18991,
+      "a0_hit10_percent": 1.4691169501342742,
+      "a0_hit20_percent": 2.648623031962509,
+      "a3_hit10_percent": 1.7534621662892949,
+      "a3_hit20_percent": 2.9856247696277185,
+      "fixed_hit10_percent": 1.6323521668158603,
+      "fixed_hit20_percent": 2.8592491180032646,
+      "only_a0_hit20_percent": 0.44758043283660676,
+      "only_a3_hit20_percent": 0.7845821705018167,
+      "both_hit20_percent": 2.2010425991259015,
+      "neither_hit20_percent": 96.56679479753566
+    },
+    "mid": {
+      "targets": 15202,
+      "a0_hit10_percent": 10.209183002236548,
+      "a0_hit20_percent": 15.629522431259044,
+      "a3_hit10_percent": 10.321010393369294,
+      "a3_hit20_percent": 15.537429285620313,
+      "fixed_hit10_percent": 10.49861860281542,
+      "fixed_hit20_percent": 15.918958031837915,
+      "only_a0_hit20_percent": 2.7364820418366005,
+      "only_a3_hit20_percent": 2.6443888961978685,
+      "both_hit20_percent": 12.893040389422444,
+      "neither_hit20_percent": 81.72608867254309
+    },
+    "head>p90": {
+      "targets": 3706,
+      "a0_hit10_percent": 31.27361036157582,
+      "a0_hit20_percent": 41.419320021586614,
+      "a3_hit10_percent": 30.275229357798167,
+      "a3_hit20_percent": 39.66540744738262,
+      "fixed_hit10_percent": 31.840259039395573,
+      "fixed_hit20_percent": 41.851052347544524,
+      "only_a0_hit20_percent": 6.152185644900162,
+      "only_a3_hit20_percent": 4.398273070696169,
+      "both_hit20_percent": 35.26713437668646,
+      "neither_hit20_percent": 54.182406907717215
+    }
+  }
+}

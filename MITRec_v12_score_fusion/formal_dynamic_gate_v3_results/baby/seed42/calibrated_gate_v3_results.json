@@ -1,0 +1,157 @@
+{
+  "dataset": "baby",
+  "seed": 42,
+  "method": "Complementarity-aware user-item residual dynamic gate V3 with validation calibration",
+  "evaluation_protocol": "A0/A3 fixed; gate trained on validation split with pairwise loss; test evaluated once",
+  "feature_names": [
+    "z0",
+    "z3",
+    "z3_minus_z0",
+    "abs_z3_minus_z0",
+    "max_z0_z3",
+    "min_z0_z3",
+    "rank0_percentile",
+    "rank3_percentile",
+    "rank3_minus_rank0",
+    "top0_flag",
+    "top3_flag",
+    "both_top_flag",
+    "item_popularity_norm",
+    "user_activity_norm",
+    "tail_flag",
+    "mid_flag",
+    "head_flag"
+  ],
+  "degree_thresholds_from_train": {
+    "median": 8.0,
+    "p90": 36.0
+  },
+  "gate_meta": {
+    "best_dev_loss": 1.897828221321106,
+    "input_dim": 17,
+    "hidden_dim": 64,
+    "dropout": 0.1,
+    "alpha_scale": 0.1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs_ran": 50,
+    "alpha_reg": 0.05
+  },
+  "selected_gamma": 1.0,
+  "gamma_selection_table": [
+    {
+      "gamma": 0.0,
+      "dev_pairwise_loss": 1.9709322452545166,
+      "dev_margin": -1.5015050172805786,
+      "alpha_mean": 0.4999999701976776,
+      "alpha_std": 0.0
+    },
+    {
+      "gamma": 0.25,
+      "dev_pairwise_loss": 1.9522515535354614,
+      "dev_margin": -1.4799926280975342,
+      "alpha_mean": 0.5046485066413879,
+      "alpha_std": 0.0243217833340168
+    },
+    {
+      "gamma": 0.5,
+      "dev_pairwise_loss": 1.9336755275726318,
+      "dev_margin": -1.4584803581237793,
+      "alpha_mean": 0.5092971324920654,
+      "alpha_std": 0.04864359274506569
+    },
+    {
+      "gamma": 0.75,
+      "dev_pairwise_loss": 1.9152065515518188,
+      "dev_margin": -1.4369679689407349,
+      "alpha_mean": 0.5139456987380981,
+      "alpha_std": 0.07296539098024368
+    },
+    {
+      "gamma": 1.0,
+      "dev_pairwise_loss": 1.896847128868103,
+      "dev_margin": -1.41545569896698,
+      "alpha_mean": 0.5185942053794861,
+      "alpha_std": 0.09728717803955078
+    }
+  ],
+  "test_results": {
+    "A0": {
+      "users": 19445,
+      "recall@10": 0.06935518168868647,
+      "ndcg@10": 0.037911418338531094,
+      "recall@20": 0.10628724893574469,
+      "ndcg@20": 0.04738131091933093
+    },
+    "A3": {
+      "users": 19445,
+      "recall@10": 0.06692382258466086,
+      "ndcg@10": 0.036599535429171964,
+      "recall@20": 0.10372173225477417,
+      "ndcg@20": 0.04607511996861505
+    },
+    "Fixed_0.5": {
+      "users": 19445,
+      "recall@10": 0.06950089181125439,
+      "ndcg@10": 0.038082345181681465,
+      "recall@20": 0.10698659630133016,
+      "ndcg@20": 0.047758569880000275
+    },
+    "CalibratedGateV3": {
+      "users": 19445,
+      "recall@10": 0.06956517568885788,
+      "ndcg@10": 0.038254421121402905,
+      "recall@20": 0.10779657315913423,
+      "ndcg@20": 0.04809365716332736
+    },
+    "calibrated_gate_v3_alpha_mean_all_scored_items": 0.5035628873274594,
+    "calibrated_gate_v3_alpha_std_all_scored_items": 0.09894052461127137
+  },
+  "comparisons": {
+    "A3_vs_A0": {
+      "changes_percent": {
+        "recall@10": -3.505663232113239,
+        "recall@20": -2.413757724147595,
+        "ndcg@10": -3.4603899480748357,
+        "ndcg@20": -2.756764060284731
+      },
+      "average_percent": -3.0341437411551,
+      "worst_percent": -3.505663232113239,
+      "positive_count": 0
+    },
+    "Fixed_0.5_vs_A0": {
+      "changes_percent": {
+        "recall@10": 0.21009262613133672,
+        "recall@20": 0.657978612287024,
+        "ndcg@10": 0.45085847652565947,
+        "ndcg@20": 0.7962189170148762
+      },
+      "average_percent": 0.5287871579897241,
+      "worst_percent": 0.21009262613133672,
+      "positive_count": 4
+    },
+    "CalibratedGateV3_vs_A0": {
+      "changes_percent": {
+        "recall@10": 0.3027805494245641,
+        "recall@20": 1.420042609534459,
+        "ndcg@10": 0.9047479569583967,
+        "ndcg@20": 1.5034329573726553
+      },
+      "average_percent": 1.0327510183225188,
+      "worst_percent": 0.3027805494245641,
+      "positive_count": 4
+    },
+    "CalibratedGateV3_vs_Fixed_0.5": {
+      "changes_percent": {
+        "recall@10": 0.09249360105776168,
+        "recall@20": 0.7570825559519154,
+        "ndcg@10": 0.45185226618924973,
+        "ndcg@20": 0.7016275490849767
+      },
+      "average_percent": 0.5007639930709759,
+      "worst_percent": 0.09249360105776168,
+      "positive_count": 4
+    }
+  },
+  "model_path": "formal_dynamic_gate_v3_results/baby/seed42/calibrated_gate_v3_model.pt"
+}

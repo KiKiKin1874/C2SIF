@@ -1,0 +1,203 @@
+{
+  "dataset": "sports",
+  "seed": 999,
+  "protocol": {
+    "split": "validation",
+    "test_used": false,
+    "target_dim_frozen_from_stage5b": 288,
+    "adapter": "training-only confidence-weighted signed dominance with count shrinkage"
+  },
+  "paths": {
+    "stage2_result": "/root/MITRec_v12_score_fusion/formal_c2drec_stage2b_results/kd02/sports/seed999/c2drec_stage2_smoke.json",
+    "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+    "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz"
+  },
+  "config": {
+    "delta": 0.25,
+    "pool_size": 64,
+    "max_samples": 15000,
+    "target_dim": 288,
+    "alpha_ranges": [
+      0.15
+    ],
+    "taus": [
+      5.0
+    ],
+    "evidence_cap": 4.0,
+    "quality_tolerance": 0.005
+  },
+  "fixed_0.5_exact_validation": {
+    "recall@10": 0.08166137532880821,
+    "recall@20": 0.11915657079636172,
+    "ndcg@10": 0.04569571438529939,
+    "ndcg@20": 0.05525387429986677,
+    "balanced_score": 0.07040333355247004,
+    "users": 35598
+  },
+  "fixed_0.5_score_optimal_compressed_validation": {
+    "recall@10": 0.08124936716355548,
+    "recall@20": 0.11890608855953191,
+    "ndcg@10": 0.045474474262270845,
+    "ndcg@20": 0.055072432163962674,
+    "balanced_score": 0.07013446781906986,
+    "users": 35598
+  },
+  "candidates": [
+    {
+      "alpha_range": 0.15,
+      "tau": 5.0,
+      "metrics": {
+        "recall@10": 0.0812212756977428,
+        "recall@20": 0.11897163531309485,
+        "ndcg@10": 0.04546060967129156,
+        "ndcg@20": 0.05508100937311095,
+        "balanced_score": 0.07013545130085684,
+        "users": 35598
+      },
+      "delta_vs_fixed_compressed": {
+        "recall@10": -2.8091465812674077e-05,
+        "recall@20": 6.554675356293393e-05,
+        "ndcg@10": -1.3864590979281721e-05,
+        "ndcg@20": 8.577209148277753e-06,
+        "balanced_score": 9.834817869813772e-07
+      },
+      "ratio_vs_fixed_exact": {
+        "recall@10": 0.9946106757412136,
+        "recall@20": 0.9984479623571668,
+        "ndcg@10": 0.9948549942336943,
+        "ndcg@20": 0.9968714424292192,
+        "balanced_score": 0.996195034551687
+      },
+      "alpha_summary": {
+        "all_users": {
+          "count": 35598,
+          "mean": 0.4998445212841034,
+          "std": 0.007953929714858532,
+          "min": 0.4398459792137146,
+          "max": 0.5562499761581421
+        },
+        "a0_preferred_users": {
+          "count": 1594,
+          "mean_alpha": 0.5251419544219971,
+          "std_alpha": 0.005036391317844391
+        },
+        "a3_preferred_users": {
+          "count": 1816,
+          "mean_alpha": 0.47488436102867126,
+          "std_alpha": 0.005720674060285091
+        },
+        "neutral_users": {
+          "count": 32188,
+          "mean_alpha": 0.5,
+          "std_alpha": 0.0
+        },
+        "directional_separation": 0.050257593393325806,
+        "preference_nonzero_rate": 0.09579189842125962
+      }
+    }
+  ],
+  "selected": {
+    "alpha_range": 0.15,
+    "tau": 5.0,
+    "metrics": {
+      "recall@10": 0.0812212756977428,
+      "recall@20": 0.11897163531309485,
+      "ndcg@10": 0.04546060967129156,
+      "ndcg@20": 0.05508100937311095,
+      "balanced_score": 0.07013545130085684,
+      "users": 35598
+    },
+    "delta_vs_fixed_compressed": {
+      "recall@10": -2.8091465812674077e-05,
+      "recall@20": 6.554675356293393e-05,
+      "ndcg@10": -1.3864590979281721e-05,
+      "ndcg@20": 8.577209148277753e-06,
+      "balanced_score": 9.834817869813772e-07
+    },
+    "ratio_vs_fixed_exact": {
+      "recall@10": 0.9946106757412136,
+      "recall@20": 0.9984479623571668,
+      "ndcg@10": 0.9948549942336943,
+      "ndcg@20": 0.9968714424292192,
+      "balanced_score": 0.996195034551687
+    },
+    "alpha_summary": {
+      "all_users": {
+        "count": 35598,
+        "mean": 0.4998445212841034,
+        "std": 0.007953929714858532,
+        "min": 0.4398459792137146,
+        "max": 0.5562499761581421
+      },
+      "a0_preferred_users": {
+        "count": 1594,
+        "mean_alpha": 0.5251419544219971,
+        "std_alpha": 0.005036391317844391
+      },
+      "a3_preferred_users": {
+        "count": 1816,
+        "mean_alpha": 0.47488436102867126,
+        "std_alpha": 0.005720674060285091
+      },
+      "neutral_users": {
+        "count": 32188,
+        "mean_alpha": 0.5,
+        "std_alpha": 0.0
+      },
+      "directional_separation": 0.050257593393325806,
+      "preference_nonzero_rate": 0.09579189842125962
+    }
+  },
+  "selected_alpha_summary": {
+    "all_users": {
+      "count": 35598,
+      "mean": 0.4998445212841034,
+      "std": 0.007953929714858532,
+      "min": 0.4398459792137146,
+      "max": 0.5562499761581421
+    },
+    "a0_preferred_users": {
+      "count": 1594,
+      "mean_alpha": 0.5251419544219971,
+      "std_alpha": 0.005036391317844391
+    },
+    "a3_preferred_users": {
+      "count": 1816,
+      "mean_alpha": 0.47488436102867126,
+      "std_alpha": 0.005720674060285091
+    },
+    "neutral_users": {
+      "count": 32188,
+      "mean_alpha": 0.5,
+      "std_alpha": 0.0
+    },
+    "directional_separation": 0.050257593393325806,
+    "preference_nonzero_rate": 0.09579189842125962
+  },
+  "decision": {
+    "quality_floor": 0.995,
+    "metric_floor_wins": 2,
+    "checks": {
+      "single_item_index": true,
+      "item_storage_reduction_at_least_20_percent": true,
+      "dot_product_reduction_at_least_20_percent": true,
+      "balanced_within_99_5_percent_of_fixed_exact": true,
+      "at_least_three_metrics_within_99_5_percent": false,
+      "adapter_improves_fixed_compressed_validation": true,
+      "adapter_is_nonconstant": true,
+      "adapter_direction_is_consistent": true
+    },
+    "passed_all": false
+  },
+  "recommendation": {
+    "selected_target_dim": 288,
+    "selected_alpha_range": 0.15,
+    "selected_tau": 5.0,
+    "quality_ratio_vs_fixed_exact": 0.996195034551687,
+    "balanced_delta_vs_fixed_compressed": 9.834817869813772e-07,
+    "storage_reduction_vs_exact_2d": 0.25,
+    "dot_product_reduction_vs_exact_2d": 0.25,
+    "adapter_passed": false,
+    "next_step": "Keep the score-optimal 288D consolidation as the main method; do not force the user adapter. Replicate the frozen compression on seeds 999 and 2024."
+  }
+}

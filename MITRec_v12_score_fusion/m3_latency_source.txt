@@ -1,0 +1,2693 @@
+===== DUAL MIPS =====
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+Real Dual-MIPS benchmark for C2SIF paper.
+
+Comparison:
+1. Exact-Single:
+   concatenate A0/A3 into one exact IndexFlatIP.
+2. Dual-MIPS:
+   A0 IndexFlatIP + A3 IndexFlatIP
+   -> retrieve Top-L independently
+   -> candidate union
+   -> exact 0.5/0.5 fused rescoring
+   -> final Top-K.
+
+No labels, recommendation targets, masks, model forward passes,
+or data loading are included in the timed region.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import os
+import platform
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Sequence, Tuple
+
+import numpy as np
+import faiss
+
+from formal_dynamic_gate_fusion_v4_complementary import load_embeddings
+
+
+def parse_int_list(raw: str) -> List[int]:
+    out = []
+    for x in raw.split(","):
+        x = x.strip()
+        if x:
+            v = int(x)
+            if v not in out:
+                out.append(v)
+    return out
+
+
+def summarize(values: Sequence[float], batch_size: int) -> Dict[str, float]:
+    x = np.asarray(values, dtype=np.float64)
+    mean_ms = float(x.mean())
+    return {
+        "count": int(len(x)),
+        "mean_ms": mean_ms,
+        "p50_ms": float(np.percentile(x, 50)),
+        "p95_ms": float(np.percentile(x, 95)),
+        "std_ms": float(x.std()),
+        "min_ms": float(x.min()),
+        "max_ms": float(x.max()),
+        "queries_per_second": (
+            float(batch_size) / (mean_ms / 1000.0)
+            if mean_ms > 0 else float("inf")
+        ),
+    }
+
+
+def timed_operation(operation, warmup: int, repeats: int):
+    result = None
+
+    for _ in range(int(warmup)):
+        result = operation()
+
+    values = []
+    for _ in range(int(repeats)):
+        t0 = time.perf_counter()
+        result = operation()
+        values.append((time.perf_counter() - t0) * 1000.0)
+
+    return values, result
+
+
+def build_flat_ip(items: np.ndarray):
+    items = np.ascontiguousarray(items, dtype=np.float32)
+    index = faiss.IndexFlatIP(int(items.shape[1]))
+    index.add(items)
+
+    if index.ntotal != items.shape[0]:
+        raise RuntimeError("Faiss index count mismatch")
+
+    return index
+
+
+def exact_query(u0: np.ndarray, u3: np.ndarray) -> np.ndarray:
+    # 0.5*A0 score + 0.5*A3 score
+    return np.ascontiguousarray(
+        np.concatenate(
+            (0.5 * u0, 0.5 * u3),
+            axis=1,
+        ),
+        dtype=np.float32,
+    )
+
+
+def exact_items(i0: np.ndarray, i3: np.ndarray) -> np.ndarray:
+    return np.ascontiguousarray(
+        np.concatenate((i0, i3), axis=1),
+        dtype=np.float32,
+    )
+
+
+def fuse_candidates(
+    u0_batch: np.ndarray,
+    u3_batch: np.ndarray,
+    item0: np.ndarray,
+    item3: np.ndarray,
+    ids0: np.ndarray,
+    ids3: np.ndarray,
+    topk: int,
+) -> np.ndarray:
+
+    batch = int(u0_batch.shape[0])
+    out = np.empty((batch, topk), dtype=np.int64)
+
+    for r in range(batch):
+        candidates = np.unique(
+            np.concatenate((ids0[r], ids3[r]))
+        )
+
+        # Protect against possible -1 Faiss padding.
+        candidates = candidates[candidates >= 0]
+
+        s0 = item0[candidates] @ u0_batch[r]
+        s3 = item3[candidates] @ u3_batch[r]
+
+        scores = 0.5 * s0 + 0.5 * s3
+
+        k = min(topk, len(candidates))
+
+        if k < len(candidates):
+            loc = np.argpartition(-scores, k - 1)[:k]
+            loc = loc[np.argsort(-scores[loc], kind="stable")]
+        else:
+            loc = np.argsort(-scores, kind="stable")[:k]
+
+        chosen = candidates[loc]
+
+        if len(chosen) != topk:
+            raise RuntimeError(
+                "Candidate union smaller than final top-k"
+            )
+
+        out[r] = chosen
+
+    return out
+
+
+def overlap_at_k(
+    reference: np.ndarray,
+    predicted: np.ndarray,
+    k: int,
+) -> float:
+
+    rows = []
+
+    for a, b in zip(reference, predicted):
+        rows.append(
+            len(set(a.tolist()) & set(b.tolist())) / float(k)
+        )
+
+    return float(np.mean(rows))
+
+
+def exact_match_rate(
+    reference: np.ndarray,
+    predicted: np.ndarray,
+) -> float:
+    return float(
+        np.mean(
+            np.all(reference == predicted, axis=1)
+        )
+    )
+
+
+def load_pair(root: Path, dataset: str, seed: int):
+    p0 = (
+        root
+        / "formal_results"
+        / dataset
+        / ("seed%d" % seed)
+        / "A0"
+        / "best_embeddings.npz"
+    )
+
+    p3 = (
+        root
+        / "formal_results"
+        / dataset
+        / ("seed%d" % seed)
+        / "A3"
+        / "best_embeddings.npz"
+    )
+
+    if not p0.exists():
+        raise FileNotFoundError(str(p0))
+    if not p3.exists():
+        raise FileNotFoundError(str(p3))
+
+    u0, i0 = load_embeddings(str(p0))
+    u3, i3 = load_embeddings(str(p3))
+
+    u0 = np.ascontiguousarray(u0, dtype=np.float32)
+    i0 = np.ascontiguousarray(i0, dtype=np.float32)
+    u3 = np.ascontiguousarray(u3, dtype=np.float32)
+    i3 = np.ascontiguousarray(i3, dtype=np.float32)
+
+    if u0.shape[0] != u3.shape[0]:
+        raise RuntimeError("A0/A3 user count mismatch")
+
+    if i0.shape[0] != i3.shape[0]:
+        raise RuntimeError("A0/A3 item count mismatch")
+
+    return u0, i0, u3, i3, p0, p3
+
+
+def make_query_ids(
+    n_users: int,
+    count: int,
+    seed: int,
+) -> np.ndarray:
+
+    count = min(int(count), int(n_users))
+    rng = np.random.default_rng(int(seed))
+
+    return rng.choice(
+        n_users,
+        size=count,
+        replace=False,
+    ).astype(np.int64)
+
+
+def cpu_model() -> str:
+    try:
+        with open("/proc/cpuinfo", "r", encoding="utf-8") as f:
+            for line in f:
+                if line.lower().startswith("model name"):
+                    return line.split(":", 1)[1].strip()
+    except Exception:
+        pass
+    return "unknown"
+
+
+def scan_candidate_depths(
+    root: Path,
+    dataset: str,
+    seeds: Sequence[int],
+    candidate_depths: Sequence[int],
+    scan_queries: int,
+    topk: int,
+):
+
+    print("\n" + "=" * 100)
+    print("CANDIDATE DEPTH SCAN:", dataset)
+    print("=" * 100, flush=True)
+
+    per_seed = []
+
+    for seed in seeds:
+        u0, i0, u3, i3, _, _ = load_pair(
+            root, dataset, seed
+        )
+
+        n_users = u0.shape[0]
+        n_items = i0.shape[0]
+
+        depths = [
+            min(int(x), n_items)
+            for x in candidate_depths
+            if int(x) >= topk
+        ]
+        depths = sorted(set(depths))
+
+        max_l = max(depths)
+
+        idx0 = build_flat_ip(i0)
+        idx3 = build_flat_ip(i3)
+
+        ei = exact_items(i0, i3)
+        exact_idx = build_flat_ip(ei)
+
+        qids = make_query_ids(
+            n_users,
+            scan_queries,
+            seed * 100003 + 17,
+        )
+
+        q0 = np.ascontiguousarray(u0[qids])
+        q3 = np.ascontiguousarray(u3[qids])
+        qe = exact_query(q0, q3)
+
+        _, reference = exact_idx.search(qe, topk)
+
+        _, ids0_full = idx0.search(q0, max_l)
+        _, ids3_full = idx3.search(q3, max_l)
+
+        rows = {}
+
+        for l in depths:
+            pred = fuse_candidates(
+                q0,
+                q3,
+                i0,
+                i3,
+                ids0_full[:, :l],
+                ids3_full[:, :l],
+                topk,
+            )
+
+            overlap = overlap_at_k(
+                reference,
+                pred,
+                topk,
+            )
+
+            exact_rate = exact_match_rate(
+                reference,
+                pred,
+            )
+
+            rows[str(l)] = {
+                "top20_overlap": overlap,
+                "exact_ranking_match_rate": exact_rate,
+            }
+
+            print(
+                "dataset={} seed={} L={} "
+                "overlap={:.6f} exact_match={:.6f}".format(
+                    dataset,
+                    seed,
+                    l,
+                    overlap,
+                    exact_rate,
+                ),
+                flush=True,
+            )
+
+        per_seed.append({
+            "seed": int(seed),
+            "num_users": int(n_users),
+            "num_items": int(n_items),
+            "scan_queries": int(len(qids)),
+            "depths": rows,
+        })
+
+        del idx0, idx3, exact_idx
+        del u0, i0, u3, i3, ei
+        gc.collect()
+
+    return per_seed
+
+
+def select_depth(
+    scan_rows,
+    candidate_depths: Sequence[int],
+    threshold: float,
+    topk: int,
+):
+
+    depths = sorted(
+        set(int(x) for x in candidate_depths if int(x) >= topk)
+    )
+
+    summary = {}
+
+    selected = None
+
+    for l in depths:
+        vals = []
+
+        for seed_row in scan_rows:
+            key = str(l)
+
+            if key not in seed_row["depths"]:
+                continue
+
+            vals.append(
+                seed_row["depths"][key]["top20_overlap"]
+            )
+
+        if not vals:
+            continue
+
+        mean_overlap = float(np.mean(vals))
+        min_overlap = float(np.min(vals))
+
+        summary[str(l)] = {
+            "mean_overlap": mean_overlap,
+            "min_seed_overlap": min_overlap,
+        }
+
+        # Conservative choice: every seed must meet threshold.
+        if selected is None and min_overlap >= threshold:
+            selected = l
+
+    status = "threshold_met"
+
+    if selected is None:
+        selected = max(
+            int(x)
+            for x in summary.keys()
+        )
+        status = "threshold_not_met_use_max_depth"
+
+    return selected, status, summary
+
+
+def benchmark_dataset_seed(
+    root: Path,
+    dataset: str,
+    seed: int,
+    candidate_depth: int,
+    batch_sizes: Sequence[int],
+    topk: int,
+    warmup: int,
+    repeats: int,
+):
+
+    u0, i0, u3, i3, p0, p3 = load_pair(
+        root, dataset, seed
+    )
+
+    n_users = int(u0.shape[0])
+    n_items = int(i0.shape[0])
+
+    candidate_depth = min(
+        int(candidate_depth),
+        n_items,
+    )
+
+    idx0 = build_flat_ip(i0)
+    idx3 = build_flat_ip(i3)
+
+    ei = exact_items(i0, i3)
+    exact_idx = build_flat_ip(ei)
+
+    index_bytes = {
+        "dual_mips_total_serialized_bytes": int(
+            faiss.serialize_index(idx0).nbytes
+            + faiss.serialize_index(idx3).nbytes
+        ),
+        "exact_single_serialized_bytes": int(
+            faiss.serialize_index(exact_idx).nbytes
+        ),
+    }
+
+    batch_results = {}
+
+    for batch_size in batch_sizes:
+        b = min(int(batch_size), n_users)
+
+        qids = make_query_ids(
+            n_users,
+            b,
+            seed * 1000003 + b,
+        )
+
+        q0 = np.ascontiguousarray(u0[qids])
+        q3 = np.ascontiguousarray(u3[qids])
+        qe = exact_query(q0, q3)
+
+        # Precompute candidates for fusion-only timing.
+        _, ids0_fixed = idx0.search(
+            q0,
+            candidate_depth,
+        )
+        _, ids3_fixed = idx3.search(
+            q3,
+            candidate_depth,
+        )
+
+        def exact_search_only():
+            return exact_idx.search(qe, topk)
+
+        def exact_concat_search():
+            q = exact_query(q0, q3)
+            return exact_idx.search(q, topk)
+
+        def dual_search_only():
+            a = idx0.search(q0, candidate_depth)
+            b_ = idx3.search(q3, candidate_depth)
+            return a, b_
+
+        def dual_fusion_only():
+            return fuse_candidates(
+                q0,
+                q3,
+                i0,
+                i3,
+                ids0_fixed,
+                ids3_fixed,
+                topk,
+            )
+
+        def dual_end_to_end():
+            _, a = idx0.search(
+                q0,
+                candidate_depth,
+            )
+            _, b_ = idx3.search(
+                q3,
+                candidate_depth,
+            )
+
+            return fuse_candidates(
+                q0,
+                q3,
+                i0,
+                i3,
+                a,
+                b_,
+                topk,
+            )
+
+        timings = {}
+
+        for name, op in [
+            ("exact_single_search_only", exact_search_only),
+            ("exact_single_concat_search", exact_concat_search),
+            ("dual_mips_search_only", dual_search_only),
+            ("dual_mips_fusion_only", dual_fusion_only),
+            ("dual_mips_end_to_end", dual_end_to_end),
+        ]:
+            vals, result = timed_operation(
+                op,
+                warmup=warmup,
+                repeats=repeats,
+            )
+
+            timings[name] = summarize(vals, b)
+
+        _, reference = exact_idx.search(qe, topk)
+
+        dual_final = dual_end_to_end()
+
+        overlap = overlap_at_k(
+            reference,
+            dual_final,
+            topk,
+        )
+
+        exact_rate = exact_match_rate(
+            reference,
+            dual_final,
+        )
+
+        exact_mean = timings[
+            "exact_single_concat_search"
+        ]["mean_ms"]
+
+        dual_mean = timings[
+            "dual_mips_end_to_end"
+        ]["mean_ms"]
+
+        timings["behavior"] = {
+            "top20_overlap_vs_exact_fusion": overlap,
+            "exact_ranking_match_rate": exact_rate,
+        }
+
+        timings["speedup"] = {
+            "exact_single_vs_dual_mips_e2e":
+                float(dual_mean / exact_mean)
+        }
+
+        batch_results[str(b)] = timings
+
+        print(
+            "dataset={} seed={} batch={} L={} "
+            "ExactSingle={:.4f}ms "
+            "DualSearch={:.4f}ms "
+            "Fusion={:.4f}ms "
+            "DualE2E={:.4f}ms "
+            "speedup={:.3f}x "
+            "overlap={:.5f}".format(
+                dataset,
+                seed,
+                b,
+                candidate_depth,
+                exact_mean,
+                timings[
+                    "dual_mips_search_only"
+                ]["mean_ms"],
+                timings[
+                    "dual_mips_fusion_only"
+                ]["mean_ms"],
+                dual_mean,
+                dual_mean / exact_mean,
+                overlap,
+            ),
+            flush=True,
+        )
+
+    result = {
+        "seed": int(seed),
+        "paths": {
+            "a0": str(p0),
+            "a3": str(p3),
+        },
+        "shape": {
+            "num_users": int(n_users),
+            "num_items": int(n_items),
+            "teacher_dim": int(u0.shape[1]),
+            "exact_dim": int(u0.shape[1] + u3.shape[1]),
+        },
+        "candidate_depth": int(candidate_depth),
+        "index_bytes": index_bytes,
+        "batches": batch_results,
+    }
+
+    del idx0, idx3, exact_idx
+    del u0, i0, u3, i3, ei
+    gc.collect()
+
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--project_root",
+        default="/root/MITRec_v12_score_fusion",
+    )
+
+    parser.add_argument(
+        "--datasets",
+        default="sports,baby,clothing",
+    )
+
+    parser.add_argument(
+        "--seeds",
+        default="42,999,2024",
+    )
+
+    parser.add_argument(
+        "--candidate_depths",
+        default="20,50,100,200,500,1000",
+    )
+
+    parser.add_argument(
+        "--overlap_threshold",
+        type=float,
+        default=0.995,
+    )
+
+    parser.add_argument(
+        "--scan_queries",
+        type=int,
+        default=1024,
+    )
+
+    parser.add_argument(
+        "--batch_sizes",
+        default="1,64,256,1024",
+    )
+
+    parser.add_argument(
+        "--topk",
+        type=int,
+        default=20,
+    )
+
+    parser.add_argument(
+        "--threads",
+        type=int,
+        default=16,
+    )
+
+    parser.add_argument(
+        "--warmup",
+        type=int,
+        default=10,
+    )
+
+    parser.add_argument(
+        "--repeats",
+        type=int,
+        default=30,
+    )
+
+    parser.add_argument(
+        "--output",
+        default=(
+            "formal_c2sif_latency_results/"
+            "dual_mips_end_to_end_latency.json"
+        ),
+    )
+
+    args = parser.parse_args()
+
+    root = Path(args.project_root).resolve()
+
+    datasets = [
+        x.strip()
+        for x in args.datasets.split(",")
+        if x.strip()
+    ]
+
+    seeds = parse_int_list(args.seeds)
+    candidate_depths = parse_int_list(
+        args.candidate_depths
+    )
+    batch_sizes = parse_int_list(args.batch_sizes)
+
+    faiss.omp_set_num_threads(int(args.threads))
+
+    print("=" * 100)
+    print("REAL DUAL-MIPS BENCHMARK")
+    print("=" * 100)
+    print("datasets:", datasets)
+    print("seeds:", seeds)
+    print("candidate depths:", candidate_depths)
+    print("threads:", args.threads)
+    print("topk:", args.topk)
+    print(
+        "selection rule: minimum L whose minimum "
+        "Top-20 overlap across seeds >= {:.4f}".format(
+            args.overlap_threshold
+        )
+    )
+    print()
+
+    scans = {}
+    selections = {}
+
+    # Phase 1: choose candidate depth without recommendation labels.
+    for dataset in datasets:
+        rows = scan_candidate_depths(
+            root=root,
+            dataset=dataset,
+            seeds=seeds,
+            candidate_depths=candidate_depths,
+            scan_queries=args.scan_queries,
+            topk=args.topk,
+        )
+
+        selected, status, summary = select_depth(
+            rows,
+            candidate_depths,
+            args.overlap_threshold,
+            args.topk,
+        )
+
+        scans[dataset] = {
+            "per_seed": rows,
+            "aggregate": summary,
+        }
+
+        selections[dataset] = {
+            "selected_candidate_depth": int(selected),
+            "status": status,
+        }
+
+===== QUERY TRANSFORM =====
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Query-transform-aware latency benchmark for C²SIF.
+
+This benchmark separates four deployment scopes:
+1. pre-materialized C²SIF query + Faiss search;
+2. online Exact-D -> C²SIF-k linear projection only;
+3. online projection + Faiss search;
+4. teacher-query concatenation + projection + Faiss search.
+
+Exact Single is measured both with a pre-materialized Exact query and with
+teacher-query concatenation. A dense FP32 reference additionally compares
+Fixed Dual, Exact Single, pre-materialized C²SIF, and online-projected C²SIF
+under the same NumPy score+Top-K implementation.
+
+Faiss scopes are reported for FP32 IndexFlatIP and SQ8
+IndexScalarQuantizer. Index build, data loading, model forward passes,
+mask construction, host-device transfer, and recommendation evaluation are
+excluded. Query projection is included only in scopes whose names explicitly
+contain "projection".
+
+No labels or recommendation targets are used.
+
+Python 3.8 compatible.
+"""
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import os
+import platform
+import statistics
+import sys
+import time
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
+
+import numpy as np
+import torch
+from threadpoolctl import threadpool_info, threadpool_limits
+
+from validate_c2sif_pq_baseline import (
+    build_exact_embeddings,
+    load_embedding_pair,
+    load_seed_rows,
+    parse_int_list,
+    parse_str_list,
+    resolve_path,
+    sha256_file,
+)
+from validate_c2sif_scalar_quantization import (
+    train_scalar_quantizer_and_decode,
+)
+
+EXPECTED_DATASETS = ["sports", "baby", "clothing"]
+EXPECTED_SEEDS = [42, 999, 2024]
+EXPECTED_CONFIGS: Dict[str, Dict[str, int]] = {
+    "sports": {
+        "teacher_dimension": 192,
+        "exact_dimension": 384,
+        "c2sif_dimension": 288,
+    },
+    "baby": {
+        "teacher_dimension": 256,
+        "exact_dimension": 512,
+        "c2sif_dimension": 320,
+    },
+    "clothing": {
+        "teacher_dimension": 256,
+        "exact_dimension": 512,
+        "c2sif_dimension": 384,
+    },
+}
+EXPECTED_SCALAR_FINAL_SHA256 = (
+    "f80e42cb9db87673af23b0c8f7f6eb47ef4b7c6cf92315856f8b182e9161561c"
+)
+PROTOCOL_VERSION = "c2sif-query-transform-latency-v1"
+
+
+def summarize_samples(
+    samples_seconds: Sequence[float],
+    batch_size: int,
+) -> Dict[str, Any]:
+    values = [float(value) for value in samples_seconds]
+    if not values:
+        raise ValueError("samples_seconds must not be empty")
+    mean_seconds = float(statistics.mean(values))
+    median_seconds = float(statistics.median(values))
+    std_seconds = float(statistics.pstdev(values))
+    return {
+        "count": int(len(values)),
+        "mean_seconds": mean_seconds,
+        "median_seconds": median_seconds,
+        "std_seconds": std_seconds,
+        "p95_seconds": float(
+            np.percentile(
+                np.asarray(values, dtype=np.float64),
+                95.0,
+            )
+        ),
+        "min_seconds": float(min(values)),
+        "max_seconds": float(max(values)),
+        "mean_ms": float(mean_seconds * 1000.0),
+        "median_ms": float(median_seconds * 1000.0),
+        "std_ms": float(std_seconds * 1000.0),
+        "queries_per_second_from_mean": float(
+            int(batch_size) / mean_seconds
+        ),
+        "queries_per_second_from_median": float(
+            int(batch_size) / median_seconds
+        ),
+        "values_seconds": values,
+    }
+
+
+def fixed_query_ids(
+    num_users: int,
+    max_batch_size: int,
+    seed: int,
+) -> np.ndarray:
+    rng = np.random.default_rng(int(seed))
+    if int(num_users) >= int(max_batch_size):
+        ids = rng.choice(
+            int(num_users),
+            size=int(max_batch_size),
+            replace=False,
+        )
+    else:
+        ids = rng.integers(
+            0,
+            int(num_users),
+            size=int(max_batch_size),
+            dtype=np.int64,
+        )
+    return np.asarray(ids, dtype=np.int64)
+
+
+def time_operation(
+    operation: Callable[[], Any],
+    warmup: int,
+    repeats: int,
+) -> Tuple[Dict[str, Any], Any]:
+    result = None
+    for _ in range(int(warmup)):
+        result = operation()
+    samples: List[float] = []
+    for _ in range(int(repeats)):
+        start = time.perf_counter()
+        result = operation()
+        samples.append(float(time.perf_counter() - start))
+    if result is None:
+        raise RuntimeError("Timed operation returned no result")
+    return {"raw_seconds": samples}, result
+
+
+def merge_timing(
+    raw: Mapping[str, Any],
+    batch_size: int,
+    warmup: int,
+    repeats: int,
+) -> Dict[str, Any]:
+    return {
+        "batch_size": int(batch_size),
+        "warmup": int(warmup),
+        "repeats": int(repeats),
+        "summary": summarize_samples(
+            raw["raw_seconds"],
+            batch_size=int(batch_size),
+        ),
+    }
+
+
+@torch.no_grad()
+def build_score_optimal_with_query_transform(
+    exact_users: torch.Tensor,
+    exact_items: torch.Tensor,
+    target_dim: int,
+) -> Tuple[
+    torch.Tensor,
+    torch.Tensor,
+    torch.Tensor,
+    Dict[str, float],
+]:
+    if exact_users.ndim != 2 or exact_items.ndim != 2:
+        raise ValueError("Embeddings must be 2D")
+    if exact_users.shape[1] != exact_items.shape[1]:
+        raise ValueError("User/item dimensions differ")
+    target_dim = int(target_dim)
+    exact_dim = int(exact_users.shape[1])
+    if not 0 < target_dim <= exact_dim:
+        raise ValueError("Invalid target_dim")
+
+    q_user, r_user = torch.linalg.qr(
+        exact_users,
+        mode="reduced",
+    )
+    q_item, r_item = torch.linalg.qr(
+        exact_items,
+        mode="reduced",
+    )
+    core = r_user @ r_item.T
+    left, singular, right_h = torch.linalg.svd(
+        core,
+        full_matrices=False,
+    )
+    root = torch.sqrt(
+        torch.clamp(singular[:target_dim], min=0.0)
+    )
+    user_core = left[:, :target_dim] * root
+    item_core = right_h.T[:, :target_dim] * root
+    compressed_users = q_user @ user_core
+    compressed_items = q_item @ item_core
+    transform = torch.linalg.solve_triangular(
+        r_user,
+        user_core,
+        upper=True,
+    )
+    reproduced = exact_users @ transform
+    denominator = torch.clamp(
+        torch.linalg.norm(compressed_users),
+        min=1e-12,
+    )
+    relative_error = float(
+        (
+            torch.linalg.norm(reproduced - compressed_users)
+            / denominator
+        )
+        .detach()
+        .cpu()
+    )
+    return (
+        compressed_users.contiguous(),
+        compressed_items.contiguous(),
+        transform.contiguous(),
+        {
+            "relative_user_reproduction_error":
+                relative_error,
+            "exact_dimension": exact_dim,
+            "target_dimension": target_dim,
+            "transform_bytes": int(
+                transform.numel() * transform.element_size()
+            ),
+        },
+    )
+
+
+def verify_scalar_final_result(
+    path: Path,
+    expected_sha256: str,
+) -> Dict[str, Any]:
+    path = Path(path).resolve()
+    if not path.exists():
+        raise FileNotFoundError(path)
+    expected = str(expected_sha256).strip().lower()
+    actual = sha256_file(path)
+    if actual != expected:
+        raise ValueError(
+            "Scalar final result SHA256 mismatch: got {}, expected {}".format(
+                actual, expected
+            )
+        )
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("artifact_type") != (
+        "c2sif_scalar_quantization_final_test"
+    ):
+        raise ValueError("Unexpected scalar final artifact")
+    if data.get("status") != "FINAL_TEST_EXECUTED":
+        raise ValueError("Scalar final test is not executed")
+    if data.get("protocol_version") != "c2sif-sq8-final-test-v1":
+        raise ValueError("Scalar protocol version mismatch")
+    return data
+
+
+def make_flat_index(items: np.ndarray) -> Any:
+    import faiss
+
+    array = np.ascontiguousarray(
+        np.asarray(items, dtype=np.float32)
+    )
+    index = faiss.IndexFlatIP(int(array.shape[1]))
+    index.add(array)
+    if int(index.ntotal) != int(array.shape[0]):
+        raise RuntimeError("IndexFlatIP count mismatch")
+    return index
+
+
+def faiss_search_operation(
+    index: Any,
+    queries: np.ndarray,
+    topk: int,
+) -> Callable[[], Tuple[np.ndarray, np.ndarray]]:
+    queries = np.ascontiguousarray(
+        np.asarray(queries, dtype=np.float32)
+    )
+
+    def operation() -> Tuple[np.ndarray, np.ndarray]:
+        return index.search(queries, int(topk))
+
+    return operation
+
+
+def projection_operation(
+    exact_queries: np.ndarray,
+    transform: np.ndarray,
+) -> Callable[[], np.ndarray]:
+    exact_queries = np.ascontiguousarray(
+        np.asarray(exact_queries, dtype=np.float32)
+    )
+    transform = np.ascontiguousarray(
+        np.asarray(transform, dtype=np.float32)
+    )
+
+    def operation() -> np.ndarray:
+        return np.ascontiguousarray(
+            exact_queries @ transform,
+            dtype=np.float32,
+        )
+
+    return operation
+
+
+def projection_search_operation(
+    index: Any,
+    exact_queries: np.ndarray,
+    transform: np.ndarray,
+    topk: int,
+) -> Callable[[], Tuple[np.ndarray, np.ndarray]]:
+    project = projection_operation(
+        exact_queries, transform
+    )
+
+    def operation() -> Tuple[np.ndarray, np.ndarray]:
+        projected = project()
+        return index.search(projected, int(topk))
+
+    return operation
+
+
+def concat_operation(
+    user_a0_batch: np.ndarray,
+    user_a3_batch: np.ndarray,
+) -> Callable[[], np.ndarray]:
+    u0 = np.ascontiguousarray(
+        np.asarray(user_a0_batch, dtype=np.float32)
+    )
+    u3 = np.ascontiguousarray(
+        np.asarray(user_a3_batch, dtype=np.float32)
+    )
+
+    def operation() -> np.ndarray:
+        return np.ascontiguousarray(
+            np.concatenate(
+                (0.5 * u0, 0.5 * u3),
+                axis=1,
+            ),
+            dtype=np.float32,
+        )
+
+    return operation
+
+
+def concat_search_operation(
+    index: Any,
+    user_a0_batch: np.ndarray,
+    user_a3_batch: np.ndarray,
+    topk: int,
+) -> Callable[[], Tuple[np.ndarray, np.ndarray]]:
+    concatenate = concat_operation(
+        user_a0_batch, user_a3_batch
+    )
+
+    def operation() -> Tuple[np.ndarray, np.ndarray]:
+        exact_queries = concatenate()
+        return index.search(exact_queries, int(topk))
+
+    return operation
+
+
+def concat_projection_search_operation(
+    index: Any,
+    user_a0_batch: np.ndarray,
+    user_a3_batch: np.ndarray,
+    transform: np.ndarray,
+    topk: int,
+) -> Callable[[], Tuple[np.ndarray, np.ndarray]]:
+    concatenate = concat_operation(
+        user_a0_batch, user_a3_batch
+    )
+    transform = np.ascontiguousarray(
+        np.asarray(transform, dtype=np.float32)
+    )
+
+    def operation() -> Tuple[np.ndarray, np.ndarray]:
+        exact_queries = concatenate()
+        projected = np.ascontiguousarray(
+            exact_queries @ transform,
+            dtype=np.float32,
+        )
+        return index.search(projected, int(topk))
+
+    return operation
+
+
+def dense_topk(scores: np.ndarray, topk: int) -> np.ndarray:
+    k = min(int(topk), int(scores.shape[1]))
+    return np.argpartition(
+        -scores,
+        kth=k - 1,
+        axis=1,
+    )[:, :k]
+
+
+def dense_fixed_dual_operation(
+    user_a0_batch: np.ndarray,
+    item_a0: np.ndarray,
+    user_a3_batch: np.ndarray,
+    item_a3: np.ndarray,
+    topk: int,
+) -> Callable[[], np.ndarray]:
+    u0 = np.ascontiguousarray(user_a0_batch, dtype=np.float32)
+    i0 = np.ascontiguousarray(item_a0, dtype=np.float32)
+    u3 = np.ascontiguousarray(user_a3_batch, dtype=np.float32)
+    i3 = np.ascontiguousarray(item_a3, dtype=np.float32)
+
+    def operation() -> np.ndarray:
+        scores = 0.5 * (u0 @ i0.T) + 0.5 * (u3 @ i3.T)
+        return dense_topk(scores, topk)
+
+    return operation
+
+
+def dense_single_operation(
+    queries: np.ndarray,
+    items: np.ndarray,
+    topk: int,
+) -> Callable[[], np.ndarray]:
+    queries = np.ascontiguousarray(queries, dtype=np.float32)
+    items = np.ascontiguousarray(items, dtype=np.float32)
+
+    def operation() -> np.ndarray:
+        return dense_topk(queries @ items.T, topk)
+
+    return operation
+
+
+def dense_projection_operation(
+    exact_queries: np.ndarray,
+    transform: np.ndarray,
+    compressed_items: np.ndarray,
+    topk: int,
+) -> Callable[[], np.ndarray]:
+    exact_queries = np.ascontiguousarray(
+        exact_queries, dtype=np.float32
+    )
+    transform = np.ascontiguousarray(
+        transform, dtype=np.float32
+    )
+    items = np.ascontiguousarray(
+        compressed_items, dtype=np.float32
+    )
+
+    def operation() -> np.ndarray:
+        projected = exact_queries @ transform
+        return dense_topk(projected @ items.T, topk)
+
+    return operation
+
+
+def topk_overlap(
+    left: np.ndarray,
+    right: np.ndarray,
+) -> float:
+    if left.shape != right.shape:
+        raise ValueError("Top-K arrays differ in shape")
+    values = []
+    for row in range(left.shape[0]):
+        values.append(
+            len(
+                set(left[row].tolist()).intersection(
+                    right[row].tolist()
+                )
+            )
+            / float(left.shape[1])
+        )
+    return float(statistics.mean(values))
+
+
+def benchmark_scope(
+    operation: Callable[[], Any],
+    batch_size: int,
+    warmup: int,
+    repeats: int,
+) -> Tuple[Dict[str, Any], Any]:
+    raw, result = time_operation(
+        operation,
+        warmup=warmup,
+        repeats=repeats,
+    )
+    return (
+        merge_timing(
+            raw,
+            batch_size=batch_size,
+            warmup=warmup,
+            repeats=repeats,
+        ),
+        result,
+    )
+
+
+def aggregate_latency(
+    per_seed: Sequence[Mapping[str, Any]],
+    key: str,
+) -> Dict[str, Any]:
+    batch_sizes = list(per_seed[0][key].keys())
+    output: Dict[str, Any] = {}
+    scopes = list(
+        per_seed[0][key][batch_sizes[0]].keys()
+    )
+    for batch in batch_sizes:
+        output[batch] = {}
+        for scope in scopes:
+            output[batch][scope] = {
+                "seed_median_ms": summarize_samples(
+                    [
+                        row[key][batch][scope][
+                            "summary"
+                        ]["median_seconds"]
+                        for row in per_seed
+                    ],
+                    batch_size=int(batch),
+                ),
+            }
+    return output
+
+
+def run_selftest() -> None:
+    torch.manual_seed(7)
+    users = torch.randn(40, 12, dtype=torch.float64)
+    items = torch.randn(35, 12, dtype=torch.float64)
+    compressed_users, _, transform, audit = (
+        build_score_optimal_with_query_transform(
+            users,
+            items,
+            target_dim=7,
+        )
+    )
+    torch.testing.assert_close(
+        users @ transform,
+        compressed_users,
+        rtol=1e-9,
+        atol=1e-9,
+    )
+    assert audit["relative_user_reproduction_error"] < 1e-10
+    summary = summarize_samples(
+        [0.001, 0.002, 0.003],
+        batch_size=4,
+    )
+    assert abs(summary["mean_seconds"] - 0.002) < 1e-12
+    print("C2SIF_QUERY_TRANSFORM_LATENCY_SELFTEST = PASS")
+
+
+def run_benchmark(args: argparse.Namespace) -> None:
+    import faiss
+
+    project_root = Path(args.project_root).resolve()
+    datasets = parse_str_list(args.datasets)
+    seeds = parse_int_list(args.seeds)
+    batch_sizes = parse_int_list(args.batch_sizes)
+    if datasets != EXPECTED_DATASETS:
+        raise ValueError(
+            "Formal protocol requires datasets {}".format(
+                EXPECTED_DATASETS
+            )
+        )
+    if seeds != EXPECTED_SEEDS:
+        raise ValueError(
+            "Formal protocol requires seeds {}".format(
+                EXPECTED_SEEDS
+            )
+        )
+    if batch_sizes != [1, 64, 256, 1024]:
+        raise ValueError(
+            "Formal protocol requires batch sizes 1,64,256,1024"
+        )
+    if int(args.topk) != 20:
+        raise ValueError("Formal protocol requires topk=20")
+    if args.expected_scalar_final_sha256 != (
+        EXPECTED_SCALAR_FINAL_SHA256
+    ):
+        raise ValueError(
+            "Expected scalar final SHA256 must match frozen value"
+        )
+
+    scalar_path = resolve_path(
+        args.scalar_final_result,
+        project_root,
+        True,
+    )
+    verify_scalar_final_result(
+        scalar_path,
+        args.expected_scalar_final_sha256,
+    )
+    output_path = resolve_path(
+        args.output,
+        project_root,
+        must_exist=False,
+    )
+    if output_path.exists() and not args.overwrite:
+        raise FileExistsError(
+            "Latency result already exists; "
+            "do not silently overwrite"
+        )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    faiss.omp_set_num_threads(int(args.threads))
+    torch.set_num_threads(int(args.threads))
+    factor_device = (
+        torch.device("cuda")
+        if args.factorization_device == "cuda"
+        and torch.cuda.is_available()
+        else torch.device("cpu")
+    )
+
+    print("=" * 148)
+    print("C²SIF QUERY-TRANSFORM-AWARE LATENCY BENCHMARK")
+    print("=" * 148)
+    print("datasets =", datasets)
+    print("seeds =", seeds)
+    print("batch_sizes =", batch_sizes)
+    print("threads =", args.threads)
+    print("topk =", args.topk)
+    print("factorization_device =", factor_device)
+    print("labels_used =", False)
+    print("recommendation_targets_used =", False)
+    print(
+        "Faiss scopes exclude index build, data loading, model forward, "
+        "masking, and transfer. Projection is included only in named scopes.",
+        flush=True,
+    )
+
+    results: Dict[str, Any] = {}
+
+    with threadpool_limits(limits=int(args.threads)):
+        for dataset in datasets:
+            config = EXPECTED_CONFIGS[dataset]
+            manifest_path, seed_rows = load_seed_rows(
+                project_root, dataset
+            )
+            per_seed: List[Dict[str, Any]] = []
+
+            for seed_row in seed_rows:
+                seed = int(seed_row["seed"])
+                print(
+                    "\nDATASET={} SEED={}".format(dataset, seed),
+                    flush=True,
+                )
+                a0_path = resolve_path(
+                    seed_row["a0_path"], project_root, True
+                )
+                a3_path = resolve_path(
+                    seed_row["a3_path"], project_root, True
+                )
+                user_a0, item_a0, user_a3, item_a3 = (
+                    load_embedding_pair(a0_path, a3_path)
+                )
+                exact_users, exact_items = build_exact_embeddings(
+                    user_a0, item_a0, user_a3, item_a3
+                )
+                exact_users_t = torch.from_numpy(
+                    exact_users
+                ).to(factor_device)
+                exact_items_t = torch.from_numpy(
+                    exact_items
+                ).to(factor_device)
+                (
+                    c2_users_t,
+                    c2_items_t,
+                    transform_t,
+                    transform_audit,
+                ) = build_score_optimal_with_query_transform(
+                    exact_users_t,
+                    exact_items_t,
+                    int(config["c2sif_dimension"]),
+                )
+                c2_users = np.ascontiguousarray(
+                    c2_users_t.detach().cpu().numpy(),
+                    dtype=np.float32,
+                )
+                c2_items = np.ascontiguousarray(
+                    c2_items_t.detach().cpu().numpy(),
+                    dtype=np.float32,
+                )
+                transform = np.ascontiguousarray(
+                    transform_t.detach().cpu().numpy(),
+                    dtype=np.float32,
+                )
+                del (
+                    exact_users_t,
+                    exact_items_t,
+                    c2_users_t,
+                    c2_items_t,
+                    transform_t,
+                )
+                if factor_device.type == "cuda":
+                    torch.cuda.empty_cache()
+
+                exact_flat = make_flat_index(exact_items)
+                c2_flat = make_flat_index(c2_items)
+                exact_sq8_result = (
+                    train_scalar_quantizer_and_decode(
+                        exact_items,
+                        quantizer="8bit",
+                    )
+                )
+                c2_sq8_result = (
+                    train_scalar_quantizer_and_decode(
+                        c2_items,
+                        quantizer="8bit",
+                    )
+                )
+                exact_sq8 = exact_sq8_result["index"]
+                c2_sq8 = c2_sq8_result["index"]
+
+                query_ids = fixed_query_ids(
+                    num_users=int(exact_users.shape[0]),
+                    max_batch_size=max(batch_sizes),
+                    seed=820000 + seed,
+                )
+                faiss_rows: Dict[str, Any] = {}
+                dense_rows: Dict[str, Any] = {}
+                checksum_rows: Dict[str, Any] = {}
+
+                for batch_size in batch_sizes:
+                    key = str(batch_size)
+                    ids = query_ids[:batch_size]
+                    u0_batch = np.ascontiguousarray(
+                        user_a0[ids], dtype=np.float32
+                    )
+                    u3_batch = np.ascontiguousarray(
+                        user_a3[ids], dtype=np.float32
+                    )
+                    exact_batch = np.ascontiguousarray(
+                        exact_users[ids], dtype=np.float32
+                    )
+                    c2_batch = np.ascontiguousarray(
+                        c2_users[ids], dtype=np.float32
+                    )
+
+                    faiss_operations = {
+                        "exact_fp32_search_only":
+                            faiss_search_operation(
+                                exact_flat, exact_batch, args.topk
+                            ),
+                        "exact_fp32_concat_search":
+                            concat_search_operation(
+                                exact_flat,
+                                u0_batch,
+                                u3_batch,
+                                args.topk,
+
+===== OLD DEPTH RESULT =====
+{
+  "artifact_type": "c2sif_real_dual_mips_benchmark",
+  "status": "BENCHMARK_EXECUTED",
+  "protocol": {
+    "datasets": [
+      "sports",
+      "baby",
+      "clothing"
+    ],
+    "seeds": [
+      42,
+      999,
+      2024
+    ],
+    "candidate_depths": [
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "candidate_selection_threshold": 0.995,
+    "candidate_selection_rule": "minimum L whose minimum Top-20 overlap across three seeds reaches threshold",
+    "scan_queries": 1024,
+    "batch_sizes": [
+      1
+    ],
+    "topk": 20,
+    "threads": 16,
+    "warmup": 1,
+    "repeats": 1,
+    "index_type": "Faiss IndexFlatIP",
+    "dual_mips_definition": "two independent teacher MIPS searches, candidate union, exact 0.5/0.5 fused rescoring, final Top-K",
+    "timed_scope": "search/fusion/end-to-end only; excludes index build, data loading, recommendation masks, labels, and model forward passes"
+  },
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.17",
+    "numpy": "1.24.2",
+    "faiss": "1.7.4",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+    "faiss_threads": 16,
+    "os_cpu_count": 128
+  },
+  "candidate_scan": {
+    "sports": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 35598,
+          "num_items": 18357,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.985107421875,
+              "exact_ranking_match_rate": 0.7578125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 35598,
+          "num_items": 18357,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.986669921875,
+              "exact_ranking_match_rate": 0.7744140625
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 35598,
+          "num_items": 18357,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9860839843749999,
+              "exact_ranking_match_rate": 0.767578125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 0.9990234375
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9859537760416667,
+          "min_seed_overlap": 0.985107421875
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        }
+      }
+    },
+    "baby": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 19445,
+          "num_items": 7050,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9849609374999999,
+              "exact_ranking_match_rate": 0.7529296875
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 19445,
+          "num_items": 7050,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9848144531249999,
+              "exact_ranking_match_rate": 0.751953125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 19445,
+          "num_items": 7050,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9873046875,
+              "exact_ranking_match_rate": 0.775390625
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9856933593749999,
+          "min_seed_overlap": 0.9848144531249999
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        }
+      }
+    },
+    "clothing": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "num_users": 39387,
+          "num_items": 23033,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.982861328125,
+              "exact_ranking_match_rate": 0.72265625
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "num_users": 39387,
+          "num_items": 23033,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.9841796875,
+              "exact_ranking_match_rate": 0.755859375
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "num_users": 39387,
+          "num_items": 23033,
+          "scan_queries": 1024,
+          "depths": {
+            "20": {
+              "top20_overlap": 0.981884765625,
+              "exact_ranking_match_rate": 0.7158203125
+            },
+            "50": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "100": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "200": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "500": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            },
+            "1000": {
+              "top20_overlap": 1.0,
+              "exact_ranking_match_rate": 1.0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "20": {
+          "mean_overlap": 0.9829752604166666,
+          "min_seed_overlap": 0.981884765625
+        },
+        "50": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "100": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "200": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "500": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        },
+        "1000": {
+          "mean_overlap": 1.0,
+          "min_seed_overlap": 1.0
+        }
+      }
+    }
+  },
+  "selection": {
+    "sports": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    },
+    "baby": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    },
+    "clothing": {
+      "selected_candidate_depth": 50,
+      "status": "threshold_met"
+    }
+  },
+  "results": {
+    "sports": {
+      "selected_candidate_depth": 50,
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 35598,
+            "num_items": 18357,
+            "teacher_dim": 192,
+            "exact_dim": 384
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 28196442,
+            "exact_single_serialized_bytes": 28196397
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 1.8137730658054352,
+                "p50_ms": 1.8137730658054352,
+                "p95_ms": 1.8137730658054352,
+                "std_ms": 0.0,
+                "min_ms": 1.8137730658054352,
+                "max_ms": 1.8137730658054352,
+                "queries_per_second": 551.3368893014925
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 1.1270362883806229,
+                "p50_ms": 1.1270362883806229,
+                "p95_ms": 1.1270362883806229,
+                "std_ms": 0.0,
+                "min_ms": 1.1270362883806229,
+                "max_ms": 1.1270362883806229,
+                "queries_per_second": 887.2828766115824
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 2.10014171898365,
+                "p50_ms": 2.10014171898365,
+                "p95_ms": 2.10014171898365,
+                "std_ms": 0.0,
+                "min_ms": 2.10014171898365,
+                "max_ms": 2.10014171898365,
+                "queries_per_second": 476.15834253506637
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.046215951442718506,
+                "p50_ms": 0.046215951442718506,
+                "p95_ms": 0.046215951442718506,
+                "std_ms": 0.0,
+                "min_ms": 0.046215951442718506,
+                "max_ms": 0.046215951442718506,
+                "queries_per_second": 21637.550862485892
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 1.2923162430524826,
+                "p50_ms": 1.2923162430524826,
+                "p95_ms": 1.2923162430524826,
+                "std_ms": 0.0,
+                "min_ms": 1.2923162430524826,
+                "max_ms": 1.2923162430524826,
+                "queries_per_second": 773.804403818353
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1466500736274796
+              }
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 35598,
+            "num_items": 18357,
+            "teacher_dim": 192,
+            "exact_dim": 384
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 28196442,
+            "exact_single_serialized_bytes": 28196397
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 1.8624123185873032,
+                "p50_ms": 1.8624123185873032,
+                "p95_ms": 1.8624123185873032,
+                "std_ms": 0.0,
+                "min_ms": 1.8624123185873032,
+                "max_ms": 1.8624123185873032,
+                "queries_per_second": 536.9380292536567
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 1.170603558421135,
+                "p50_ms": 1.170603558421135,
+                "p95_ms": 1.170603558421135,
+                "std_ms": 0.0,
+                "min_ms": 1.170603558421135,
+                "max_ms": 1.170603558421135,
+                "queries_per_second": 854.2601744255429
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 2.0265746861696243,
+                "p50_ms": 2.0265746861696243,
+                "p95_ms": 2.0265746861696243,
+                "std_ms": 0.0,
+                "min_ms": 2.0265746861696243,
+                "max_ms": 2.0265746861696243,
+                "queries_per_second": 493.4434476185399
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.044386833906173706,
+                "p50_ms": 0.044386833906173706,
+                "p95_ms": 0.044386833906173706,
+                "std_ms": 0.0,
+                "min_ms": 0.044386833906173706,
+                "max_ms": 0.044386833906173706,
+                "queries_per_second": 22529.203189257238
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 1.3139992952346802,
+                "p50_ms": 1.3139992952346802,
+                "p95_ms": 1.3139992952346802,
+                "std_ms": 0.0,
+                "min_ms": 1.3139992952346802,
+                "max_ms": 1.3139992952346802,
+                "queries_per_second": 761.0354157925177
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1224972671422184
+              }
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 35598,
+            "num_items": 18357,
+            "teacher_dim": 192,
+            "exact_dim": 384
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 28196442,
+            "exact_single_serialized_bytes": 28196397
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 1.82257778942585,
+                "p50_ms": 1.82257778942585,
+                "p95_ms": 1.82257778942585,
+                "std_ms": 0.0,
+                "min_ms": 1.82257778942585,
+                "max_ms": 1.82257778942585,
+                "queries_per_second": 548.673426068152
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 1.118384301662445,
+                "p50_ms": 1.118384301662445,
+                "p95_ms": 1.118384301662445,
+                "std_ms": 0.0,
+                "min_ms": 1.118384301662445,
+                "max_ms": 1.118384301662445,
+                "queries_per_second": 894.1470284530368
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 2.0245667546987534,
+                "p50_ms": 2.0245667546987534,
+                "p95_ms": 2.0245667546987534,
+                "std_ms": 0.0,
+                "min_ms": 2.0245667546987534,
+                "max_ms": 2.0245667546987534,
+                "queries_per_second": 493.932836583003
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.04533492028713226,
+                "p50_ms": 0.04533492028713226,
+                "p95_ms": 0.04533492028713226,
+                "std_ms": 0.0,
+                "min_ms": 0.04533492028713226,
+                "max_ms": 0.04533492028713226,
+                "queries_per_second": 22058.051357902954
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 1.2801121920347214,
+                "p50_ms": 1.2801121920347214,
+                "p95_ms": 1.2801121920347214,
+                "std_ms": 0.0,
+                "min_ms": 1.2801121920347214,
+                "max_ms": 1.2801121920347214,
+                "queries_per_second": 781.1815294177561
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1446085125943493
+              }
+            }
+          }
+        }
+      ]
+    },
+    "baby": {
+      "selected_candidate_depth": 50,
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 19445,
+            "num_items": 7050,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 14438490,
+            "exact_single_serialized_bytes": 14438445
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 0.5894079804420471,
+                "p50_ms": 0.5894079804420471,
+                "p95_ms": 0.5894079804420471,
+                "std_ms": 0.0,
+                "min_ms": 0.5894079804420471,
+                "max_ms": 0.5894079804420471,
+                "queries_per_second": 1696.617679404366
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 0.5575194954872131,
+                "p50_ms": 0.5575194954872131,
+                "p95_ms": 0.5575194954872131,
+                "std_ms": 0.0,
+                "min_ms": 0.5575194954872131,
+                "max_ms": 0.5575194954872131,
+                "queries_per_second": 1793.6592497561105
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 0.6269160658121109,
+                "p50_ms": 0.6269160658121109,
+                "p95_ms": 0.6269160658121109,
+                "std_ms": 0.0,
+                "min_ms": 0.6269160658121109,
+                "max_ms": 0.6269160658121109,
+                "queries_per_second": 1595.1098632391784
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.04363991320133209,
+                "p50_ms": 0.04363991320133209,
+                "p95_ms": 0.04363991320133209,
+                "std_ms": 0.0,
+                "min_ms": 0.04363991320133209,
+                "max_ms": 0.04363991320133209,
+                "queries_per_second": 22914.802680438774
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 0.7888246327638626,
+                "p50_ms": 0.7888246327638626,
+                "p95_ms": 0.7888246327638626,
+                "std_ms": 0.0,
+                "min_ms": 0.7888246327638626,
+                "max_ms": 0.7888246327638626,
+                "queries_per_second": 1267.7088904998147
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.4148825989923692
+              }
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 19445,
+            "num_items": 7050,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 14438490,
+            "exact_single_serialized_bytes": 14438445
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 0.6198566406965256,
+                "p50_ms": 0.6198566406965256,
+                "p95_ms": 0.6198566406965256,
+                "std_ms": 0.0,
+                "min_ms": 0.6198566406965256,
+                "max_ms": 0.6198566406965256,
+                "queries_per_second": 1613.2762550971654
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 0.5589760839939117,
+                "p50_ms": 0.5589760839939117,
+                "p95_ms": 0.5589760839939117,
+                "std_ms": 0.0,
+                "min_ms": 0.5589760839939117,
+                "max_ms": 0.5589760839939117,
+                "queries_per_second": 1788.9853048004318
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 0.6519071757793427,
+                "p50_ms": 0.6519071757793427,
+                "p95_ms": 0.6519071757793427,
+                "std_ms": 0.0,
+                "min_ms": 0.6519071757793427,
+                "max_ms": 0.6519071757793427,
+                "queries_per_second": 1533.9607188776822
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.045107677578926086,
+                "p50_ms": 0.045107677578926086,
+                "p95_ms": 0.045107677578926086,
+                "std_ms": 0.0,
+                "min_ms": 0.045107677578926086,
+                "max_ms": 0.045107677578926086,
+                "queries_per_second": 22169.175042325638
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 0.6256215274333954,
+                "p50_ms": 0.6256215274333954,
+                "p95_ms": 0.6256215274333954,
+                "std_ms": 0.0,
+                "min_ms": 0.6256215274333954,
+                "max_ms": 0.6256215274333954,
+                "queries_per_second": 1598.410470468444
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1192277189451445
+              }
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 19445,
+            "num_items": 7050,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 14438490,
+            "exact_single_serialized_bytes": 14438445
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 0.6048064678907394,
+                "p50_ms": 0.6048064678907394,
+                "p95_ms": 0.6048064678907394,
+                "std_ms": 0.0,
+                "min_ms": 0.6048064678907394,
+                "max_ms": 0.6048064678907394,
+                "queries_per_second": 1653.421471313785
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 0.5599111318588257,
+                "p50_ms": 0.5599111318588257,
+                "p95_ms": 0.5599111318588257,
+                "std_ms": 0.0,
+                "min_ms": 0.5599111318588257,
+                "max_ms": 0.5599111318588257,
+                "queries_per_second": 1785.9977112441784
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 0.6628502160310745,
+                "p50_ms": 0.6628502160310745,
+                "p95_ms": 0.6628502160310745,
+                "std_ms": 0.0,
+                "min_ms": 0.6628502160310745,
+                "max_ms": 0.6628502160310745,
+                "queries_per_second": 1508.636454835401
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.045219436287879944,
+                "p50_ms": 0.045219436287879944,
+                "p95_ms": 0.045219436287879944,
+                "std_ms": 0.0,
+                "min_ms": 0.045219436287879944,
+                "max_ms": 0.045219436287879944,
+                "queries_per_second": 22114.384479136632
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 0.6342492997646332,
+                "p50_ms": 0.6342492997646332,
+                "p95_ms": 0.6342492997646332,
+                "std_ms": 0.0,
+                "min_ms": 0.6342492997646332,
+                "max_ms": 0.6342492997646332,
+                "queries_per_second": 1576.6670934774309
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1327677977378576
+              }
+            }
+          }
+        }
+      ]
+    },
+    "clothing": {
+      "selected_candidate_depth": 50,
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 39387,
+            "num_items": 23033,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 47171674,
+            "exact_single_serialized_bytes": 47171629
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 3.2538287341594696,
+                "p50_ms": 3.2538287341594696,
+                "p95_ms": 3.2538287341594696,
+                "std_ms": 0.0,
+                "min_ms": 3.2538287341594696,
+                "max_ms": 3.2538287341594696,
+                "queries_per_second": 307.3302505143438
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 2.64124758541584,
+                "p50_ms": 2.64124758541584,
+                "p95_ms": 2.64124758541584,
+                "std_ms": 0.0,
+                "min_ms": 2.64124758541584,
+                "max_ms": 2.64124758541584,
+                "queries_per_second": 378.6089594635859
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 3.6224480718374252,
+                "p50_ms": 3.6224480718374252,
+                "p95_ms": 3.6224480718374252,
+                "std_ms": 0.0,
+                "min_ms": 3.6224480718374252,
+                "max_ms": 3.6224480718374252,
+                "queries_per_second": 276.0564072055192
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.044718384742736816,
+                "p50_ms": 0.044718384742736816,
+                "p95_ms": 0.044718384742736816,
+                "std_ms": 0.0,
+                "min_ms": 0.044718384742736816,
+                "max_ms": 0.044718384742736816,
+                "queries_per_second": 22362.167277574143
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 3.1169913709163666,
+                "p50_ms": 3.1169913709163666,
+                "p95_ms": 3.1169913709163666,
+                "std_ms": 0.0,
+                "min_ms": 3.1169913709163666,
+                "max_ms": 3.1169913709163666,
+                "queries_per_second": 320.82219069666826
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1801208595996218
+              }
+            }
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 39387,
+            "num_items": 23033,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 47171674,
+            "exact_single_serialized_bytes": 47171629
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 3.284027799963951,
+                "p50_ms": 3.284027799963951,
+                "p95_ms": 3.284027799963951,
+                "std_ms": 0.0,
+                "min_ms": 3.284027799963951,
+                "max_ms": 3.284027799963951,
+                "queries_per_second": 304.50412143617575
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 2.594945952296257,
+                "p50_ms": 2.594945952296257,
+                "p95_ms": 2.594945952296257,
+                "std_ms": 0.0,
+                "min_ms": 2.594945952296257,
+                "max_ms": 2.594945952296257,
+                "queries_per_second": 385.3644809500191
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 3.6224983632564545,
+                "p50_ms": 3.6224983632564545,
+                "p95_ms": 3.6224983632564545,
+                "std_ms": 0.0,
+                "min_ms": 3.6224983632564545,
+                "max_ms": 3.6224983632564545,
+                "queries_per_second": 276.05257469351824
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.047536566853523254,
+                "p50_ms": 0.047536566853523254,
+                "p95_ms": 0.047536566853523254,
+                "std_ms": 0.0,
+                "min_ms": 0.047536566853523254,
+                "max_ms": 0.047536566853523254,
+                "queries_per_second": 21036.437130206497
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 2.97493115067482,
+                "p50_ms": 2.97493115067482,
+                "p95_ms": 2.97493115067482,
+                "std_ms": 0.0,
+                "min_ms": 2.97493115067482,
+                "max_ms": 2.97493115067482,
+                "queries_per_second": 336.14223299694333
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.146432798741845
+              }
+            }
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A3/best_embeddings.npz"
+          },
+          "shape": {
+            "num_users": 39387,
+            "num_items": 23033,
+            "teacher_dim": 256,
+            "exact_dim": 512
+          },
+          "candidate_depth": 50,
+          "index_bytes": {
+            "dual_mips_total_serialized_bytes": 47171674,
+            "exact_single_serialized_bytes": 47171629
+          },
+          "batches": {
+            "1": {
+              "exact_single_search_only": {
+                "count": 1,
+                "mean_ms": 3.272388130426407,
+                "p50_ms": 3.272388130426407,
+                "p95_ms": 3.272388130426407,
+                "std_ms": 0.0,
+                "min_ms": 3.272388130426407,
+                "max_ms": 3.272388130426407,
+                "queries_per_second": 305.5872225858781
+              },
+              "exact_single_concat_search": {
+                "count": 1,
+                "mean_ms": 2.539249137043953,
+                "p50_ms": 2.539249137043953,
+                "p95_ms": 2.539249137043953,
+                "std_ms": 0.0,
+                "min_ms": 2.539249137043953,
+                "max_ms": 2.539249137043953,
+                "queries_per_second": 393.8172058075964
+              },
+              "dual_mips_search_only": {
+                "count": 1,
+                "mean_ms": 3.5894308239221573,
+                "p50_ms": 3.5894308239221573,
+                "p95_ms": 3.5894308239221573,
+                "std_ms": 0.0,
+                "min_ms": 3.5894308239221573,
+                "max_ms": 3.5894308239221573,
+                "queries_per_second": 278.59570195235125
+              },
+              "dual_mips_fusion_only": {
+                "count": 1,
+                "mean_ms": 0.04748813807964325,
+                "p50_ms": 0.04748813807964325,
+                "p95_ms": 0.04748813807964325,
+                "std_ms": 0.0,
+                "min_ms": 0.04748813807964325,
+                "max_ms": 0.04748813807964325,
+                "queries_per_second": 21057.890252990783
+              },
+              "dual_mips_end_to_end": {
+                "count": 1,
+                "mean_ms": 2.9956959187984467,
+                "p50_ms": 2.9956959187984467,
+                "p95_ms": 2.9956959187984467,
+                "std_ms": 0.0,
+                "min_ms": 2.9956959187984467,
+                "max_ms": 2.9956959187984467,
+                "queries_per_second": 333.8122516791001
+              },
+              "behavior": {
+                "top20_overlap_vs_exact_fusion": 1.0,
+                "exact_ranking_match_rate": 1.0
+              },
+              "speedup": {
+                "exact_single_vs_dual_mips_e2e": 1.1797565961904244
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

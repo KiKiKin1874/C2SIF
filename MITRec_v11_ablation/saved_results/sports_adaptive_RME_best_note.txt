@@ -1,0 +1,18 @@
+数据集：Sports
+方法：MIT 0.8 + Adaptive RME
+seed = 999
+
+最优测试结果：
+Recall@10 = 0.0818286
+Recall@20 = 0.1193478
+NDCG@10   = 0.0451146
+NDCG@20   = 0.0547777
+
+对比原论文 Sports：
+Recall@10 = 0.0816
+Recall@20 = 0.1193
+NDCG@10   = 0.0449
+NDCG@20   = 0.0544
+
+结论：
+四个核心指标均超过原论文 MITRec Sports 结果，Adaptive RME 在 Sports 数据集上有效。

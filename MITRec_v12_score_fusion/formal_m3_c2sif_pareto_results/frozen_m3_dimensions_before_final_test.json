@@ -1,0 +1,107 @@
+{
+  "artifact_type": "m3_c2sif_frozen_dimensions",
+  "teacher_count": 3,
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "selection_split": "validation",
+  "test_targets_used": false,
+  "quality_floor": 0.995,
+  "dimensions": {
+    "sports": {
+      "teacher_count": 3,
+      "exact_dimension": 576,
+      "selected_c2sif_dimension": 288,
+      "dimension_ratio": 0.5,
+      "dimension_reduction": 0.5,
+      "validation_balanced_retention": 0.9953953039690966,
+      "quality_floor": 0.995,
+      "fusion_weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "selection_grid": [
+        288,
+        320,
+        352,
+        384,
+        416,
+        448,
+        480,
+        512,
+        544,
+        576
+      ],
+      "selection_rule": "Choose the smallest dimension whose three-seed mean Balanced-score retention versus the M=3 Exact-Single dimension is at least the quality floor.",
+      "source": "formal_m3_c2sif_pareto_results/sports/c2sif_m3_dynamic_dimension_quality_pareto_validation.json",
+      "source_sha256": "5f4734f09df7407e6870c3675ebc121fa1c20a82a6e192c29f062ea5f0cc6cb5"
+    },
+    "baby": {
+      "teacher_count": 3,
+      "exact_dimension": 768,
+      "selected_c2sif_dimension": 384,
+      "dimension_ratio": 0.5,
+      "dimension_reduction": 0.5,
+      "validation_balanced_retention": 0.9964432754008119,
+      "quality_floor": 0.995,
+      "fusion_weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "selection_grid": [
+        384,
+        416,
+        448,
+        480,
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768
+      ],
+      "selection_rule": "Choose the smallest dimension whose three-seed mean Balanced-score retention versus the M=3 Exact-Single dimension is at least the quality floor.",
+      "source": "formal_m3_c2sif_pareto_results/baby/c2sif_m3_dynamic_dimension_quality_pareto_validation.json",
+      "source_sha256": "f66f18a8532d334133d5a3dec224766270edf05ae3480b02c9ff4b8ca3133d78"
+    },
+    "clothing": {
+      "teacher_count": 3,
+      "exact_dimension": 768,
+      "selected_c2sif_dimension": 448,
+      "dimension_ratio": 0.5833333333333334,
+      "dimension_reduction": 0.41666666666666663,
+      "validation_balanced_retention": 0.9953640042348031,
+      "quality_floor": 0.995,
+      "fusion_weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "selection_grid": [
+        384,
+        416,
+        448,
+        480,
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768
+      ],
+      "selection_rule": "Choose the smallest dimension whose three-seed mean Balanced-score retention versus the M=3 Exact-Single dimension is at least the quality floor.",
+      "source": "formal_m3_c2sif_pareto_results/clothing/c2sif_m3_dynamic_dimension_quality_pareto_validation.json",
+      "source_sha256": "65e03620e9b0c820696101507a2a317a072a31a6442a9ce6fbd92e37f006f7b4"
+    }
+  }
+}

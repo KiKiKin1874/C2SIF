@@ -1,0 +1,19 @@
+{
+  "dataset": "sports",
+  "seed": 42,
+  "method": "MITRec",
+  "best_epoch": 250,
+  "balanced_valid_score": 0.06928754105874622,
+  "tucker_scale": 0.8,
+  "memory_mode": "ztrg",
+  "valid_results": {
+    "precision@10": 0.008579133659194361,
+    "precision@20": 0.006129557840328537,
+    "recall@10": 0.08133908551698876,
+    "recall@20": 0.11586684894033622,
+    "ndcg@10": 0.04524707848076587,
+    "ndcg@20": 0.054046997367504346
+  },
+  "test_results": null,
+  "embedding_path": "formal_m3_teachers/sports/seed42/A4/best_embeddings.npz"
+}

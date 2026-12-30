@@ -1,0 +1,387 @@
+
+====================================================================================================
+BASELINE
+/root/MITRec_baseline_balanced/MITRec/layers/MITRec.py
+====================================================================================================
+    7: import numpy as np  
+    8: 
+    9: 
+   10: class TuckerFusion(nn.Module):
+   11:     def __init__(self, t_dim, v_dim, core_dim=64):
+   12:         super().__init__()
+   13:       
+   14:         self.core = nn.Parameter(torch.randn(core_dim, core_dim) * 0.02)
+
+--------------------------------------------------------------------------------
+  260:             ln=False  
+  261:         )
+  262: 
+  263:         self.z_transformer = Transformer(
+  264:             user_in_channels, 
+  265:             4,  
+  266:             user_in_channels,
+  267:             ff_units_list=[],  
+
+--------------------------------------------------------------------------------
+  272:             ln=False 
+  273:         )
+  274: 
+  275:         self.t_memory = nn.parameter.Parameter(
+  276:             torch.randn([1, num_clusters, item_t_in_channels]) / np.sqrt(item_t_in_channels), requires_grad=False
+  277:         )  
+  278: 
+  279:         self.v_memory = nn.parameter.Parameter(
+  280:             torch.randn([1, num_clusters, item_v_in_channels]) / np.sqrt(item_v_in_channels), requires_grad=False
+  281:         ) 
+  282: 
+  283:         self.z_memory = nn.parameter.Parameter(
+  284:             torch.randn([1, num_clusters, user_in_channels]) / np.sqrt(user_in_channels), requires_grad=False
+  285:         )  
+  286: 
+  287:     
+
+--------------------------------------------------------------------------------
+  317:         t_dim = item_t_hidden_channels_list[-1] if item_t_hidden_channels_list else item_t_in_channels
+  318:         v_dim = item_v_hidden_channels_list[-1] if item_v_hidden_channels_list else item_v_in_channels
+  319: 
+  320:         self.tucker_fusion = TuckerFusion(
+  321:             t_dim=t_dim,  
+  322:             v_dim=v_dim,  
+  323:             core_dim=64
+  324:         )
+
+--------------------------------------------------------------------------------
+  330: 
+  331:         encoded_t = self.t_ff(item_t_feat)  
+  332:         encoded_v = self.v_ff(item_v_feat)  
+  333:         tucker_fused = self.tucker_fusion(encoded_t, encoded_v)
+  334:         num_users = user_embeddings.size(0)  
+  335:         user_h = user_embeddings 
+  336: 
+  337:         if self.emb_mgdcf is not None:
+
+--------------------------------------------------------------------------------
+  370:         else:
+  371:             v_h = None 
+  372: 
+  373:         tucker_fused_padded = torch.cat([
+  374:             torch.zeros(num_users, tucker_fused.shape[-1], device=tucker_fused.device),
+  375:             tucker_fused
+  376:         ], dim=0)  
+  377: 
+  378:  
+  379:         combined_h = None
+  380:         for h in [emb_h, t_h, v_h, tucker_fused_padded]:
+  381:             if h is not None:
+  382:                 combined_h = h if combined_h is None else combined_h + h
+  383: 
+  384:         combined_h = self.z_dropout(combined_h) 
+  385: 
+  386: 
+  387:         emb_h = self.z_dropout(emb_h) if emb_h is not None else None 
+  388:         t_h = self.z_dropout(t_h) if t_h is not None else None  
+  389:         v_h = self.z_dropout(v_h) if v_h is not None else None  
+  390: 
+  391:         num_items = item_v_feat.size(0)  
+  392:         item_h = combined_h[num_users:]  
+  393: 
+  394:         memory_index = torch.randint(0, num_items, [combined_h.size(0), self.num_samples]) 
+  395:         memory = item_h[memory_index]
+  396:   
+  397:         memory = torch.concat([combined_h.unsqueeze(1), memory], dim=1)
+  398: 
+  399:         z_memory_h = self.z_transformer(memory, memory) 
+  400:         combined_h = z_memory_h[:, 0] 
+  401: 
+  402: 
+  403:         if return_all:
+  404:             return combined_h, emb_h, t_h, v_h, encoded_t, encoded_v, z_memory_h  
+  405:         else:
+  406:             return combined_h 
+  407: 
+
+====================================================================================================
+ZTRG
+/root/MITRec_v7_ztrg/MITRec/layers/MITRec.py
+====================================================================================================
+    7: import numpy as np
+    8: 
+    9: 
+   10: class TuckerFusion(nn.Module):
+   11:     def __init__(self, t_dim, v_dim, core_dim=64):
+   12:         super().__init__()
+   13: 
+   14:         self.core = nn.Parameter(torch.randn(core_dim, core_dim) * 0.02)
+
+--------------------------------------------------------------------------------
+  242:                  bn=True,
+  243:                  num_clusters=0,
+  244:                  num_samples=0,
+  245:                  memory_seed=0,
+  246:                  use_dual=False,
+  247:                  *args, **kwargs):
+  248: 
+  249:         super().__init__()
+
+--------------------------------------------------------------------------------
+  263:         self.use_dual = use_dual
+  264:         self.num_samples = num_samples
+  265: 
+  266:         # 独立控制随机 memory sampling，避免受到 Dropout、
+  267:         # DataLoader 或其他随机操作的影响。
+  268:         if isinstance(memory_seed, (list, tuple)):
+  269:             memory_seed = memory_seed[0]
+  270: 
+  271:         self.memory_seed = int(memory_seed)
+  272:         self._memory_generator = None
+  273: 
+  274:         self.emb_transformer = Transformer(
+  275:             user_in_channels,
+  276:             16,
+
+--------------------------------------------------------------------------------
+  306:             ln=False
+  307:         )
+  308: 
+  309:         self.z_transformer = Transformer(
+  310:             user_in_channels,
+  311:             4,
+  312:             user_in_channels,
+  313:             ff_units_list=[],
+
+--------------------------------------------------------------------------------
+  318:             ln=False
+  319:         )
+  320: 
+  321:         self.t_memory = nn.parameter.Parameter(
+  322:             torch.randn([1, num_clusters, item_t_in_channels]) / np.sqrt(item_t_in_channels),
+  323:             requires_grad=False
+  324:         )
+  325: 
+  326:         self.v_memory = nn.parameter.Parameter(
+  327:             torch.randn([1, num_clusters, item_v_in_channels]) / np.sqrt(item_v_in_channels),
+  328:             requires_grad=False
+  329:         )
+  330: 
+  331:         self.z_memory = nn.parameter.Parameter(
+  332:             torch.randn([1, num_clusters, user_in_channels]) / np.sqrt(user_in_channels),
+  333:             requires_grad=False
+  334:         )
+  335: 
+
+--------------------------------------------------------------------------------
+  365:         t_dim = item_t_hidden_channels_list[-1] if item_t_hidden_channels_list else item_t_in_channels
+  366:         v_dim = item_v_hidden_channels_list[-1] if item_v_hidden_channels_list else item_v_in_channels
+  367: 
+  368:         self.tucker_fusion = TuckerFusion(
+  369:             t_dim=t_dim,
+  370:             v_dim=v_dim,
+  371:             core_dim=64
+  372:         )
+
+--------------------------------------------------------------------------------
+  376:         # ------------------------------------------------------------
+  377:         # 将固定比例 zres 0.1 升级为自适应门控残差记忆增强。
+  378:         # 初始时 gate = 0.10，等价于当前最佳固定版。
+  379:         # 训练后每个用户/物品节点可以自适应吸收 memory 信息。
+  380:         # ============================================================
+  381:         # ============================================================
+  382:         # ZTRG: Zero-floor Type-aware Reliability Gate
+  383:         # ------------------------------------------------------------
+  384:         # gate 可下降到 0，完全关闭不可靠 memory。
+  385:         # 同时加入余弦一致性、范数比例和节点类型偏置。
+  386:         # ============================================================
+  387:         self.memory_gate = nn.Sequential(
+  388:             nn.Linear(
+  389:                 user_in_channels * 3 + 2,
+  390:                 user_in_channels
+  391:             ),
+
+--------------------------------------------------------------------------------
+  401:         # 0.25 × 0.4 ≈ 0.10。
+  402:         # 因此初始注入强度仍约为 0.10。
+  403:         nn.init.zeros_(
+  404:             self.memory_gate[-1].weight
+  405:         )
+  406:         nn.init.constant_(
+  407:             self.memory_gate[-1].bias,
+  408:             -0.4054651
+  409:         )
+  410: 
+  411:         self.max_memory_gate = 0.25
+  412: 
+  413:         # 用户节点与物品节点可学习不同的 memory 倾向。
+  414:         self.user_memory_gate_bias = nn.Parameter(
+  415:             torch.tensor(0.0)
+  416:         )
+  417:         self.item_memory_gate_bias = nn.Parameter(
+  418:             torch.tensor(0.0)
+  419:         )
+  420: 
+  421:         self.last_memory_gate = None
+  422: 
+  423:     def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+  424: 
+  425:         item_v_feat = self.input_feat_dropout(item_v_feat)
+
+--------------------------------------------------------------------------------
+  429:         encoded_v = self.v_ff(item_v_feat)
+  430: 
+  431:         # MIT 0.8：保留当前最稳定的 MIT 标量兼容性信号缩放。
+  432:         tucker_fused = 0.8 * self.tucker_fusion(encoded_t, encoded_v)
+  433: 
+  434:         num_users = user_embeddings.size(0)
+  435:         user_h = user_embeddings
+  436: 
+
+--------------------------------------------------------------------------------
+  468:         else:
+  469:             v_h = None
+  470: 
+  471:         tucker_fused_padded = torch.cat([
+  472:             torch.zeros(num_users, tucker_fused.shape[-1], device=tucker_fused.device),
+  473:             tucker_fused
+  474:         ], dim=0)
+  475: 
+  476:         combined_h = None
+  477:         for h in [emb_h, t_h, v_h, tucker_fused_padded]:
+  478:             if h is not None:
+  479:                 combined_h = h if combined_h is None else combined_h + h
+  480: 
+  481:         combined_h = self.z_dropout(combined_h)
+  482: 
+  483:         emb_h = self.z_dropout(emb_h) if emb_h is not None else None
+  484:         t_h = self.z_dropout(t_h) if t_h is not None else None
+  485:         v_h = self.z_dropout(v_h) if v_h is not None else None
+  486: 
+  487:         num_items = item_v_feat.size(0)
+  488:         item_h = combined_h[num_users:]
+  489: 
+  490:         # memory_index 在 combined_h 所在设备上生成，避免 CPU/GPU device 不一致。
+  491:         # 第一次执行 forward 时，在当前设备创建独立随机生成器。
+  492:         if self._memory_generator is None:
+  493:             self._memory_generator = torch.Generator(
+  494:                 device=combined_h.device
+  495:             )
+  496:             self._memory_generator.manual_seed(self.memory_seed)
+  497: 
+  498:         memory_index = torch.randint(
+  499:             0,
+  500:             num_items,
+  501:             [combined_h.size(0), self.num_samples],
+  502:             device=combined_h.device,
+  503:             generator=self._memory_generator
+  504:         )
+  505: 
+  506:         memory = item_h[memory_index]
+  507:         memory = torch.concat([combined_h.unsqueeze(1), memory], dim=1)
+  508: 
+  509:         z_memory_h = self.z_transformer(memory, memory)
+  510:         memory_enhanced_h = z_memory_h[:, 0]
+  511: 
+  512:         # ============================================================
+  513:         # ZTRG: 零下限、节点类型感知的可靠性门控
+  514:         # ============================================================
+  515:         memory_delta = (
+  516:             memory_enhanced_h
+  517:             - combined_h
+  518:         )
+  519: 
+  520:         base_norm = torch.norm(
+  521:             combined_h,
+  522:             p=2,
+  523:             dim=-1,
+  524:             keepdim=True
+  525:         ).clamp_min(1e-6)
+  526: 
+  527:         memory_norm = torch.norm(
+  528:             memory_enhanced_h,
+  529:             p=2,
+  530:             dim=-1,
+  531:             keepdim=True
+  532:         ).clamp_min(1e-6)
+  533: 
+  534:         delta_norm = torch.norm(
+  535:             memory_delta,
+  536:             p=2,
+  537:             dim=-1,
+  538:             keepdim=True
+  539:         ).clamp_min(1e-6)
+  540: 
+  541:         cosine_reliability = F.cosine_similarity(
+  542:             combined_h,
+  543:             memory_enhanced_h,
+  544:             dim=-1,
+  545:             eps=1e-8
+  546:         ).unsqueeze(-1)
+  547: 
+  548:         log_norm_ratio = torch.log(
+  549:             memory_norm / base_norm
+  550:         ).clamp(
+  551:             min=-2.0,
+  552:             max=2.0
+  553:         )
+  554: 
+  555:         gate_input = torch.cat(
+  556:             [
+  557:                 combined_h,
+  558:                 memory_enhanced_h,
+  559:                 torch.abs(memory_delta),
+  560:                 cosine_reliability,
+  561:                 log_norm_ratio
+  562:             ],
+  563:             dim=-1
+  564:         )
+  565: 
+  566:         gate_logit = self.memory_gate(
+  567:             gate_input
+  568:         )
+  569: 
+  570:         node_type_bias = torch.cat(
+  571:             [
+  572:                 self.user_memory_gate_bias
+  573:                 .view(1, 1)
+  574:                 .expand(num_users, 1),
+  575: 
+  576:                 self.item_memory_gate_bias
+  577:                 .view(1, 1)
+  578:                 .expand(num_items, 1)
+  579:             ],
+  580:             dim=0
+  581:         )
+  582: 
+  583:         # gate 范围为 [0, 0.25]。
+  584:         memory_gate = (
+  585:             self.max_memory_gate
+  586:             * torch.sigmoid(
+  587:                 gate_logit
+  588:                 + node_type_bias
+  589:             )
+  590:         )
+  591: 
+  592:         # memory 残差过大时只缩小，不放大。
+  593:         # 这样可防止随机 memory 破坏基础表示。
+  594:         delta_scale = torch.clamp(
+  595:             base_norm / delta_norm,
+  596:             max=1.0
+  597:         )
+  598: 
+  599:         stable_memory_delta = (
+  600:             memory_delta
+  601:             * delta_scale
+  602:         )
+  603: 
+  604:         combined_h = (
+  605:             combined_h
+  606:             + memory_gate
+  607:             * stable_memory_delta
+  608:         )
+  609: 
+  610:         self.last_memory_gate = (
+  611:             memory_gate.detach()
+  612:         )
+  613: 
+  614:         if return_all:
+  615:             return combined_h, emb_h, t_h, v_h, encoded_t, encoded_v, z_memory_h
+  616:         else:
+  617:             return combined_h

@@ -1,0 +1,32 @@
+{
+  "baby": {
+    "teacher_dim": 256,
+    "exact_fusion_dim": 512,
+    "candidate_dimensions": [
+      256,
+      288,
+      320,
+      352,
+      384,
+      416,
+      448,
+      480,
+      512
+    ]
+  },
+  "clothing": {
+    "teacher_dim": 256,
+    "exact_fusion_dim": 512,
+    "candidate_dimensions": [
+      256,
+      288,
+      320,
+      352,
+      384,
+      416,
+      448,
+      480,
+      512
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "dataset": "sports",
+  "validation_only": true,
+  "test_used": false,
+  "weight_selection_note": "Weights were selected on this validation set; bootstrap is a stability diagnostic, not an independent significance test.",
+  "validation_users": 35598,
+  "bootstrap_repeats": 5000,
+  "bootstrap_seed": 20260919,
+  "weights": {
+    "m2": {
+      "a0": 0.6,
+      "a3": 0.4,
+      "a4": 0.0
+    },
+    "m3_w035": {
+      "a0": 0.39,
+      "a3": 0.26,
+      "a4": 0.35
+    },
+    "m3_w037": {
+      "a0": 0.378,
+      "a3": 0.252,
+      "a4": 0.37
+    }
+  },
+  "m3_w035_vs_m2": {
+    "recall@10": {
+      "baseline_mean": 0.08207552264303805,
+      "current_mean": 0.08211083878181119,
+      "absolute_delta": 3.5316138773132687e-05,
+      "relative_delta_percent": 0.04302883202673691,
+      "bootstrap_95ci_absolute": [
+        -0.0009217653484342722,
+        0.0009775507212403123
+      ],
+      "bootstrap_probability_delta_gt_0": 0.5274,
+      "users_with_positive_delta_percent": 0.4522725995842463,
+      "users_with_negative_delta_percent": 0.4522725995842463,
+      "users_with_equal_delta_percent": 99.0954548008315
+    },
+    "recall@20": {
+      "baseline_mean": 0.11962348822066822,
+      "current_mean": 0.1203103580020096,
+      "absolute_delta": 0.0006868697813413808,
+      "relative_delta_percent": 0.5741930715766452,
+      "bootstrap_95ci_absolute": [
+        -0.0003522485880694208,
+        0.0017185631415890133
+      ],
+      "bootstrap_probability_delta_gt_0": 0.9106,
+      "users_with_positive_delta_percent": 0.5786841957413338,
+      "users_with_negative_delta_percent": 0.5112646777908871,
+      "users_with_equal_delta_percent": 98.91005112646778
+    },
+    "ndcg@10": {
+      "baseline_mean": 0.045922393441755215,
+      "current_mean": 0.0460425677134952,
+      "absolute_delta": 0.00012017427173998372,
+      "relative_delta_percent": 0.26168991364181604,
+      "bootstrap_95ci_absolute": [
+        -0.0002689761213127813,
+        0.000514978031650357
+      ],
+      "bootstrap_probability_delta_gt_0": 0.7214,
+      "users_with_positive_delta_percent": 2.0900050564638466,
+      "users_with_negative_delta_percent": 2.005730659025788,
+      "users_with_equal_delta_percent": 95.90426428451036
+    },
+    "ndcg@20": {
+      "baseline_mean": 0.05549117154348308,
+      "current_mean": 0.055767969256907544,
+      "absolute_delta": 0.00027679771342446367,
+      "relative_delta_percent": 0.498813965763123,
+      "bootstrap_95ci_absolute": [
+        -8.828838876071559e-05,
+        0.0006327699233723858
+      ],
+      "bootstrap_probability_delta_gt_0": 0.9324,
+      "users_with_positive_delta_percent": 3.873813135569414,
+      "users_with_negative_delta_percent": 3.6209899432552395,
+      "users_with_equal_delta_percent": 92.50519692117535
+    }
+  },
+  "m3_w037_vs_m2": {
+    "recall@10": {
+      "baseline_mean": 0.08207552264303805,
+      "current_mean": 0.0822325684669995,
+      "absolute_delta": 0.00015704582396143912,
+      "relative_delta_percent": 0.1913430690468676,
+      "bootstrap_95ci_absolute": [
+        -0.0008109685307775912,
+        0.001126033895098071
+      ],
+      "bootstrap_probability_delta_gt_0": 0.6266,
+      "users_with_positive_delta_percent": 0.4747457722343952,
+      "users_with_negative_delta_percent": 0.4607000393280521,
+      "users_with_equal_delta_percent": 99.06455418843755
+    },
+    "recall@20": {
+      "baseline_mean": 0.11962348822066822,
+      "current_mean": 0.1200856262755081,
+      "absolute_delta": 0.000462138054839892,
+      "relative_delta_percent": 0.3863271851656691,
+      "bootstrap_95ci_absolute": [
+        -0.0005814440150463239,
+        0.0015331485985033933
+      ],
+      "bootstrap_probability_delta_gt_0": 0.798,
+      "users_with_positive_delta_percent": 0.5927299286476768,
+      "users_with_negative_delta_percent": 0.547783583347379,
+      "users_with_equal_delta_percent": 98.85948648800495
+    },
+    "ndcg@10": {
+      "baseline_mean": 0.045922393441755215,
+      "current_mean": 0.046091344647727024,
+      "absolute_delta": 0.00016895120597180494,
+      "relative_delta_percent": 0.3679059241241234,
+      "bootstrap_95ci_absolute": [
+        -0.00023423392579522434,
+        0.0005601792836035905
+      ],
+      "bootstrap_probability_delta_gt_0": 0.7952,
+      "users_with_positive_delta_percent": 2.1518062812517558,
+      "users_with_negative_delta_percent": 2.053486150907354,
+      "users_with_equal_delta_percent": 95.79470756784089
+    },
+    "ndcg@20": {
+      "baseline_mean": 0.05549117154348308,
+      "current_mean": 0.05572752318518111,
+      "absolute_delta": 0.00023635164169802782,
+      "relative_delta_percent": 0.42592656655811023,
+      "bootstrap_95ci_absolute": [
+        -0.0001269371798991165,
+        0.0006116503502889473
+      ],
+      "bootstrap_probability_delta_gt_0": 0.8992,
+      "users_with_positive_delta_percent": 3.938423506938592,
+      "users_with_negative_delta_percent": 3.69964604753076,
+      "users_with_equal_delta_percent": 92.36193044553065
+    }
+  },
+  "m3_w037_vs_m3_w035": {
+    "recall@10": {
+      "baseline_mean": 0.08211083878181119,
+      "current_mean": 0.0822325684669995,
+      "absolute_delta": 0.00012172968518830646,
+      "relative_delta_percent": 0.14825044658448583,
+      "bootstrap_95ci_absolute": [
+        -0.0001030020413131824,
+        0.0003370975897522333
+      ],
+      "bootstrap_probability_delta_gt_0": 0.8442,
+      "users_with_positive_delta_percent": 0.030900612393954717,
+      "users_with_negative_delta_percent": 0.016854879487611663,
+      "users_with_equal_delta_percent": 99.95224450811844
+    },
+    "recall@20": {
+      "baseline_mean": 0.1203103580020096,
+      "current_mean": 0.1200856262755081,
+      "absolute_delta": -0.00022473172650148884,
+      "relative_delta_percent": -0.18679333204023596,
+      "bootstrap_95ci_absolute": [
+        -0.0005056463846283499,
+        2.8091465812686105e-05
+      ],
+      "bootstrap_probability_delta_gt_0": 0.0328,
+      "users_with_positive_delta_percent": 0.022473172650148882,
+      "users_with_negative_delta_percent": 0.044946345300297764,
+      "users_with_equal_delta_percent": 99.93258048204954
+    },
+    "ndcg@10": {
+      "baseline_mean": 0.0460425677134952,
+      "current_mean": 0.046091344647727024,
+      "absolute_delta": 4.87769342318212e-05,
+      "relative_delta_percent": 0.105938779382031,
+      "bootstrap_95ci_absolute": [
+        -4.139870466897962e-05,
+        0.00014135274390893426
+      ],
+      "bootstrap_probability_delta_gt_0": 0.8476,
+      "users_with_positive_delta_percent": 0.2387774594078319,
+      "users_with_negative_delta_percent": 0.19102196752626552,
+      "users_with_equal_delta_percent": 99.5702005730659
+    },
+    "ndcg@20": {
+      "baseline_mean": 0.055767969256907544,
+      "current_mean": 0.05572752318518111,
+      "absolute_delta": -4.0446071726435825e-05,
+      "relative_delta_percent": -0.0725256312276934,
+      "bootstrap_95ci_absolute": [
+        -0.00012572252624150175,
+        4.582789970778237e-05
+      ],
+      "bootstrap_probability_delta_gt_0": 0.1832,
+      "users_with_positive_delta_percent": 0.5618293162537221,
+      "users_with_negative_delta_percent": 0.584302488903871,
+      "users_with_equal_delta_percent": 98.8538681948424
+    }
+  }
+}

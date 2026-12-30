@@ -1,0 +1,21 @@
+RACR-V1.5 verification performed locally
+=========================================
+
+1. Unit tests:
+   python -m pytest -q tests/test_racr_v15_rerank.py
+   Result: 7 passed
+
+2. Syntax:
+   python -m py_compile racr_v15_rerank_core.py train_racr_v15_reranker.py
+   Result: passed
+
+3. Shell syntax:
+   bash -n run_racr_v15_sports42.sh
+   Result: passed
+
+4. Synthetic two-stage training integration:
+   Result: V15_SYNTHETIC_INTEGRATION_OK
+
+The real Sports/seed42 experiment must run inside the MITRec project because it
+requires racr_v12_core.py, formal_racr_v13.py, racr_v13f_core.py, route data,
+and the frozen V1.4R checkpoint.

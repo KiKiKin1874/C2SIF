@@ -1,0 +1,12 @@
+数据集：Clothing
+方法：MIT 0.8 + Adaptive RME
+seed = 999，第二次运行
+
+最优测试结果：
+Recall@10 = 0.0719481
+Recall@20 = 0.1045308
+NDCG@10   = 0.0397235
+NDCG@20   = 0.0480101
+
+结论：
+相比第一次 Clothing 结果明显提升，说明 Adaptive RME 在 Clothing 上表现存在随机波动，但第二次结果已经非常接近原论文 MITRec。

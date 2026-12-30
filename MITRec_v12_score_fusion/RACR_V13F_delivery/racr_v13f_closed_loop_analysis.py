@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Closed-loop target-group analysis for RACR-V1.3F."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from formal_racr_v13 import _predict_live
+from formal_racr_v13f import load_v13f_model
+from racr_v13_closed_loop_analysis import ClosedLoopBox
+from racr_v12_core import (
+    CANDIDATE_K,
+    NO_OP_ACTION,
+    PROTECTED_TOPK,
+    PROMOTE_K,
+    apply_action_to_ranking,
+    as_int_set,
+    build_group_info,
+    load_embeddings,
+    prepare_user_state,
+)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", required=True, choices=["sports", "clothing", "baby"])
+    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--a0_path", required=True)
+    parser.add_argument("--a3_path", required=True)
+    parser.add_argument("--model_path", required=True)
+    parser.add_argument("--result_json", required=True)
+    parser.add_argument(
+        "--output_dir", default="formal_racr_v13f_closed_loop_results"
+    )
+    parser.add_argument("--candidate_k", type=int, default=CANDIDATE_K)
+    parser.add_argument("--protected_topk", type=int, default=PROTECTED_TOPK)
+    parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    args = parser.parse_args()
+
+    device = torch.device(
+        "cuda" if args.device == "auto" and torch.cuda.is_available()
+        else ("cpu" if args.device == "auto" else args.device)
+    )
+    payload = json.loads(Path(args.result_json).read_text(encoding="utf-8"))
+    threshold = float(payload["selected_gate_threshold"])
+    model, feature_mean, feature_std, _ = load_v13f_model(args.model_path, device)
+    user_a0, item_a0 = load_embeddings(args.a0_path)
+    user_a3, item_a3 = load_embeddings(args.a3_path)
+
+    from MITRec.load_data import load_data
+
+    (
+        train_edges,
+        _valid_edges,
+        _test_edges,
+        _train_user_items,
+        _train_mask,
+        _valid_user_items,
+        _valid_mask,
+        test_user_items,
+        test_mask,
+        num_users,
+        num_items,
+        _v_feat,
+        _t_feat,
+    ) = load_data(args.dataset)
+    group_info = build_group_info(train_edges, num_users, num_items)
+    item_group = np.asarray(group_info["item_group"], dtype=np.int64)
+    boxes = {
+        name: ClosedLoopBox()
+        for name in ["tail", "mid", "head", "a0_only_hit", "a3_only_hit"]
+    }
+    user_ids = sorted(
+        int(user_id)
+        for user_id, targets in test_user_items.items()
+        if as_int_set(targets)
+    )
+
+    for count, user_id in enumerate(user_ids, 1):
+        targets = as_int_set(test_user_items.get(user_id))
+        state = prepare_user_state(
+            user_id=user_id,
+            mask_dict=test_mask,
+            user_a0=user_a0,
+            item_a0=item_a0,
+            user_a3=user_a3,
+            item_a3=item_a3,
+            group_info=group_info,
+            candidate_k=args.candidate_k,
+            protected_topk=args.protected_topk,
+        )
+        action, _ = _predict_live(
+            model, state["features"], feature_mean, feature_std, threshold, device
+        )
+        selected_item = (
+            None if action == NO_OP_ACTION else int(state["candidates"][action - 1])
+        )
+        racr = apply_action_to_ranking(
+            state["base_top20"], state["candidates"], action, PROMOTE_K
+        )
+        a0_set = set(state["base_top20"].tolist())
+        a3_set = set(state["a3_top20"].tolist())
+        grouped = {
+            "tail": {item for item in targets if item_group[item] == 0},
+            "mid": {item for item in targets if item_group[item] == 1},
+            "head": {item for item in targets if item_group[item] == 2},
+            "a0_only_hit": {
+                item for item in targets if item in a0_set and item not in a3_set
+            },
+            "a3_only_hit": {
+                item for item in targets if item in a3_set and item not in a0_set
+            },
+        }
+        for name, group_targets in grouped.items():
+            boxes[name].add(
+                targets=group_targets,
+                static_ranking=state["static_top20"],
+                racr_ranking=racr,
+                intervened=action != NO_OP_ACTION,
+                selected_item=selected_item,
+            )
+        if count % 500 == 0:
+            print(f"Closed-loop users: {count}/{len(user_ids)}", flush=True)
+
+    result = {name: box.result() for name, box in boxes.items()}
+    out_dir = Path(args.output_dir) / args.dataset / f"seed{args.seed}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "racr_v13f_closed_loop.json"
+    out_path.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print("group_tail =", result["tail"])
+    print("group_mid =", result["mid"])
+    print("group_head =", result["head"])
+    print("hittype_a0_only_hit =", result["a0_only_hit"])
+    print("hittype_a3_only_hit =", result["a3_only_hit"])
+    print("RESULT_SAVED =", out_path)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,936 @@
+========== MAIN IMPORTS AND SETUP ==========
+
+
+import os  
+import json  
+
+from MITRec.configs.default_config import add_arguments_by_config_class, combine_args_into_config
+from MITRec.configs.mm_mgdcf_default_config import MMMGDCFConfig
+from MITRec.configs.masked_mm_mgdcf_default_config import load_masked_mm_mgdcf_default_config
+import sys  
+import argparse  
+import time 
+import torch.nn.functional as F  
+
+from MITRec.layers.MITRec import MITRec
+from MITRec.vector_search.vector_search import VectorSearchEngine
+from datetime import datetime
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--dataset', type=str, default='baby', help='name of datasets')  
+parser.add_argument('--method', type=str) 
+parser.add_argument('--result_dir', type=str) 
+parser.add_argument('--seed', type=int)
+parser.add_argument('--gpu', type=str)  
+
+parser.add_argument(
+    '--tucker_scale',
+    type=float,
+    default=0.8,
+    help='TuckerFusion branch scale'
+)
+
+parser.add_argument(
+    '--memory_mode',
+    type=str,
+    choices=['replace', 'ztrg'],
+    default='ztrg',
+    help='final memory fusion mode'
+)
+
+config_class = MMMGDCFConfig
+parser = add_arguments_by_config_class(parser, config_class) 
+args = parser.parse_args()  
+
+config = load_masked_mm_mgdcf_default_config(args.dataset)
+config = combine_args_into_config(config, args) 
+
+print(config) 
+
+os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu 
+
+from MITRec.utils.random_utils import reset_seed 
+
+reset_seed(args.seed) 
+
+from MITRec.layers.mm_mgdcf import MMMGDCF 
+import shortuuid  
+from MITRec.layers.sign import random_project, sign_pre_compute 
+from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+from MITRec.utils.data_loader_utils import create_tensors_dataloader  
+from MITRec.evaluation.ranking import evaluate_mean_global_metrics 
+from MITRec.layers.mgdcf import MGDCF 
+from MITRec.load_data import load_data 
+import torch  
+import numpy as np  
+import dgl  
+import dgl.function as fn  
+import time 
+import torch.nn as nn 
+from dataclasses import asdict  
+embedding_size = config.embedding_size  
+
+device = "cuda" 
+
+
+train_user_item_edges, valid_user_item_edges, test_user_item_edges, train_user_items_dict, train_mask_user_items_dict, valid_user_items_dict, valid_mask_user_items_dict, test_user_items_dict, test_mask_user_items_dict, num_users, num_items, v_feat, t_feat = load_data(
+    args.dataset)
+
+start_time = time.time()  
+
+run_id = shortuuid.uuid()  
+
+result_dir = args.result_dir  
+
+if not os.path.exists(result_dir):
+    os.makedirs(result_dir)
+
+result_path = os.path.join(result_dir, "{}.json".format(run_id))
+tmp_result_path = os.path.join(result_dir, "{}.json.tmp".format(run_id))
+
+if config.use_rp:
+    v_feat = random_project(v_feat, t_feat.size(-1))
+
+num_train_user_item_edges = len(train_user_item_edges)  
+g = MGDCF.build_sorted_homo_graph(train_user_item_edges, num_users=num_users, num_items=num_items).to(device)  
+assert g.num_edges() == num_train_user_item_edges * 2 + num_users + num_items
+
+num_nodes = g.num_nodes()  
+
+degs = g.in_degrees().to(device)  
+
+item_item_g = None 
+
+v_feat = v_feat.to(device)  
+t_feat = t_feat.to(device) 
+
+user_embeddings = np.random.randn(num_users, embedding_size) / np.sqrt(embedding_size) 
+user_embeddings = torch.tensor(user_embeddings, dtype=torch.float32, requires_grad=True, device=device)  
+
+item_embeddings = np.random.randn(num_items, embedding_size) / np.sqrt(embedding_size) 
+item_embeddings = torch.tensor(item_embeddings, dtype=torch.float32, requires_grad=True, device=device)  
+
+method = args.method  
+
+if method == "MIT":
+    model = MMMGDCF(
+        k_e=config.k_e,
+        k_t=config.k_t,
+        k_v=config.k_v,
+
+        alpha=config.alpha,
+        beta=config.beta,
+
+        input_feat_drop_rate=config.input_feat_drop_rate,
+        feat_drop_rate=config.feat_drop_rate,
+        user_x_drop_rate=config.user_x_drop_rate,
+        item_x_drop_rate=config.item_x_drop_rate,
+        edge_drop_rate=config.edge_drop_rate,
+        z_drop_rate=config.z_drop_rate,
+        item_v_in_channels=v_feat.size(-1),
+        item_v_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+        item_t_in_channels=t_feat.size(-1),
+        item_t_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+        bn=config.bn,
+    ).to(device)
+
+elif method == "MITRec":
+    model =MITRec(
+        # k=config.k,
+
+        k_e=config.k_e,
+        k_t=config.k_t,
+        k_v=config.k_v,
+
+        alpha=config.alpha,
+        beta=config.beta,
+
+        input_feat_drop_rate=config.input_feat_drop_rate,
+        feat_drop_rate=config.feat_drop_rate,
+        user_x_drop_rate=config.user_x_drop_rate,
+        item_x_drop_rate=config.item_x_drop_rate,
+        edge_drop_rate=config.edge_drop_rate,
+        z_drop_rate=config.z_drop_rate,
+        user_in_channels=config.embedding_size,
+        item_v_in_channels=v_feat.size(-1),
+        item_v_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+        item_t_in_channels=t_feat.size(-1),
+        item_t_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+
+        bn=config.bn,
+        num_clusters=config.num_clusters,
+        num_samples=config.num_samples,
+        memory_seed=args.seed
+    ).to(device)
+
+    model.ablation_tucker_scale = float(
+        args.tucker_scale
+    )
+
+    model.ablation_memory_mode = str(
+        args.memory_mode
+    )
+
+    print(
+        "CONTROLLED_ABLATION:",
+        "tucker_scale =",
+        model.ablation_tucker_scale,
+        "memory_mode =",
+        model.ablation_memory_mode
+    )
+
+use_clip_loss = False 
+use_mm_mf_loss = False 
+
+def forward(g, return_all=False):
+    if return_all:
+        virtual_h, emb_h, t_h, v_h, encoded_t, encoded_v, z_memory_h = model(g, user_embeddings, v_feat, t_feat,
+                                                                             item_embeddings=item_embeddings if config.use_item_emb else None,
+                                                                             return_all=return_all) 
+    else:
+        virtual_h = model(g, user_embeddings, v_feat, t_feat,
+                          item_embeddings=item_embeddings if config.use_item_emb else None,
+                          return_all=return_all) 
+
+    user_h = virtual_h[:num_users]  
+    item_h = virtual_h[num_users:]  
+    if return_all:
+        user_emb_h = emb_h[:num_users] 
+        item_emb_h = emb_h[num_users:]  
+
+        user_t_h = t_h[:num_users]  
+        item_t_h = t_h[num_users:] 
+        if v_h is not None:
+            user_v_h = v_h[:num_users]  
+            item_v_h = v_h[num_users:]  
+        else:
+            user_v_h = None  
+            item_v_h = None  
+
+        return user_h, item_h, user_emb_h, item_emb_h, user_t_h, item_t_h, user_v_h, item_v_h, encoded_t, encoded_v, z_memory_h  # 返回所有嵌入
+    else:
+        return user_h, item_h 
+
+def get_eval_embeddings():
+    """
+    获取确定性的用户和物品表示。
+
+    评价时使用固定 memory 随机种子，
+    同时不改变训练阶段 memory generator 的状态。
+    """
+    model.eval()
+
+    original_memory_generator = None
+    has_memory_generator = (
+        method == "MITRec"
+        and hasattr(
+            model,
+            "_memory_generator"
+        )
+    )
+
+
+========== MAIN TRAINING LOOP ==========
+            )
+        )
+    )
+
+
+def update_learning_rate(optimizer):
+    for param_group in optimizer.param_groups:
+        new_lr = param_group['lr'] * config.lr_decay 
+        if new_lr >= config.lr_decay_min:  
+            param_group['lr'] = new_lr  
+
+train_edges_data_loader = create_tensors_dataloader(
+    torch.arange(len(train_user_item_edges)),
+    torch.tensor(train_user_item_edges), batch_size=config.batch_size, shuffle=True
+)
+
+optimizer = torch.optim.Adam([user_embeddings, item_embeddings] + list(model.parameters()), lr=config.lr)
+
+early_stop_metric = "balanced@4"  
+best_valid_score = 0.0 
+early_stop_valid_results_dict = None 
+early_stop_test_results_dict = None 
+best_epoch = None 
+
+combined_config_dict = vars(args)
+for k, v in asdict(config).items():
+    combined_config_dict[k] = v
+
+patience_count = 0  
+total_train_time = 0.0  
+
+run_log_dir = "run_logs"
+if not os.path.exists(run_log_dir):
+    os.makedirs(run_log_dir)
+
+now = datetime.now().strftime("%Y%m%d_%H%M%S")
+run_log_fname = f"{args.dataset}_{now}.log"
+run_log_fpath = os.path.join(run_log_dir, run_log_fname)
+
+log_file = open(run_log_fpath, "w", encoding="utf-8")
+
+for epoch in range(1, config.num_epochs + 1):
+
+    epoch_start_time = time.time()  
+
+    for step, (batch_edge_indices, batch_edges) in enumerate(train_edges_data_loader):
+        step_start_time = time.time()  
+        model.train()  
+
+        with g.local_scope(): 
+            new_g = g  
+
+            if method == "MIT":
+                user_h, item_h = forward(new_g)
+            else:
+                user_h, item_h, user_emb_h, item_emb_h, user_t_h, item_t_h, user_v_h, item_v_h, encoded_t, encoded_v, z_memory_h = forward(
+                    new_g, return_all=True)  
+
+
+            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+
+            l2_loss = compute_l2_loss([user_h, item_h])  
+
+            loss = mf_losses.sum() + l2_loss * config.l2_coef 
+
+            if method != "MIT":  
+                pos_user_h = user_h[batch_edges[:, 0]]  
+                pos_z_memory_h = z_memory_h[batch_edges[:, 1] + num_users]  
+                unsmooth_logits = (pos_user_h.unsqueeze(1) @ pos_z_memory_h.permute(0, 2, 1)).squeeze(1)  
+                unsmooth_loss = F.cross_entropy(unsmooth_logits,
+                                                torch.zeros([batch_edges.size(0)], dtype=torch.long, device=device),
+                                                reduction="none").sum()  
+                loss = loss + unsmooth_loss 
+
+            optimizer.zero_grad()  
+            loss.backward()  
+            optimizer.step() 
+
+            step_end_time = time.time()  
+
+    update_learning_rate(optimizer)  
+
+    epoch_end_time = time.time()  
+    total_train_time += epoch_end_time - epoch_start_time  
+
+    print(
+        "epoch = {}\tloss = {:.4f}\tmf_loss = {:.4f}\tl2_loss = {:.4f}\tupdated_lr = {:.4f}\tepoch_time = {:.4f}s\tpcount = {}"
+        .format(epoch, loss.item(), mf_losses.mean().item(), l2_loss.item(), optimizer.param_groups[0]['lr'],
+                epoch_end_time - epoch_start_time, patience_count))
+    log_file.write(
+        "epoch = {}\tloss = {:.4f}\tmf_loss = {:.4f}\tl2_loss = {:.4f}\tupdated_lr = {:.6f}\tepoch_time = {:.4f}s\tpcount = {}\n"
+        .format(epoch, loss.item(), mf_losses.mean().item(), l2_loss.item(),
+                optimizer.param_groups[0]['lr'],
+                epoch_end_time - epoch_start_time, patience_count)
+    )
+    log_file.flush()
+    if epoch % config.validation_freq == 0: 
+        print("\nEvaluation before epoch {} ......".format(epoch))
+
+        (
+            valid_results_dict,
+
+========== MITREC MODEL CLASS ==========
+class MITRec(nn.Module):
+    def __init__(self,
+                 k_e,
+                 k_t,
+                 k_v,
+                 alpha,
+                 beta,
+                 input_feat_drop_rate,
+                 feat_drop_rate,
+                 user_x_drop_rate,
+                 item_x_drop_rate,
+                 edge_drop_rate,
+                 z_drop_rate,
+                 user_in_channels=None,
+                 user_hidden_channels_list=None,
+                 item_v_in_channels=None,
+                 item_v_hidden_channels_list=None,
+                 item_t_in_channels=None,
+                 item_t_hidden_channels_list=None,
+                 bn=True,
+                 num_clusters=0,
+                 num_samples=0,
+                 memory_seed=0,
+                 use_dual=False,
+                 *args, **kwargs):
+
+        super().__init__()
+
+        self.emb_mgdcf = MGDCF(k_e, alpha, beta, 0.0, edge_drop_rate, 0.0) if k_e >= 0 else None
+        self.t_mgdcf = MGDCF(k_t, alpha, beta, 0.0, edge_drop_rate, 0.0) if k_t >= 0 else None
+        self.v_mgdcf = MGDCF(k_v, alpha, beta, 0.0, edge_drop_rate, 0.0) if k_v >= 0 else None
+
+        self.z_dropout = nn.Dropout(z_drop_rate)
+
+        if user_hidden_channels_list is not None:
+            raise Exception("User hidden channels list should be None.")
+
+        self.user_gnn_input_dropout = nn.Dropout(user_x_drop_rate)
+        self.item_gnn_input_dropout = nn.Dropout(item_x_drop_rate)
+
+        self.use_dual = use_dual
+        self.num_samples = num_samples
+
+        # 独立控制随机 memory sampling，避免受到 Dropout、
+        # DataLoader 或其他随机操作的影响。
+        if isinstance(memory_seed, (list, tuple)):
+            memory_seed = memory_seed[0]
+
+        self.memory_seed = int(memory_seed)
+        self._memory_generator = None
+
+        self.emb_transformer = Transformer(
+            user_in_channels,
+            16,
+            user_in_channels,
+            ff_units_list=[],
+            att_residual=True,
+            ff_residual=False,
+            drop_rate=0.0,
+            ln=False
+        )
+
+        self.t_transformer = Transformer(
+            item_t_in_channels,
+            4,
+            item_t_in_channels,
+            ff_units_list=item_t_hidden_channels_list,
+            att_residual=True,
+            ff_residual=False,
+            att_h_drop_rate=input_feat_drop_rate,
+            drop_rate=feat_drop_rate,
+            ln=False
+        )
+
+        self.v_transformer = Transformer(
+            item_v_in_channels,
+            4,
+            item_v_in_channels,
+            ff_units_list=item_v_hidden_channels_list,
+            att_residual=True,
+            ff_residual=False,
+            att_h_drop_rate=input_feat_drop_rate,
+            drop_rate=feat_drop_rate,
+            ln=False
+        )
+
+        self.z_transformer = Transformer(
+            user_in_channels,
+            4,
+            user_in_channels,
+            ff_units_list=[],
+            att_residual=True,
+            ff_residual=False,
+            att_h_drop_rate=0.0,
+            drop_rate=feat_drop_rate,
+            ln=False
+        )
+
+        self.t_memory = nn.parameter.Parameter(
+            torch.randn([1, num_clusters, item_t_in_channels]) / np.sqrt(item_t_in_channels),
+            requires_grad=False
+        )
+
+        self.v_memory = nn.parameter.Parameter(
+            torch.randn([1, num_clusters, item_v_in_channels]) / np.sqrt(item_v_in_channels),
+            requires_grad=False
+        )
+
+        self.z_memory = nn.parameter.Parameter(
+            torch.randn([1, num_clusters, user_in_channels]) / np.sqrt(user_in_channels),
+            requires_grad=False
+        )
+
+        self.t_ff = nn.Sequential(
+            MyMLP(
+                item_t_in_channels,
+                item_t_hidden_channels_list,
+                activation="prelu",
+                drop_rate=feat_drop_rate,
+                bn=True,
+                output_activation="prelu",
+                output_drop_rate=0.0,
+                output_bn=True,
+            )
+        )
+
+        self.v_ff = nn.Sequential(
+            MyMLP(
+                item_v_in_channels,
+                item_v_hidden_channels_list,
+                activation="prelu",
+                drop_rate=feat_drop_rate,
+                bn=True,
+                output_activation="prelu",
+                output_drop_rate=0.0,
+                output_bn=True
+            )
+        )
+
+        self.input_feat_dropout = nn.Dropout(input_feat_drop_rate)
+        self.ema_alpha = 0.1
+
+        t_dim = item_t_hidden_channels_list[-1] if item_t_hidden_channels_list else item_t_in_channels
+        v_dim = item_v_hidden_channels_list[-1] if item_v_hidden_channels_list else item_v_in_channels
+
+        self.tucker_fusion = TuckerFusion(
+            t_dim=t_dim,
+            v_dim=v_dim,
+            core_dim=64
+        )
+
+        # ============================================================
+        # Adaptive RME: Reliability-aware Residual Memory Enhancement
+        # ------------------------------------------------------------
+        # 将固定比例 zres 0.1 升级为自适应门控残差记忆增强。
+        # 初始时 gate = 0.10，等价于当前最佳固定版。
+        # 训练后每个用户/物品节点可以自适应吸收 memory 信息。
+        # ============================================================
+        # ============================================================
+        # ZTRG: Zero-floor Type-aware Reliability Gate
+        # ------------------------------------------------------------
+        # gate 可下降到 0，完全关闭不可靠 memory。
+        # 同时加入余弦一致性、范数比例和节点类型偏置。
+        # ============================================================
+        self.memory_gate = nn.Sequential(
+            nn.Linear(
+                user_in_channels * 3 + 2,
+                user_in_channels
+            ),
+            nn.PReLU(),
+            nn.Dropout(0.10),
+            nn.Linear(
+                user_in_channels,
+                1
+            )
+        )
+
+        # sigmoid(-0.4054651) ≈ 0.4；
+        # 0.25 × 0.4 ≈ 0.10。
+        # 因此初始注入强度仍约为 0.10。
+        nn.init.zeros_(
+            self.memory_gate[-1].weight
+        )
+        nn.init.constant_(
+            self.memory_gate[-1].bias,
+            -0.4054651
+        )
+
+        self.max_memory_gate = 0.25
+
+        # 用户节点与物品节点可学习不同的 memory 倾向。
+        self.user_memory_gate_bias = nn.Parameter(
+            torch.tensor(0.0)
+        )
+        self.item_memory_gate_bias = nn.Parameter(
+            torch.tensor(0.0)
+        )
+
+        self.last_memory_gate = None
+
+        # 统一消融实验开关
+        self.ablation_tucker_scale = 0.8
+        self.ablation_memory_mode = "ztrg"
+
+    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+
+        item_v_feat = self.input_feat_dropout(item_v_feat)
+        item_t_feat = self.input_feat_dropout(item_t_feat)
+
+        encoded_t = self.t_ff(item_t_feat)
+        encoded_v = self.v_ff(item_v_feat)
+
+        # 受控消融：
+        # 1.0 为原始 MITRec；
+        # 0.8 为此前增强版本。
+        tucker_fused = (
+            self.ablation_tucker_scale
+            * self.tucker_fusion(
+                encoded_t,
+                encoded_v
+            )
+        )
+
+        num_users = user_embeddings.size(0)
+        user_h = user_embeddings
+
+        if self.emb_mgdcf is not None:
+            emb_h = self.emb_mgdcf(
+                g,
+                torch.cat([
+                    self.user_gnn_input_dropout(user_h),
+                    torch.zeros_like(encoded_t) if item_embeddings is None else self.item_gnn_input_dropout(
+                        item_embeddings)
+                ], dim=0)
+            )
+        else:
+            emb_h = None
+
+        if self.t_mgdcf is not None:
+            t_h = self.t_mgdcf(
+                g,
+                torch.cat([
+                    torch.zeros_like(user_h),
+                    self.item_gnn_input_dropout(encoded_t),
+                ], dim=0)
+            )
+        else:
+            t_h = None
+
+        if self.v_mgdcf is not None:
+            v_h = self.v_mgdcf(
+                g,
+                torch.cat([
+                    torch.zeros_like(user_h),
+                    self.item_gnn_input_dropout(encoded_v),
+                ], dim=0)
+            )
+        else:
+
+========== MITREC LOSSES ==========
+# coding=utf-8
+import torch
+import numpy as np
+import torch.nn.functional as F
+
+def compute_info_bpr_loss(a_embeddings, b_embeddings, pos_edges, num_negs=300, reduction='mean', hard_negs=None):
+
+    if isinstance(pos_edges, list):
+        pos_edges = np.array(pos_edges)
+
+    device = a_embeddings.device
+
+    a_indices = pos_edges[:, 0]
+    b_indices = pos_edges[:, 1]
+
+    if isinstance(pos_edges, torch.Tensor):
+        num_pos_edges = pos_edges.size(0)
+    else:
+        num_pos_edges = len(pos_edges)
+
+
+    if hard_negs is None:
+        num_b = b_embeddings.size(0)
+        neg_b_indices = torch.randint(0, num_b, [num_pos_edges, num_negs]).to(device)
+    else:
+        a_hard_negs = hard_negs[b_indices]
+        neg_b_columns = torch.randint(0, hard_negs.size(1), [num_pos_edges, num_negs]).to(device)
+        # neg_b_columns are column indices (matrix)
+        # retrieve the hard negatives via neg_b_columns from a_hard_negs
+        neg_b_rows = torch.arange(num_pos_edges).unsqueeze(1).expand(-1, num_negs).to(device)
+        neg_b_indices = a_hard_negs[neg_b_rows, neg_b_columns]
+
+
+
+    embedded_a = a_embeddings[a_indices]
+    embedded_b = b_embeddings[b_indices]
+    embedded_neg_b = b_embeddings[neg_b_indices]
+    
+
+    embedded_combined_b = torch.cat([embedded_b.unsqueeze(1), embedded_neg_b], 1)
+
+    logits = (embedded_combined_b @ embedded_a.unsqueeze(-1)).squeeze(-1)
+
+    info_bpr_loss = F.cross_entropy(logits, torch.zeros([num_pos_edges], dtype=torch.int64).to(device), reduction=reduction)
+
+    return info_bpr_loss
+
+
+def compute_bpr_loss(a_embeddings, b_embeddings, pos_edges, reduction='mean'):
+    """
+    bpr is a special case of info_bpr, where num_negs=1
+    """
+    return compute_info_bpr_loss(a_embeddings, b_embeddings, pos_edges, num_negs=1, reduction=reduction)
+
+    
+def compute_l2_loss(params):
+    """
+    Compute l2 loss for a list of parameters/tensors
+    """
+    l2_loss = 0.0
+    for param in params:
+        l2_loss += param.pow(2).sum() * 0.5
+    return l2_loss
+    
+========== DATA LOADING ==========
+from logging import getLogger
+from utils.dataset import RecDataset
+from utils.logger import init_logger
+from utils.configurator import Config
+import platform
+import os
+import pandas as pd
+import numpy as np
+import torch
+
+
+def convert_freedom_dataset_to_common(split_dataset, num_users, mask_datasets):
+    split_df = split_dataset.df
+
+    user_field = split_dataset.config['USER_ID_FIELD']
+    item_field = split_dataset.config['ITEM_ID_FIELD']
+
+    # group by user_field
+
+    user_item_edges = np.array(split_df[[user_field, item_field]].values, dtype=np.int64)
+
+    # convert to dict user=>items
+    user_items_dict = split_df.groupby(user_field)[item_field].apply(list).to_dict()
+    for user_index in range(num_users):
+        if user_index not in user_items_dict:
+            user_items_dict[user_index] = []
+
+
+    mask_dfs = [mask_dataset.df for mask_dataset in mask_datasets]
+    mask_df = pd.concat(mask_dfs)
+
+    mask_user_items_dict = mask_df.groupby(user_field)[item_field].apply(list).to_dict()
+    for user_index in range(num_users):
+        if user_index not in mask_user_items_dict:
+            mask_user_items_dict[user_index] = []
+
+    return user_item_edges, user_items_dict, mask_user_items_dict
+    
+
+
+
+def load_data(dataset):
+    config_dict = {}
+    config = Config("FREEDOM", dataset, config_dict)
+    init_logger(config)
+    logger = getLogger()
+    # print config infor
+    logger.info('██Server: \t' + platform.node())
+    logger.info('██Dir: \t' + os.getcwd() + '\n')
+    logger.info(config)
+
+    # load data
+    dataset = RecDataset(config)
+    # print dataset statistics
+    logger.info(str(dataset))
+
+    train_dataset, valid_dataset, test_dataset = dataset.split()
+    logger.info('\n====Training====\n' + str(train_dataset))
+    logger.info('\n====Validation====\n' + str(valid_dataset))
+    logger.info('\n====Testing====\n' + str(test_dataset))
+
+    num_users = dataset.user_num
+    num_items = dataset.item_num
+
+    train_user_item_edges, train_user_items_dict, train_mask_user_items_dict = convert_freedom_dataset_to_common(train_dataset, num_users, [valid_dataset, test_dataset])
+    valid_user_item_edges, valid_user_items_dict, valid_mask_user_items_dict = convert_freedom_dataset_to_common(valid_dataset, num_users, [train_dataset, test_dataset])
+    test_user_item_edges, test_user_items_dict, test_mask_user_items_dict = convert_freedom_dataset_to_common(test_dataset, num_users, [train_dataset, valid_dataset])
+
+
+
+    v_feat, t_feat = None, None
+    if not config['end2end'] and config['is_multimodal_model']:
+        dataset_path = os.path.abspath(config['data_path'] + config['dataset'])
+        # if file exist?
+        v_feat_file_path = os.path.join(dataset_path, config['vision_feature_file'])
+        t_feat_file_path = os.path.join(dataset_path, config['text_feature_file'])
+        if os.path.isfile(v_feat_file_path):
+            v_feat = torch.from_numpy(np.load(v_feat_file_path, allow_pickle=True)).type(torch.FloatTensor)
+        if os.path.isfile(t_feat_file_path):
+            t_feat = torch.from_numpy(np.load(t_feat_file_path, allow_pickle=True)).type(torch.FloatTensor)
+
+        assert v_feat is not None or t_feat is not None, 'Features all NONE'
+
+
+    # print("train")
+    # print(train_user_items_dict[19439])
+    # print(train_mask_user_items_dict[19439])
+    # print("valid")
+    # print(valid_user_items_dict[19439])
+    # print(valid_mask_user_items_dict[19439])
+    # print("test")
+    # print(test_user_items_dict[19439])
+    # print(test_mask_user_items_dict[19439])
+
+
+    return train_user_item_edges, valid_user_item_edges, test_user_item_edges, train_user_items_dict, train_mask_user_items_dict, valid_user_items_dict, valid_mask_user_items_dict, test_user_items_dict, test_mask_user_items_dict, num_users, num_items, v_feat, t_feat
+
+
+
+
+import dgl
+
+def dgl_add_all_reversed_edges(g):
+    edge_dict = {}
+    for etype in list(g.canonical_etypes):
+        col, row = g.edges(etype=etype)
+        edge_dict[etype] = (col, row)
+
+        if etype[0] != etype[2]:
+            new_etype = (etype[2], "r.{}".format(etype[1]), etype[0])
+            edge_dict[new_etype] = (row, col)
+
+    new_g = dgl.heterograph(edge_dict)
+
+    for key in g.ndata:
+        print("key = ", key)
+        new_g.ndata[key] = g.ndata[key]
+
+    return new_g
+
+
+
+
+
+
+def build_hetero_graph(user_item_edges, num_users, num_items):
+    edge_dict = {}
+
+    user_item_edges = (user_item_edges[:, 0], user_item_edges[:, 1])
+    edge_dict[("user", "user_item", "item")] = user_item_edges
+
+    if True:
+
+        item_image_edges = (torch.arange(num_items), torch.arange(num_items))
+        edge_dict[("item", "item_image", "item_image")] = item_image_edges
+
+        item_text_edges = (torch.arange(num_items), torch.arange(num_items))
+        edge_dict[("item", "item_text", "item_text")] = item_text_edges
+
+        g = dgl.heterograph(edge_dict, num_nodes_dict={"user": num_users, "item": num_items, "item_image": num_items, "item_text": num_items})
+    else:
+        g = dgl.heterograph(edge_dict, num_nodes_dict={"user": num_users, "item": num_items})
+
+    g = dgl_add_all_reversed_edges(g)
+
+    # compute deg for each node
+
+
+    return g
+
+
+
+
+
+def load_hetero_data(dataset):
+    train_user_item_edges, valid_user_item_edges, test_user_item_edges, train_user_items_dict, train_mask_user_items_dict, valid_user_items_dict, valid_mask_user_items_dict, test_user_items_dict, test_mask_user_items_dict, num_users, num_items, v_feat, t_feat = load_data(dataset)
+
+    train_hetero_g = build_hetero_graph(train_user_item_edges, num_users, num_items)
+    valid_hetero_g = build_hetero_graph(valid_user_item_edges, num_users, num_items)
+    test_hetero_g = build_hetero_graph(test_user_item_edges, num_users, num_items)
+
+    return train_user_item_edges, valid_user_item_edges, test_user_item_edges, train_user_items_dict, train_mask_user_items_dict, valid_user_items_dict, valid_mask_user_items_dict, test_user_items_dict, test_mask_user_items_dict, num_users, num_items, v_feat, t_feat, train_hetero_g, valid_hetero_g, test_hetero_g
+
+
+
+========== MAIN CONFIG REFERENCES ==========
+6:from MITRec.configs.default_config import add_arguments_by_config_class, combine_args_into_config
+7:from MITRec.configs.mm_mgdcf_default_config import MMMGDCFConfig
+8:from MITRec.configs.masked_mm_mgdcf_default_config import load_masked_mm_mgdcf_default_config
+14:from MITRec.layers.MITRec import MITRec
+15:from MITRec.vector_search.vector_search import VectorSearchEngine
+19:parser.add_argument('--dataset', type=str, default='baby', help='name of datasets')  
+40:config_class = MMMGDCFConfig
+41:parser = add_arguments_by_config_class(parser, config_class) 
+44:config = load_masked_mm_mgdcf_default_config(args.dataset)
+45:config = combine_args_into_config(config, args) 
+47:print(config) 
+51:from MITRec.utils.random_utils import reset_seed 
+55:from MITRec.layers.mm_mgdcf import MMMGDCF 
+57:from MITRec.layers.sign import random_project, sign_pre_compute 
+58:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+59:from MITRec.utils.data_loader_utils import create_tensors_dataloader  
+60:from MITRec.evaluation.ranking import evaluate_mean_global_metrics 
+61:from MITRec.layers.mgdcf import MGDCF 
+62:from MITRec.load_data import load_data 
+70:embedding_size = config.embedding_size  
+75:train_user_item_edges, valid_user_item_edges, test_user_item_edges, train_user_items_dict, train_mask_user_items_dict, valid_user_items_dict, valid_mask_user_items_dict, test_user_items_dict, test_mask_user_items_dict, num_users, num_items, v_feat, t_feat = load_data(
+76:    args.dataset)
+90:if config.use_rp:
+116:        k_e=config.k_e,
+117:        k_t=config.k_t,
+118:        k_v=config.k_v,
+120:        alpha=config.alpha,
+121:        beta=config.beta,
+123:        input_feat_drop_rate=config.input_feat_drop_rate,
+124:        feat_drop_rate=config.feat_drop_rate,
+125:        user_x_drop_rate=config.user_x_drop_rate,
+126:        item_x_drop_rate=config.item_x_drop_rate,
+127:        edge_drop_rate=config.edge_drop_rate,
+128:        z_drop_rate=config.z_drop_rate,
+130:        item_v_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+132:        item_t_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+133:        bn=config.bn,
+136:elif method == "MITRec":
+137:    model =MITRec(
+138:        # k=config.k,
+140:        k_e=config.k_e,
+141:        k_t=config.k_t,
+142:        k_v=config.k_v,
+144:        alpha=config.alpha,
+145:        beta=config.beta,
+147:        input_feat_drop_rate=config.input_feat_drop_rate,
+148:        feat_drop_rate=config.feat_drop_rate,
+149:        user_x_drop_rate=config.user_x_drop_rate,
+150:        item_x_drop_rate=config.item_x_drop_rate,
+151:        edge_drop_rate=config.edge_drop_rate,
+152:        z_drop_rate=config.z_drop_rate,
+153:        user_in_channels=config.embedding_size,
+155:        item_v_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+157:        item_t_hidden_channels_list=[config.feat_hidden_units, embedding_size],
+159:        bn=config.bn,
+160:        num_clusters=config.num_clusters,
+161:        num_samples=config.num_samples,
+187:                                                                             item_embeddings=item_embeddings if config.use_item_emb else None,
+191:                          item_embeddings=item_embeddings if config.use_item_emb else None,
+194:    user_h = virtual_h[:num_users]  
+195:    item_h = virtual_h[num_users:]  
+209:        return user_h, item_h, user_emb_h, item_emb_h, user_t_h, item_t_h, user_v_h, item_v_h, encoded_t, encoded_v, z_memory_h  # 返回所有嵌入
+211:        return user_h, item_h 
+224:        method == "MITRec"
+250:            user_h, item_h = forward(g)
+252:        user_h = (
+253:            user_h.detach()
+259:        item_h = (
+260:            item_h.detach()
+272:    return user_h, item_h
+280:    user_h, item_h = get_eval_embeddings()
+285:        user_h,
+286:        item_h,
+298:            user_h,
+299:            item_h
+337:        new_lr = param_group['lr'] * config.lr_decay 
+338:        if new_lr >= config.lr_decay_min:  
+343:    torch.tensor(train_user_item_edges), batch_size=config.batch_size, shuffle=True
+346:optimizer = torch.optim.Adam([user_embeddings, item_embeddings] + list(model.parameters()), lr=config.lr)
+354:combined_config_dict = vars(args)
+355:for k, v in asdict(config).items():
+356:    combined_config_dict[k] = v
+366:run_log_fname = f"{args.dataset}_{now}.log"
+371:for epoch in range(1, config.num_epochs + 1):
+375:    for step, (batch_edge_indices, batch_edges) in enumerate(train_edges_data_loader):
+383:                user_h, item_h = forward(new_g)
+385:                user_h, item_h, user_emb_h, item_emb_h, user_t_h, item_t_h, user_v_h, item_v_h, encoded_t, encoded_v, z_memory_h = forward(
+389:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+391:            l2_loss = compute_l2_loss([user_h, item_h])  
+393:            loss = mf_losses.sum() + l2_loss * config.l2_coef 
+396:                pos_user_h = user_h[batch_edges[:, 0]]  
+397:                pos_z_memory_h = z_memory_h[batch_edges[:, 1] + num_users]  
+398:                unsmooth_logits = (pos_user_h.unsqueeze(1) @ pos_z_memory_h.permute(0, 2, 1)).squeeze(1)  
+400:                                                torch.zeros([batch_edges.size(0)], dtype=torch.long, device=device),
+426:    if epoch % config.validation_freq == 0: 
+431:            valid_user_h,
+432:            valid_item_h
+472:                user_h=valid_user_h,
+473:                item_h=valid_item_h
+477:                "dataset": args.dataset,
+525:            patience_count += config.validation_freq  
+527:            if patience_count >= config.patience:  
+
+========== CONFIG FILES ==========
+./configs/dataset/baby.yaml
+./configs/dataset/clothing.yaml
+./configs/dataset/sports.yaml
+./configs/model/MITRec.yaml
+./configs/overall.yaml

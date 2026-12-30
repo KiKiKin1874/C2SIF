@@ -1,0 +1,658 @@
+========== PYTHON FILES ==========
+./.ipynb_checkpoints/main-checkpoint.py
+./MITRec/__init__.py
+./MITRec/load_data.py
+./MITRec/losses.py
+./MITRec_V4C_symmetric/formal_dynamic_gate_fusion_v4c_symmetric.py
+./MITRec_V4C_symmetric/run_v4c_all.py
+./MITRec_V4C_symmetric/summarize_v4c_closed_loop.py
+./MITRec_V4C_symmetric/v4c_losses.py
+./MITRec_final_Adaptive_RME_current.py
+./MITRec_mit08_adaptive_RME_best.py
+./MITRec_mit08_zres01_best.py
+./PCAEF_V1_delivery/formal_pcaef_v1.py
+./PCAEF_V1_delivery/pcaef_v1_losses.py
+./PCAEF_V1_delivery/run_pcaef_v1_sports42.py
+./RACR_V13F_delivery/compare_racr_v13_v13f.py
+./RACR_V13F_delivery/diagnose_racr_v13f.py
+./RACR_V13F_delivery/formal_racr_v13f.py
+./RACR_V13F_delivery/racr_v13f_closed_loop_analysis.py
+./RACR_V13F_delivery/racr_v13f_core.py
+./RACR_V13F_delivery/smoke_racr_v13f.py
+./RACR_V14_RANK_delivery/racr_v14_rank_core.py
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py
+./RACR_V14_RANK_v2/racr_v14_rank_core.py
+./RACR_V14_RANK_v2/train_racr_v14_rank.py
+./RACR_V15_RERANK_delivery/racr_v15_rerank_core.py
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py
+./analyze_expert_complementarity.py
+./build_formal_eval_entry.py
+./build_racr_v12_user_lists.py
+./build_tail_expert_entry.py
+./build_tail_expert_entry_v2.py
+./build_tail_prototype_a5.py
+./common/abstract_recommender.py
+./common/init.py
+./common/loss.py
+./common/trainer.py
+./compare_racr_v13_v13f.py
+./diagnose_failure_groups.py
+./diagnose_racr_v11.py
+./diagnose_racr_v12.py
+./diagnose_racr_v12_noop_collapse.py
+./diagnose_racr_v13.py
+./diagnose_racr_v13_oracle_rank.py
+./diagnose_racr_v13_stage_training.py
+./diagnose_racr_v13_test_oracle.py
+./diagnose_racr_v13f.py
+./diagnose_tail_expert_a4.py
+./diagnose_tail_expert_a5.py
+./diagnose_user_oracle.py
+./extract_static_fusion_results.py
+./extract_v3_results.py
+./formal_dynamic_gate_fusion.py
+./formal_dynamic_gate_fusion_v2.py
+./formal_dynamic_gate_fusion_v2a.py
+./formal_dynamic_gate_fusion_v3_calibrated.py
+./formal_dynamic_gate_fusion_v4_complementary.py
+./formal_dynamic_gate_fusion_v4c_symmetric.py
+./formal_fusion_ablation.py
+./formal_pcaef_v1.py
+./formal_popularity_fusion.py
+./formal_racr_v1.py
+./formal_racr_v11.py
+./formal_racr_v12.py
+./formal_racr_v13.py
+./formal_racr_v13f.py
+./gate_closed_loop_analysis.py
+./gcef_stage1_sports42.py
+./generate_counterfactual_labels.py
+./main.py
+./main_before_ablation.py
+./main_before_embedding_export.py
+./main_formal.py
+./main_tail.py
+./main_tail_prototype.py
+./oracle_racr_v11_upper_bound.py
+./oracle_racr_v11_upper_bound_broken.py
+./pcaef_v1_losses.py
+./racr_v11_closed_loop_analysis.py
+./racr_v11_core.py
+./racr_v12_closed_loop_analysis.py
+./racr_v12_core.py
+./racr_v13_closed_loop_analysis.py
+./racr_v13_core.py
+./racr_v13_oracle_diagnostics_core.py
+./racr_v13f_closed_loop_analysis.py
+./racr_v13f_core.py
+./racr_v14_rank_core.py
+./racr_v15_rerank_core.py
+./racr_v1_closed_loop_analysis.py
+./run_pcaef_v1_sports42.py
+./run_v4c_all.py
+./search_a4_residual_validation.py
+./search_popularity_aware_fusion.py
+./search_rank_calibrated_fusion.py
+./search_score_fusion.py
+./search_score_fusion_baby.py
+./search_score_fusion_clothing.py
+./smoke_racr_v13f.py
+./summarize_v4b_closed_loop.py
+./summarize_v4c_closed_loop.py
+./tests/conftest.py
+./tests/test_pcaef_v1_losses.py
+./tests/test_racr_v1.py
+./tests/test_racr_v11.py
+./tests/test_racr_v12.py
+./tests/test_racr_v13.py
+./tests/test_racr_v13_oracle_diagnostics_core.py
+./tests/test_racr_v13f.py
+./tests/test_racr_v14_rank.py
+./tests/test_racr_v15_rerank.py
+./tests/test_runner_paths.py
+./tests/test_v4c_losses.py
+./train_candidate_gate.py
+./train_racr_v14_rank.py
+./train_racr_v15_reranker.py
+./utils/configurator.py
+./utils/data_utils.py
+./utils/dataloader.py
+./utils/dataset.py
+./utils/logger.py
+./utils/metrics.py
+./utils/misc.py
+./utils/quick_start.py
+./utils/topk_evaluator.py
+./utils/utils.py
+./v4c_losses.py
+
+========== MODEL CLASSES ==========
+./.ipynb_checkpoints/main-checkpoint.py:152:def forward(g, return_all=False):
+./MITRec/layers/.ipynb_checkpoints/MITRec-checkpoint.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/.ipynb_checkpoints/MITRec-checkpoint.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/.ipynb_checkpoints/MITRec-checkpoint.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/.ipynb_checkpoints/MITRec-checkpoint.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/.ipynb_checkpoints/MITRec-checkpoint.py:223:class MITRec(nn.Module):
+./MITRec/layers/.ipynb_checkpoints/MITRec-checkpoint.py:384:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/.ipynb_checkpoints/MITRec_memory_device_mit08-checkpoint.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/.ipynb_checkpoints/MITRec_memory_device_mit08-checkpoint.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/.ipynb_checkpoints/MITRec_memory_device_mit08-checkpoint.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/.ipynb_checkpoints/MITRec_memory_device_mit08-checkpoint.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/.ipynb_checkpoints/MITRec_memory_device_mit08-checkpoint.py:223:class MITRec(nn.Module):
+./MITRec/layers/.ipynb_checkpoints/MITRec_memory_device_mit08-checkpoint.py:365:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/.ipynb_checkpoints/MITRec_mit08_zres01_best-checkpoint.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/.ipynb_checkpoints/MITRec_mit08_zres01_best-checkpoint.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/.ipynb_checkpoints/MITRec_mit08_zres01_best-checkpoint.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/.ipynb_checkpoints/MITRec_mit08_zres01_best-checkpoint.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/.ipynb_checkpoints/MITRec_mit08_zres01_best-checkpoint.py:223:class MITRec(nn.Module):
+./MITRec/layers/.ipynb_checkpoints/MITRec_mit08_zres01_best-checkpoint.py:365:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec.py:427:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_before_ZTRG.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_before_ZTRG.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_before_ZTRG.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_before_ZTRG.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_before_ZTRG.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_before_ZTRG.py:393:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_before_ablation.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_before_ablation.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_before_ablation.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_before_ablation.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_before_ablation.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_before_ablation.py:423:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_before_memory_seed.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_before_memory_seed.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_before_memory_seed.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_before_memory_seed.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_before_memory_seed.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_before_memory_seed.py:384:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_before_reproducible.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_before_reproducible.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_before_reproducible.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_before_reproducible.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_before_reproducible.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_before_reproducible.py:384:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_memory_device.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_memory_device.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_memory_device.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_memory_device.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_memory_device.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_memory_device.py:365:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_memory_device_mit08.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_memory_device_mit08.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_memory_device_mit08.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_memory_device_mit08.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_memory_device_mit08.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_memory_device_mit08.py:365:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_mit08_adaptive_RME_best.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_mit08_adaptive_RME_best.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_mit08_adaptive_RME_best.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_mit08_adaptive_RME_best.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_mit08_adaptive_RME_best.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_mit08_adaptive_RME_best.py:384:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_mit08_zres01_best.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_mit08_zres01_best.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_mit08_zres01_best.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_mit08_zres01_best.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_mit08_zres01_best.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_mit08_zres01_best.py:365:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_mit08_zres02.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_mit08_zres02.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_mit08_zres02.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_mit08_zres02.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_mit08_zres02.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_mit08_zres02.py:365:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/MITRec_tail_prototype.py:10:class TuckerFusion(nn.Module):
+./MITRec/layers/MITRec_tail_prototype.py:24:    def forward(self, t_feat, v_feat):
+./MITRec/layers/MITRec_tail_prototype.py:96:    def forward(self, q, k, return_all=False):
+./MITRec/layers/MITRec_tail_prototype.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/MITRec_tail_prototype.py:223:class MITRec(nn.Module):
+./MITRec/layers/MITRec_tail_prototype.py:600:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec/layers/common.py:44:    def forward(self, input: torch.Tensor) -> torch.Tensor:
+./MITRec/layers/common.py:57:    def forward(self, x):
+./MITRec/layers/common.py:123:    def forward(self, x):
+./MITRec/layers/mgdcf.py:84:    def forward(self, g, x, return_all=False):
+./MITRec/layers/mm_mgdcf.py:11:    def forward(self, x):
+./MITRec/layers/mm_mgdcf.py:17:class TuckerFusion(nn.Module):
+./MITRec/layers/mm_mgdcf.py:28:    def forward(self, tensors):
+./MITRec/layers/mm_mgdcf.py:76:    def forward(self, item_v_feat, item_t_feat):
+./MITRec/layers/mm_mgdcf.py:127:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat,
+./RACR_V13F_delivery/racr_v13f_core.py:75:    def forward(
+./RACR_V15_RERANK_delivery/racr_v15_rerank_core.py:161:    def forward(
+./common/abstract_recommender.py:10:class AbstractRecommender(nn.Module):
+./common/abstract_recommender.py:71:class GeneralRecommender(AbstractRecommender):
+./common/loss.py:33:    def forward(self, pos_score, neg_score):
+./common/loss.py:46:    def forward(self, *embeddings):
+./common/loss.py:58:    def forward(self, *embeddings):
+./saved_results/final_adaptive_rme/MITRec_Adaptive_RME.py:10:class TuckerFusion(nn.Module):
+./saved_results/final_adaptive_rme/MITRec_Adaptive_RME.py:24:    def forward(self, t_feat, v_feat):
+./saved_results/final_adaptive_rme/MITRec_Adaptive_RME.py:96:    def forward(self, q, k, return_all=False):
+./saved_results/final_adaptive_rme/MITRec_Adaptive_RME.py:210:    def forward(self, item_v_feat, item_t_feat):
+./saved_results/final_adaptive_rme/MITRec_Adaptive_RME.py:223:class MITRec(nn.Module):
+./saved_results/final_adaptive_rme/MITRec_Adaptive_RME.py:384:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./tests/test_pcaef_v1_losses.py:94:        def forward(self, x):
+./utils/dataset.py:21:class RecDataset(object):
+./formal_racr_v1.py:157:    def forward(self, features: torch.Tensor) -> torch.Tensor:
+./build_tail_prototype_a5.py:85:        '    def forward(self, g, user_embeddings, item_v_feat, '
+./MITRec_final_Adaptive_RME_current.py:10:class TuckerFusion(nn.Module):
+./MITRec_final_Adaptive_RME_current.py:24:    def forward(self, t_feat, v_feat):
+./MITRec_final_Adaptive_RME_current.py:96:    def forward(self, q, k, return_all=False):
+./MITRec_final_Adaptive_RME_current.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec_final_Adaptive_RME_current.py:223:class MITRec(nn.Module):
+./MITRec_final_Adaptive_RME_current.py:384:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec_mit08_adaptive_RME_best.py:10:class TuckerFusion(nn.Module):
+./MITRec_mit08_adaptive_RME_best.py:24:    def forward(self, t_feat, v_feat):
+./MITRec_mit08_adaptive_RME_best.py:96:    def forward(self, q, k, return_all=False):
+./MITRec_mit08_adaptive_RME_best.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec_mit08_adaptive_RME_best.py:223:class MITRec(nn.Module):
+./MITRec_mit08_adaptive_RME_best.py:384:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./MITRec_mit08_zres01_best.py:10:class TuckerFusion(nn.Module):
+./MITRec_mit08_zres01_best.py:24:    def forward(self, t_feat, v_feat):
+./MITRec_mit08_zres01_best.py:96:    def forward(self, q, k, return_all=False):
+./MITRec_mit08_zres01_best.py:210:    def forward(self, item_v_feat, item_t_feat):
+./MITRec_mit08_zres01_best.py:223:class MITRec(nn.Module):
+./MITRec_mit08_zres01_best.py:365:    def forward(self, g, user_embeddings, item_v_feat, item_t_feat, item_embeddings=None, return_all=False):
+./main.py:184:def forward(g, return_all=False):
+./main_tail.py:184:def forward(g, return_all=False):
+./formal_dynamic_gate_fusion.py:247:    def forward(self, x):
+./formal_dynamic_gate_fusion_v2.py:272:    def forward(self, features):
+./formal_dynamic_gate_fusion_v2a.py:272:    def forward(self, features):
+./formal_dynamic_gate_fusion_v3_calibrated.py:272:    def forward(self, features):
+./formal_dynamic_gate_fusion_v4_complementary.py:272:    def forward(self, features):
+./train_candidate_gate.py:346:    def forward(
+./main_before_ablation.py:153:def forward(g, return_all=False):
+./main_before_embedding_export.py:184:def forward(g, return_all=False):
+./main_formal.py:184:def forward(g, return_all=False):
+./main_tail_prototype.py:421:def forward(g, return_all=False):
+./racr_v11_core.py:264:    def forward(self, features: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+./racr_v12_core.py:217:class ListRecord:
+./racr_v12_core.py:740:    def forward(
+./racr_v13_core.py:70:    def forward(
+./racr_v13f_core.py:75:    def forward(
+./racr_v15_rerank_core.py:161:    def forward(
+./PCAEF_V1_delivery/tests/test_pcaef_v1_losses.py:94:        def forward(self, x):
+
+========== TRAINING AND LOSS ==========
+./.ipynb_checkpoints/main-checkpoint.py:43:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+./.ipynb_checkpoints/main-checkpoint.py:246:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+./.ipynb_checkpoints/main-checkpoint.py:262:            loss.backward()  
+./.ipynb_checkpoints/main-checkpoint.py:263:            optimizer.step() 
+./MITRec/layers/MITRec.py:267:        # DataLoader 或其他随机操作的影响。
+./MITRec/layers/MITRec_before_ZTRG.py:267:        # DataLoader 或其他随机操作的影响。
+./MITRec/layers/MITRec_before_ablation.py:267:        # DataLoader 或其他随机操作的影响。
+./MITRec/layers/MITRec_tail_prototype.py:267:        # DataLoader 或其他随机操作的影响。
+./MITRec/utils/data_loader_utils.py:7:from torch.utils.data import DataLoader
+./MITRec/utils/data_loader_utils.py:10:from torch.utils.data import DataLoader, TensorDataset, RandomSampler, SequentialSampler
+./MITRec/utils/data_loader_utils.py:51:    return DataLoader(dataset, 
+./MITRec/utils/data_loader_utils.py:62:    return DataLoader(dataset, 
+./MITRec/losses.py:6:def compute_info_bpr_loss(a_embeddings, b_embeddings, pos_edges, num_negs=300, reduction='mean', hard_negs=None):
+./MITRec/losses.py:44:    info_bpr_loss = F.cross_entropy(logits, torch.zeros([num_pos_edges], dtype=torch.int64).to(device), reduction=reduction)
+./MITRec/losses.py:46:    return info_bpr_loss
+./MITRec/losses.py:49:def compute_bpr_loss(a_embeddings, b_embeddings, pos_edges, reduction='mean'):
+./MITRec/losses.py:51:    bpr is a special case of info_bpr, where num_negs=1
+./MITRec/losses.py:53:    return compute_info_bpr_loss(a_embeddings, b_embeddings, pos_edges, num_negs=1, reduction=reduction)
+./MITRec_V4C_symmetric/tests/test_v4c_losses.py:32:    loss.backward()
+./MITRec_V4C_symmetric/tests/test_v4c_losses.py:44:    loss.backward()
+./MITRec_V4C_symmetric/formal_dynamic_gate_fusion_v4c_symmetric.py:226:            loss.backward()
+./MITRec_V4C_symmetric/formal_dynamic_gate_fusion_v4c_symmetric.py:227:            optimizer.step()
+./MITRec_V4C_symmetric/run_v4c_all.py:15:import subprocess
+./MITRec_V4C_symmetric/run_v4c_all.py:63:        process = subprocess.Popen(
+./MITRec_V4C_symmetric/run_v4c_all.py:65:            stdout=subprocess.PIPE,
+./MITRec_V4C_symmetric/run_v4c_all.py:66:            stderr=subprocess.STDOUT,
+./MITRec_V4C_symmetric/run_v4c_all.py:77:        raise subprocess.CalledProcessError(return_code, command)
+./RACR_V13F_delivery/formal_racr_v13f.py:147:        optimizer.step()
+./RACR_V13F_delivery/formal_racr_v13f.py:174:        loss.backward()
+./RACR_V13F_delivery/formal_racr_v13f.py:176:        optimizer.step()
+./RACR_V13F_delivery/formal_racr_v13f.py:304:    train_loader = _data_loader(train_std, batch_size, True, seed, device)
+./RACR_V13F_delivery/formal_racr_v13f.py:319:            train_loader,
+./RACR_V13F_delivery/formal_racr_v13f.py:376:            train_loader,
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:136:        optimizer.step()
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:283:    train_loader = _data_loader(train_std, batch_size, True, seed, device)
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:292:            train_loader,
+./RACR_V14_RANK_v2/tests/test_racr_v14_rank.py:236:    loss.backward()
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:144:        optimizer.step()
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:299:    train_loader = _data_loader(train_std, batch_size, True, seed, device)
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:308:            train_loader,
+./RACR_V15_RERANK_delivery/tests/test_racr_v15_rerank.py:44:    bad_loss.backward()
+./RACR_V15_RERANK_delivery/tests/test_racr_v15_rerank.py:114:    loss.backward()
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:23:from torch.utils.data import DataLoader, TensorDataset
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:228:) -> DataLoader:
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:240:    return DataLoader(
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:251:    loader: DataLoader,
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:277:        optimizer.step()
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:432:    train_loader = _covered_loader(train_std, batch_size, True, seed)
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:440:            train_loader,
+./common/loss.py:9:class BPRLoss(nn.Module):
+./common/loss.py:11:    """ BPRLoss, based on Bayesian Personalized Ranking
+./common/loss.py:23:        >>> loss = BPRLoss()
+./common/loss.py:30:        super(BPRLoss, self).__init__()
+./common/trainer.py:124:            train_data (DataLoader): The train data.
+./common/trainer.py:151:            loss.backward()
+./common/trainer.py:154:            self.optimizer.step()
+./common/trainer.py:165:            valid_data (DataLoader): the valid data
+./common/trainer.py:192:            train_data (DataLoader): the train data
+./common/trainer.py:193:            valid_data (DataLoader, optional): the valid data, default: None.
+./common/trainer.py:195:            test_data (DataLoader, optional): None
+./tests/test_racr_v13.py:102:    loss.backward()
+./tests/test_racr_v14_rank.py:236:    loss.backward()
+./tests/test_racr_v15_rerank.py:44:    bad_loss.backward()
+./tests/test_racr_v15_rerank.py:114:    loss.backward()
+./tests/test_v4c_losses.py:32:    loss.backward()
+./tests/test_v4c_losses.py:44:    loss.backward()
+./tests/test_pcaef_v1_losses.py:46:    loss.backward()
+./tests/test_pcaef_v1_losses.py:77:    loss.backward()
+./utils/dataloader.py:15:class AbstractDataLoader(object):
+./utils/dataloader.py:16:    """:class:`AbstractDataLoader` is an abstract object which would return a batch of data which is loaded by
+./utils/dataloader.py:105:class TrainDataLoader(AbstractDataLoader):
+./utils/dataloader.py:330:class EvalDataLoader(AbstractDataLoader):
+./utils/quick_start.py:13:from utils.dataloader import TrainDataLoader, EvalDataLoader
+./utils/quick_start.py:77:    train_data = TrainDataLoader(config, train_dataset, batch_size=config['train_batch_size'], shuffle=True)
+./utils/quick_start.py:79:        EvalDataLoader(config, valid_dataset, additional_dataset=train_dataset, batch_size=config['eval_batch_size']),
+./utils/quick_start.py:80:        EvalDataLoader(config, test_dataset, additional_dataset=train_dataset, batch_size=config['eval_batch_size']))
+./build_tail_expert_entry_v2.py:158:        'mf_losses = compute_info_bpr_loss(',
+./build_tail_expert_entry_v2.py:176:            "compute_info_bpr_loss. No file was changed."
+./build_tail_expert_entry_v2.py:190:        + 'mf_losses = compute_info_bpr_loss('
+./formal_racr_v1.py:607:            optimizer.step()
+./formal_racr_v11.py:23:from torch.utils.data import DataLoader, TensorDataset
+./formal_racr_v11.py:159:    train_loader = DataLoader(
+./formal_racr_v11.py:187:        for x_batch, yb_batch, yh_batch in train_loader:
+./formal_racr_v11.py:203:            optimizer.step()
+./formal_racr_v12.py:15:from torch.utils.data import DataLoader
+./formal_racr_v12.py:153:    loader = DataLoader(
+./formal_racr_v12.py:222:    loader = DataLoader(
+./formal_racr_v12.py:290:    train_loader = DataLoader(
+./formal_racr_v12.py:313:        for batch in train_loader:
+./formal_racr_v12.py:327:            optimizer.step()
+./diagnose_racr_v13_stage_training.py:107:    train_loader = _data_loader(
+./diagnose_racr_v13_stage_training.py:123:            train_loader,
+./diagnose_racr_v13_stage_training.py:171:            train_loader,
+./main.py:58:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+./main.py:389:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+./main.py:405:            loss.backward()  
+./main.py:406:            optimizer.step() 
+./main_tail.py:58:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+./main_tail.py:475:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")
+./main_tail.py:505:            loss.backward()  
+./main_tail.py:506:            optimizer.step() 
+./diagnose_racr_v12_noop_collapse.py:21:from torch.utils.data import DataLoader
+./diagnose_racr_v12_noop_collapse.py:187:    loader = DataLoader(
+./build_tail_expert_entry.py:132:            mf_losses\s*=\s*compute_info_bpr_loss\(
+./build_tail_expert_entry.py:145:        '            mf_losses = compute_info_bpr_loss(user_h, item_h, '
+./formal_dynamic_gate_fusion.py:287:            loss.backward()
+./run_v4c_all.py:15:import subprocess
+./run_v4c_all.py:63:        process = subprocess.Popen(
+./run_v4c_all.py:65:            stdout=subprocess.PIPE,
+./run_v4c_all.py:66:            stderr=subprocess.STDOUT,
+./run_v4c_all.py:77:        raise subprocess.CalledProcessError(return_code, command)
+./formal_dynamic_gate_fusion_v2.py:410:            loss.backward()
+./formal_dynamic_gate_fusion_v2.py:411:            optimizer.step()
+./formal_dynamic_gate_fusion_v2a.py:410:            loss.backward()
+./formal_dynamic_gate_fusion_v2a.py:411:            optimizer.step()
+./formal_dynamic_gate_fusion_v3_calibrated.py:410:            loss.backward()
+./formal_dynamic_gate_fusion_v3_calibrated.py:411:            optimizer.step()
+./formal_dynamic_gate_fusion_v4_complementary.py:494:            loss.backward()
+./formal_dynamic_gate_fusion_v4_complementary.py:495:            optimizer.step()
+./formal_dynamic_gate_fusion_v4c_symmetric.py:226:            loss.backward()
+./formal_dynamic_gate_fusion_v4c_symmetric.py:227:            optimizer.step()
+./train_candidate_gate.py:641:        loss.backward()
+./train_candidate_gate.py:643:        optimizer.step()
+./formal_pcaef_v1.py:281:            optimizer.step()
+./formal_racr_v13.py:15:from torch.utils.data import DataLoader
+./formal_racr_v13.py:118:) -> DataLoader:
+./formal_racr_v13.py:121:    return DataLoader(
+./formal_racr_v13.py:223:    loader: DataLoader,
+./formal_racr_v13.py:253:        optimizer.step()
+./formal_racr_v13.py:299:    train_loader = _data_loader(train_std, batch_size, True, seed, device)
+./formal_racr_v13.py:311:            train_loader,
+./formal_racr_v13.py:337:            train_loader,
+./formal_racr_v13f.py:147:        optimizer.step()
+./formal_racr_v13f.py:174:        loss.backward()
+./formal_racr_v13f.py:176:        optimizer.step()
+./formal_racr_v13f.py:304:    train_loader = _data_loader(train_std, batch_size, True, seed, device)
+./formal_racr_v13f.py:319:            train_loader,
+./formal_racr_v13f.py:376:            train_loader,
+./train_racr_v14_rank.py:144:        optimizer.step()
+./train_racr_v14_rank.py:299:    train_loader = _data_loader(train_std, batch_size, True, seed, device)
+./train_racr_v14_rank.py:308:            train_loader,
+./train_racr_v15_reranker.py:23:from torch.utils.data import DataLoader, TensorDataset
+./train_racr_v15_reranker.py:228:) -> DataLoader:
+./train_racr_v15_reranker.py:240:    return DataLoader(
+./train_racr_v15_reranker.py:251:    loader: DataLoader,
+./train_racr_v15_reranker.py:277:        optimizer.step()
+./train_racr_v15_reranker.py:432:    train_loader = _covered_loader(train_std, batch_size, True, seed)
+./train_racr_v15_reranker.py:440:            train_loader,
+./main_before_ablation.py:43:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+./main_before_ablation.py:279:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+./main_before_ablation.py:295:            loss.backward()  
+./main_before_ablation.py:296:            optimizer.step() 
+./main_before_embedding_export.py:58:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+./main_before_embedding_export.py:310:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+./main_before_embedding_export.py:326:            loss.backward()  
+./main_before_embedding_export.py:327:            optimizer.step() 
+./run_pcaef_v1_sports42.py:10:import subprocess
+./run_pcaef_v1_sports42.py:33:        process = subprocess.Popen(
+./run_pcaef_v1_sports42.py:35:            stdout=subprocess.PIPE,
+./run_pcaef_v1_sports42.py:36:            stderr=subprocess.STDOUT,
+./run_pcaef_v1_sports42.py:46:        raise subprocess.CalledProcessError(code, command)
+./main_formal.py:58:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+./main_formal.py:389:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+./main_formal.py:405:            loss.backward()  
+./main_formal.py:406:            optimizer.step() 
+./main_tail_prototype.py:87:from MITRec.losses import compute_info_bpr_loss, compute_l2_loss  
+./main_tail_prototype.py:626:            mf_losses = compute_info_bpr_loss(user_h, item_h, batch_edges, num_negs=config.num_negs, reduction="none")  
+./main_tail_prototype.py:642:            loss.backward()  
+./main_tail_prototype.py:643:            optimizer.step() 
+./PCAEF_V1_delivery/tests/test_pcaef_v1_losses.py:46:    loss.backward()
+./PCAEF_V1_delivery/tests/test_pcaef_v1_losses.py:77:    loss.backward()
+./PCAEF_V1_delivery/formal_pcaef_v1.py:281:            optimizer.step()
+./PCAEF_V1_delivery/run_pcaef_v1_sports42.py:10:import subprocess
+./PCAEF_V1_delivery/run_pcaef_v1_sports42.py:33:        process = subprocess.Popen(
+./PCAEF_V1_delivery/run_pcaef_v1_sports42.py:35:            stdout=subprocess.PIPE,
+./PCAEF_V1_delivery/run_pcaef_v1_sports42.py:36:            stderr=subprocess.STDOUT,
+./PCAEF_V1_delivery/run_pcaef_v1_sports42.py:46:        raise subprocess.CalledProcessError(code, command)
+
+========== CHECKPOINT ==========
+./.ipynb_checkpoints/main-checkpoint.py:205:early_stop_metric = "recall@20"  
+./.ipynb_checkpoints/main-checkpoint.py:207:early_stop_valid_results_dict = None 
+./.ipynb_checkpoints/main-checkpoint.py:208:early_stop_test_results_dict = None 
+./.ipynb_checkpoints/main-checkpoint.py:290:        current_score = valid_results_dict[early_stop_metric]  
+./.ipynb_checkpoints/main-checkpoint.py:297:            early_stop_valid_results_dict = valid_results_dict 
+./.ipynb_checkpoints/main-checkpoint.py:298:            early_stop_test_results_dict = test_results_dict  
+./.ipynb_checkpoints/main-checkpoint.py:300:            print("updated early_stop_test_results_dict = ", early_stop_test_results_dict)
+./.ipynb_checkpoints/main-checkpoint.py:305:            print("old early_stop_test_results_dict = ", early_stop_test_results_dict)
+./.ipynb_checkpoints/main-checkpoint.py:314:log_file.write(f"Best validation result: {early_stop_valid_results_dict}\n")
+./.ipynb_checkpoints/main-checkpoint.py:315:log_file.write(f"Best test result: {early_stop_test_results_dict}\n")
+./MITRec_V4C_symmetric/formal_dynamic_gate_fusion_v4c_symmetric.py:295:                for key, value in model.state_dict().items()
+./MITRec_V4C_symmetric/formal_dynamic_gate_fusion_v4c_symmetric.py:316:        model.load_state_dict(best_state)
+./RACR_V13F_delivery/formal_racr_v13f.py:347:                {k: v.detach().cpu() for k, v in model.rank_encoder.state_dict().items()}
+./RACR_V13F_delivery/formal_racr_v13f.py:350:                {k: v.detach().cpu() for k, v in model.rank_head.state_dict().items()}
+./RACR_V13F_delivery/formal_racr_v13f.py:357:    model.rank_encoder.load_state_dict(best_rank_encoder_state)
+./RACR_V13F_delivery/formal_racr_v13f.py:358:    model.rank_head.load_state_dict(best_rank_head_state)
+./RACR_V13F_delivery/formal_racr_v13f.py:402:                {k: v.detach().cpu() for k, v in model.gate_encoder.state_dict().items()}
+./RACR_V13F_delivery/formal_racr_v13f.py:405:                {k: v.detach().cpu() for k, v in model.gate_head.state_dict().items()}
+./RACR_V13F_delivery/formal_racr_v13f.py:419:    model.gate_encoder.load_state_dict(best_gate_encoder_state)
+./RACR_V13F_delivery/formal_racr_v13f.py:420:    model.gate_head.load_state_dict(best_gate_head_state)
+./RACR_V13F_delivery/formal_racr_v13f.py:430:        "model_state_dict": {
+./RACR_V13F_delivery/formal_racr_v13f.py:431:            key: value.detach().cpu() for key, value in model.state_dict().items()
+./RACR_V13F_delivery/formal_racr_v13f.py:455:    torch.save(checkpoint, checkpoint_path)
+./RACR_V13F_delivery/formal_racr_v13f.py:532:def _trusted_torch_load(path: str | Path, map_location):
+./RACR_V13F_delivery/formal_racr_v13f.py:534:        return torch.load(path, map_location=map_location, weights_only=False)
+./RACR_V13F_delivery/formal_racr_v13f.py:536:        return torch.load(path, map_location=map_location)
+./RACR_V13F_delivery/formal_racr_v13f.py:540:    checkpoint = _trusted_torch_load(path, map_location=device)
+./RACR_V13F_delivery/formal_racr_v13f.py:548:    model.load_state_dict(checkpoint["model_state_dict"])
+./RACR_V13F_delivery/formal_racr_v13f.py:682:    checkpoint = _trusted_torch_load(model_path, map_location="cpu")
+./RACR_V13F_delivery/formal_racr_v13f.py:693:    torch.save(checkpoint, model_path)
+./RACR_V13F_delivery/racr_v13f_core.py:135:        for name, value in module.state_dict().items():
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:220:        for key, value in module.state_dict().items()
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:342:    model.rank_encoder.load_state_dict(best_rank_encoder_state)
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:343:    model.rank_head.load_state_dict(best_rank_head_state)
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:361:        "model_state_dict": {
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:362:            key: value.detach().cpu() for key, value in model.state_dict().items()
+./RACR_V14_RANK_delivery/train_racr_v14_rank.py:387:    torch.save(checkpoint, checkpoint_path)
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:236:        for key, value in module.state_dict().items()
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:358:    model.rank_encoder.load_state_dict(best_rank_encoder_state)
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:359:    model.rank_head.load_state_dict(best_rank_head_state)
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:377:        "model_state_dict": {
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:378:            key: value.detach().cpu() for key, value in model.state_dict().items()
+./RACR_V14_RANK_v2/train_racr_v14_rank.py:403:    torch.save(checkpoint, checkpoint_path)
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:71:def _trusted_torch_load(path: str | Path, map_location):
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:73:        return torch.load(path, map_location=map_location, weights_only=False)
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:75:        return torch.load(path, map_location=map_location)
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:81:    checkpoint = _trusted_torch_load(checkpoint_path, map_location="cpu")
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:89:    model.load_state_dict(checkpoint["model_state_dict"], strict=True)
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:461:                {key: value.detach().cpu() for key, value in model.state_dict().items()}
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:471:    model.load_state_dict(best_state, strict=True)
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:612:    torch.save(
+./RACR_V15_RERANK_delivery/train_racr_v15_reranker.py:614:            "model_state_dict": {key: value.detach().cpu() for key, value in model.state_dict().items()},
+./common/trainer.py:19:from utils.utils import get_local_time, early_stopping, dict2str
+./common/trainer.py:194:                                               If it's None, the early_stopping is invalid.
+./common/trainer.py:228:                self.best_valid_score, self.cur_step, stop_flag, update_flag = early_stopping(
+./utils/utils.py:57:def early_stopping(value, best, cur_step, max_step, bigger=True):
+./formal_racr_v1.py:648:            best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+./formal_racr_v1.py:658:    model.load_state_dict(best_state)
+./formal_racr_v1.py:1102:    torch.save(
+./formal_racr_v1.py:1104:            "model_state_dict": router.state_dict(),
+./formal_racr_v11.py:233:            best_state = copy.deepcopy({key: value.detach().cpu() for key, value in model.state_dict().items()})
+./formal_racr_v11.py:243:    model.load_state_dict(best_state)
+./formal_racr_v11.py:688:    torch.save(
+./formal_racr_v11.py:690:            "model_state_dict": model.state_dict(),
+./formal_racr_v12.py:384:                {key: value.detach().cpu() for key, value in model.state_dict().items()}
+./formal_racr_v12.py:387:            torch.save(
+./formal_racr_v12.py:389:                    "model_state_dict": best_state,
+./formal_racr_v12.py:420:    model.load_state_dict(best_state)
+./formal_racr_v12.py:580:def _trusted_torch_load(path: str | Path, map_location):
+./formal_racr_v12.py:583:        return torch.load(path, map_location=map_location, weights_only=False)
+./formal_racr_v12.py:585:        return torch.load(path, map_location=map_location)
+./formal_racr_v12.py:591:    checkpoint = _trusted_torch_load(path, map_location=device)
+./formal_racr_v12.py:599:    model.load_state_dict(checkpoint["model_state_dict"])
+./formal_racr_v12.py:734:    checkpoint = _trusted_torch_load(model_path, map_location="cpu")
+./formal_racr_v12.py:745:    torch.save(checkpoint, model_path)
+./diagnose_racr_v13_stage_training.py:38:def cpu_state_dict(model) -> dict:
+./diagnose_racr_v13_stage_training.py:41:        for key, value in model.state_dict().items()
+./diagnose_racr_v13_stage_training.py:152:        warmup_states[epoch] = cpu_state_dict(model)
+./diagnose_racr_v13_stage_training.py:224:            best_joint_state = cpu_state_dict(model)
+./diagnose_racr_v13_stage_training.py:266:    torch.save(
+./diagnose_racr_v13_stage_training.py:268:            "model_state_dict": best_warmup_state,
+./diagnose_racr_v13_stage_training.py:282:    torch.save(
+./diagnose_racr_v13_stage_training.py:284:            "model_state_dict": best_joint_state,
+./main.py:348:early_stop_metric = "balanced@4"  
+./main.py:350:early_stop_valid_results_dict = None 
+./main.py:351:early_stop_test_results_dict = None 
+./main.py:461:            early_stop_valid_results_dict = valid_results_dict 
+./main.py:462:            early_stop_test_results_dict = test_results_dict  
+./main.py:517:            print("updated early_stop_test_results_dict = ", early_stop_test_results_dict)
+./main.py:522:            print("old early_stop_test_results_dict = ", early_stop_test_results_dict)
+./main.py:532:    early_stop_valid_results_dict
+./main.py:536:    early_stop_test_results_dict
+./main.py:540:log_file.write(f"Best validation result: {early_stop_valid_results_dict}\n")
+./main.py:541:log_file.write(f"Best test result: {early_stop_test_results_dict}\n")
+./main_tail.py:431:early_stop_metric = "balanced@4"  
+./main_tail.py:433:early_stop_valid_results_dict = None 
+./main_tail.py:434:early_stop_test_results_dict = None 
+./main_tail.py:561:            early_stop_valid_results_dict = valid_results_dict 
+./main_tail.py:562:            early_stop_test_results_dict = test_results_dict  
+./main_tail.py:617:            print("updated early_stop_test_results_dict = ", early_stop_test_results_dict)
+./main_tail.py:622:            print("old early_stop_test_results_dict = ", early_stop_test_results_dict)
+./main_tail.py:632:    early_stop_valid_results_dict
+./main_tail.py:636:    early_stop_test_results_dict
+./main_tail.py:640:log_file.write(f"Best validation result: {early_stop_valid_results_dict}\n")
+./main_tail.py:641:log_file.write(f"Best test result: {early_stop_test_results_dict}\n")
+./build_formal_eval_entry.py:58:            early_stop_valid_results_dict = valid_results_dict
+./build_formal_eval_entry.py:116:                early_stop_valid_results_dict
+./build_formal_eval_entry.py:128:                early_stop_valid_results_dict
+./build_formal_eval_entry.py:190:early_stop_test_results_dict = evaluate_mean_global_metrics(
+./build_formal_eval_entry.py:209:    early_stop_valid_results_dict
+./build_formal_eval_entry.py:213:    early_stop_test_results_dict
+./build_formal_eval_entry.py:238:            early_stop_valid_results_dict
+./build_formal_eval_entry.py:241:            early_stop_test_results_dict
+./build_formal_eval_entry.py:268:    f"{early_stop_valid_results_dict}\n"
+./build_formal_eval_entry.py:272:    f"{early_stop_test_results_dict}\n"
+./diagnose_racr_v11.py:185:    checkpoint = torch.load(model_path, map_location=device)
+./diagnose_racr_v11.py:192:    model.load_state_dict(checkpoint["model_state_dict"])
+./formal_dynamic_gate_fusion.py:302:            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+./formal_dynamic_gate_fusion.py:311:        model.load_state_dict(best_state)
+./formal_dynamic_gate_fusion.py:532:    torch.save({"model_state_dict": gate.state_dict(), "gate_meta": gate_meta, "args": vars(args)}, model_path)
+./formal_dynamic_gate_fusion_v2.py:439:            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+./formal_dynamic_gate_fusion_v2.py:449:        model.load_state_dict(best_state)
+./formal_dynamic_gate_fusion_v2.py:823:    torch.save({"model_state_dict": gate_model.state_dict(), "gate_meta": gate_meta, "args": vars(args)}, model_path)
+./formal_dynamic_gate_fusion_v2a.py:439:            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+./formal_dynamic_gate_fusion_v2a.py:449:        model.load_state_dict(best_state)
+./formal_dynamic_gate_fusion_v2a.py:823:    torch.save({"model_state_dict": gate_model.state_dict(), "gate_meta": gate_meta, "args": vars(args)}, model_path)
+./formal_dynamic_gate_fusion_v3_calibrated.py:439:            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+./formal_dynamic_gate_fusion_v3_calibrated.py:449:        model.load_state_dict(best_state)
+./formal_dynamic_gate_fusion_v3_calibrated.py:911:    torch.save({"model_state_dict": gate_model.state_dict(), "gate_meta": gate_meta, "args": vars(args)}, model_path)
+./formal_dynamic_gate_fusion_v4_complementary.py:529:            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+./formal_dynamic_gate_fusion_v4_complementary.py:539:        model.load_state_dict(best_state)
+./formal_dynamic_gate_fusion_v4_complementary.py:1019:    torch.save({"model_state_dict": gate_model.state_dict(), "gate_meta": gate_meta, "args": vars(args)}, model_path)
+./formal_dynamic_gate_fusion_v4c_symmetric.py:295:                for key, value in model.state_dict().items()
+./formal_dynamic_gate_fusion_v4c_symmetric.py:316:        model.load_state_dict(best_state)
+./train_candidate_gate.py:1119:            torch.save(
+./train_candidate_gate.py:1121:                    "model_state_dict": model.state_dict(),
+./train_candidate_gate.py:1147:    checkpoint = torch.load(
+./train_candidate_gate.py:1151:    model.load_state_dict(checkpoint["model_state_dict"])
+./formal_pcaef_v1.py:331:                for key, value in model.state_dict().items()
+./formal_pcaef_v1.py:342:        model.load_state_dict(best_state)
+./formal_racr_v13.py:389:                {key: value.detach().cpu() for key, value in model.state_dict().items()}
+./formal_racr_v13.py:392:            torch.save(
+./formal_racr_v13.py:394:                    "model_state_dict": best_state,
+./formal_racr_v13.py:423:    model.load_state_dict(best_state)
+./formal_racr_v13.py:601:def _trusted_torch_load(path: str | Path, map_location):
+./formal_racr_v13.py:603:        return torch.load(path, map_location=map_location, weights_only=False)
+./formal_racr_v13.py:605:        return torch.load(path, map_location=map_location)
+./formal_racr_v13.py:611:    checkpoint = _trusted_torch_load(path, map_location=device)
+./formal_racr_v13.py:619:    model.load_state_dict(checkpoint["model_state_dict"])
+./formal_racr_v13.py:743:    checkpoint = _trusted_torch_load(model_path, map_location="cpu")
+./formal_racr_v13.py:752:    torch.save(checkpoint, model_path)
+./formal_racr_v13f.py:347:                {k: v.detach().cpu() for k, v in model.rank_encoder.state_dict().items()}
+./formal_racr_v13f.py:350:                {k: v.detach().cpu() for k, v in model.rank_head.state_dict().items()}
+./formal_racr_v13f.py:357:    model.rank_encoder.load_state_dict(best_rank_encoder_state)
+./formal_racr_v13f.py:358:    model.rank_head.load_state_dict(best_rank_head_state)
+./formal_racr_v13f.py:402:                {k: v.detach().cpu() for k, v in model.gate_encoder.state_dict().items()}
+./formal_racr_v13f.py:405:                {k: v.detach().cpu() for k, v in model.gate_head.state_dict().items()}
+./formal_racr_v13f.py:419:    model.gate_encoder.load_state_dict(best_gate_encoder_state)
+./formal_racr_v13f.py:420:    model.gate_head.load_state_dict(best_gate_head_state)
+./formal_racr_v13f.py:430:        "model_state_dict": {
+./formal_racr_v13f.py:431:            key: value.detach().cpu() for key, value in model.state_dict().items()
+./formal_racr_v13f.py:455:    torch.save(checkpoint, checkpoint_path)
+./formal_racr_v13f.py:532:def _trusted_torch_load(path: str | Path, map_location):
+./formal_racr_v13f.py:534:        return torch.load(path, map_location=map_location, weights_only=False)
+./formal_racr_v13f.py:536:        return torch.load(path, map_location=map_location)
+./formal_racr_v13f.py:540:    checkpoint = _trusted_torch_load(path, map_location=device)
+./formal_racr_v13f.py:548:    model.load_state_dict(checkpoint["model_state_dict"])
+./formal_racr_v13f.py:682:    checkpoint = _trusted_torch_load(model_path, map_location="cpu")
+./formal_racr_v13f.py:693:    torch.save(checkpoint, model_path)
+./train_racr_v14_rank.py:236:        for key, value in module.state_dict().items()
+./train_racr_v14_rank.py:358:    model.rank_encoder.load_state_dict(best_rank_encoder_state)
+./train_racr_v14_rank.py:359:    model.rank_head.load_state_dict(best_rank_head_state)
+./train_racr_v14_rank.py:377:        "model_state_dict": {
+./train_racr_v14_rank.py:378:            key: value.detach().cpu() for key, value in model.state_dict().items()
+./train_racr_v14_rank.py:403:    torch.save(checkpoint, checkpoint_path)
+./gate_closed_loop_analysis.py:135:    ckpt = torch.load(model_path, map_location=device)
+./gate_closed_loop_analysis.py:150:    model.load_state_dict(ckpt["model_state_dict"])
+./train_racr_v15_reranker.py:71:def _trusted_torch_load(path: str | Path, map_location):
+./train_racr_v15_reranker.py:73:        return torch.load(path, map_location=map_location, weights_only=False)
+./train_racr_v15_reranker.py:75:        return torch.load(path, map_location=map_location)
+./train_racr_v15_reranker.py:81:    checkpoint = _trusted_torch_load(checkpoint_path, map_location="cpu")
+./train_racr_v15_reranker.py:89:    model.load_state_dict(checkpoint["model_state_dict"], strict=True)
+./train_racr_v15_reranker.py:461:                {key: value.detach().cpu() for key, value in model.state_dict().items()}
+./train_racr_v15_reranker.py:471:    model.load_state_dict(best_state, strict=True)
+./train_racr_v15_reranker.py:612:    torch.save(
+./train_racr_v15_reranker.py:614:            "model_state_dict": {key: value.detach().cpu() for key, value in model.state_dict().items()},
+./main_before_ablation.py:238:early_stop_metric = "balanced@4"  
+./main_before_ablation.py:240:early_stop_valid_results_dict = None 
+./main_before_ablation.py:241:early_stop_test_results_dict = None 
+./main_before_ablation.py:343:            early_stop_valid_results_dict = valid_results_dict 
+./main_before_ablation.py:344:            early_stop_test_results_dict = test_results_dict  
+./main_before_ablation.py:346:            print("updated early_stop_test_results_dict = ", early_stop_test_results_dict)
+./main_before_ablation.py:351:            print("old early_stop_test_results_dict = ", early_stop_test_results_dict)
+./main_before_ablation.py:361:    early_stop_valid_results_dict
+./main_before_ablation.py:365:    early_stop_test_results_dict
+./main_before_ablation.py:369:log_file.write(f"Best validation result: {early_stop_valid_results_dict}\n")
+./main_before_ablation.py:370:log_file.write(f"Best test result: {early_stop_test_results_dict}\n")
+./main_before_embedding_export.py:269:early_stop_metric = "balanced@4"  
+./main_before_embedding_export.py:271:early_stop_valid_results_dict = None 
+./main_before_embedding_export.py:272:early_stop_test_results_dict = None 

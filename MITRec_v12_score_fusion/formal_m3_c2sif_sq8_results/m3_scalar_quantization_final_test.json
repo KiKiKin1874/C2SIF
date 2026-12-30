@@ -1,0 +1,1576 @@
+{
+  "artifact_type": "m3_c2sif_scalar_quantization_final_test",
+  "status": "FINAL_TEST_EXECUTED",
+  "protocol_version": "m3-c2sif-sq8-final-test-v1",
+  "teacher_count": 3,
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "methods": [
+    "exact_fp32",
+    "exact_sq8",
+    "c2sif_fp32",
+    "c2sif_sq8"
+  ],
+  "protocol": {
+    "split": "test",
+    "test_targets_used": true,
+    "post_test_selection": false,
+    "quantizer_selection": "frozen_validation_only",
+    "eval_batch_size": 128,
+    "evaluation_device": "cuda:0"
+  },
+  "frozen_manifest": {
+    "path": "/root/MITRec_v12_score_fusion/formal_m3_c2sif_sq8_results/frozen_m3_scalar_quantization_before_final_test.json",
+    "sha256": "b19807294e4d4d6aa0aa99c2d7ed3ea53c8dad90daa11eab07e52dde2001d3b8"
+  },
+  "results": {
+    "sports": {
+      "dimensions": {
+        "exact_dimension": 576,
+        "c2sif_dimension": 288
+      },
+      "fusion_weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "frozen_quantizers": {
+        "exact": "8bit",
+        "c2sif": "8bit"
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed42/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.0841275860869658,
+              "recall@20": 0.12280979090139715,
+              "ndcg@10": 0.046610566857471024,
+              "ndcg@20": 0.056558580733498516,
+              "balanced_score": 0.0722418030470782,
+              "users": 35598
+            },
+            "exact_sq8": {
+              "recall@10": 0.0842259062173102,
+              "recall@20": 0.12274798967660926,
+              "ndcg@10": 0.046680171475746324,
+              "ndcg@20": 0.056584629487473934,
+              "balanced_score": 0.07228908870306759,
+              "users": 35598
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.08366735423873464,
+              "recall@20": 0.12238420519433497,
+              "ndcg@10": 0.04630745185082968,
+              "ndcg@20": 0.05625956891078492,
+              "balanced_score": 0.07186743963289058,
+              "users": 35598
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.08344496346771756,
+              "recall@20": 0.12228822601947495,
+              "ndcg@10": 0.04621804803681081,
+              "ndcg@20": 0.056210778228359376,
+              "balanced_score": 0.0717553013813711,
+              "users": 35598
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9948179115360167,
+            "exact_sq8_vs_exact_fp32": 1.0006545470073411,
+            "c2sif_sq8_vs_c2sif_fp32": 0.9984396515015381,
+            "c2sif_sq8_vs_exact_fp32": 0.9932656489015085
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 576,
+              "code_bytes_per_item": 576,
+              "raw_codes_bytes": 10573632,
+              "serialized_index_bytes": 10578321,
+              "train_seconds": 0.003934789448976517,
+              "add_seconds": 0.010141294449567795,
+              "decode_seconds": 0.005981897935271263
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 288,
+              "code_bytes_per_item": 288,
+              "raw_codes_bytes": 5286816,
+              "serialized_index_bytes": 5289201,
+              "train_seconds": 0.002000095322728157,
+              "add_seconds": 0.0022133905440568924,
+              "decode_seconds": 0.0018518585711717606
+            },
+            "exact_fp32_item_bytes": 42294528,
+            "c2sif_fp32_item_bytes": 21147264
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed999/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.08321206069183484,
+              "recall@20": 0.12140746938699071,
+              "ndcg@10": 0.04628841560847293,
+              "ndcg@20": 0.056129822981835345,
+              "balanced_score": 0.07157715264349163,
+              "users": 35598
+            },
+            "exact_sq8": {
+              "recall@10": 0.08320737878086605,
+              "recall@20": 0.12128012140863988,
+              "ndcg@10": 0.04626441935921461,
+              "ndcg@20": 0.056075564539948136,
+              "balanced_score": 0.07153079611326169,
+              "users": 35598
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.08297390748722283,
+              "recall@20": 0.1203643396231463,
+              "ndcg@10": 0.046168960911273614,
+              "ndcg@20": 0.05581637438642089,
+              "balanced_score": 0.07122587216194287,
+              "users": 35598
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.08297343929612597,
+              "recall@20": 0.12047693958194548,
+              "ndcg@10": 0.04612297152159504,
+              "ndcg@20": 0.05579638654139098,
+              "balanced_score": 0.07121829843326932,
+              "users": 35598
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9950922819841913,
+            "exact_sq8_vs_exact_fp32": 0.9993523557655215,
+            "c2sif_sq8_vs_c2sif_fp32": 0.999893666045165,
+            "c2sif_sq8_vs_exact_fp32": 0.9949864698864221
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 576,
+              "code_bytes_per_item": 576,
+              "raw_codes_bytes": 10573632,
+              "serialized_index_bytes": 10578321,
+              "train_seconds": 0.003629786893725395,
+              "add_seconds": 0.008435852825641632,
+              "decode_seconds": 0.005864648148417473
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 288,
+              "code_bytes_per_item": 288,
+              "raw_codes_bytes": 5286816,
+              "serialized_index_bytes": 5289201,
+              "train_seconds": 0.0020213164389133453,
+              "add_seconds": 0.0032265949994325638,
+              "decode_seconds": 0.0007812082767486572
+            },
+            "exact_fp32_item_bytes": 42294528,
+            "c2sif_fp32_item_bytes": 21147264
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed2024/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.08465524860055453,
+              "recall@20": 0.12331535925417605,
+              "ndcg@10": 0.046514310041510395,
+              "ndcg@20": 0.05646266487823167,
+              "balanced_score": 0.0723610323650182,
+              "users": 35598
+            },
+            "exact_sq8": {
+              "recall@10": 0.08464963030739199,
+              "recall@20": 0.12331926084665003,
+              "ndcg@10": 0.04651899981145135,
+              "ndcg@20": 0.056469144898784025,
+              "balanced_score": 0.0723643040393057,
+              "users": 35598
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.0841275972343729,
+              "recall@20": 0.12284357869222189,
+              "ndcg@10": 0.046233653721275754,
+              "ndcg@20": 0.05619032493782617,
+              "balanced_score": 0.07198262434656565,
+              "users": 35598
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.08420250780987339,
+              "recall@20": 0.123123556968155,
+              "ndcg@10": 0.046284292866751536,
+              "ndcg@20": 0.05628335315388837,
+              "balanced_score": 0.07208915650487219,
+              "users": 35598
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9947705552825212,
+            "exact_sq8_vs_exact_fp32": 1.0000452132063429,
+            "c2sif_sq8_vs_c2sif_fp32": 1.001479970468896,
+            "c2sif_sq8_vs_exact_fp32": 0.9962427863276665
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 576,
+              "code_bytes_per_item": 576,
+              "raw_codes_bytes": 10573632,
+              "serialized_index_bytes": 10578321,
+              "train_seconds": 0.0036305543035268784,
+              "add_seconds": 0.009401120245456696,
+              "decode_seconds": 0.005805222317576408
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 288,
+              "code_bytes_per_item": 288,
+              "raw_codes_bytes": 5286816,
+              "serialized_index_bytes": 5289201,
+              "train_seconds": 0.002078009769320488,
+              "add_seconds": 0.002696828916668892,
+              "decode_seconds": 0.0016586389392614365
+            },
+            "exact_fp32_item_bytes": 42294528,
+            "c2sif_fp32_item_bytes": 21147264
+          }
+        }
+      ],
+      "aggregate_metrics": {
+        "exact_fp32": {
+          "recall@10": {
+            "mean": 0.08399829845978506,
+            "std_population": 0.0005962294317208167,
+            "min": 0.08321206069183484,
+            "max": 0.08465524860055453,
+            "values": [
+              0.0841275860869658,
+              0.08321206069183484,
+              0.08465524860055453
+            ]
+          },
+          "recall@20": {
+            "mean": 0.12251087318085464,
+            "std_population": 0.000807062487902013,
+            "min": 0.12140746938699071,
+            "max": 0.12331535925417605,
+            "values": [
+              0.12280979090139715,
+              0.12140746938699071,
+              0.12331535925417605
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.046471097502484786,
+            "std_population": 0.0001350206143632342,
+            "min": 0.04628841560847293,
+            "max": 0.046610566857471024,
+            "values": [
+              0.046610566857471024,
+              0.04628841560847293,
+              0.046514310041510395
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.05638368953118851,
+            "std_population": 0.0001837319269719792,
+            "min": 0.056129822981835345,
+            "max": 0.056558580733498516,
+            "values": [
+              0.056558580733498516,
+              0.056129822981835345,
+              0.05646266487823167
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.07205999601852935,
+            "std_population": 0.00034487408443997693,
+            "min": 0.07157715264349163,
+            "max": 0.0723610323650182,
+            "values": [
+              0.0722418030470782,
+              0.07157715264349163,
+              0.0723610323650182
+            ]
+          }
+        },
+        "exact_sq8": {
+          "recall@10": {
+            "mean": 0.08402763843518941,
+            "std_population": 0.0006052574942462767,
+            "min": 0.08320737878086605,
+            "max": 0.08464963030739199,
+            "values": [
+              0.0842259062173102,
+              0.08320737878086605,
+              0.08464963030739199
+            ]
+          },
+          "recall@20": {
+            "mean": 0.12244912397729972,
+            "std_population": 0.0008588802561397107,
+            "min": 0.12128012140863988,
+            "max": 0.12331926084665003,
+            "values": [
+              0.12274798967660926,
+              0.12128012140863988,
+              0.12331926084665003
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.0464878635488041,
+            "std_population": 0.00017115208780278614,
+            "min": 0.04626441935921461,
+            "max": 0.046680171475746324,
+            "values": [
+              0.046680171475746324,
+              0.04626441935921461,
+              0.04651899981145135
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.05637644630873537,
+            "std_population": 0.0002179167297350342,
+            "min": 0.056075564539948136,
+            "max": 0.056584629487473934,
+            "values": [
+              0.056584629487473934,
+              0.056075564539948136,
+              0.056469144898784025
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.07206139628521166,
+            "std_population": 0.0003764454308009415,
+            "min": 0.07153079611326169,
+            "max": 0.0723643040393057,
+            "values": [
+              0.07228908870306759,
+              0.07153079611326169,
+              0.0723643040393057
+            ]
+          }
+        },
+        "c2sif_fp32": {
+          "recall@10": {
+            "mean": 0.08358961965344346,
+            "std_population": 0.00047418843475464397,
+            "min": 0.08297390748722283,
+            "max": 0.0841275972343729,
+            "values": [
+              0.08366735423873464,
+              0.08297390748722283,
+              0.0841275972343729
+            ]
+          },
+          "recall@20": {
+            "mean": 0.12186404116990106,
+            "std_population": 0.0010769043750937732,
+            "min": 0.1203643396231463,
+            "max": 0.12284357869222189,
+            "values": [
+              0.12238420519433497,
+              0.1203643396231463,
+              0.12284357869222189
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.04623668882779301,
+            "std_population": 5.6579407257756546e-05,
+            "min": 0.046168960911273614,
+            "max": 0.04630745185082968,
+            "values": [
+              0.04630745185082968,
+              0.046168960911273614,
+              0.046233653721275754
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.056088756078343995,
+            "std_population": 0.00019466641812589342,
+            "min": 0.05581637438642089,
+            "max": 0.05625956891078492,
+            "values": [
+              0.05625956891078492,
+              0.05581637438642089,
+              0.05619032493782617
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.0716919787137997,
+            "std_population": 0.0003329247841269834,
+            "min": 0.07122587216194287,
+            "max": 0.07198262434656565,
+            "values": [
+              0.07186743963289058,
+              0.07122587216194287,
+              0.07198262434656565
+            ]
+          }
+        },
+        "c2sif_sq8": {
+          "recall@10": {
+            "mean": 0.0835403035245723,
+            "std_population": 0.0005062737386711675,
+            "min": 0.08297343929612597,
+            "max": 0.08420250780987339,
+            "values": [
+              0.08344496346771756,
+              0.08297343929612597,
+              0.08420250780987339
+            ]
+          },
+          "recall@20": {
+            "mean": 0.1219629075231918,
+            "std_population": 0.001104693016261248,
+            "min": 0.12047693958194548,
+            "max": 0.123123556968155,
+            "values": [
+              0.12228822601947495,
+              0.12047693958194548,
+              0.123123556968155
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.04620843747505246,
+            "std_population": 6.620884268111468e-05,
+            "min": 0.04612297152159504,
+            "max": 0.046284292866751536,
+            "values": [
+              0.04621804803681081,
+              0.04612297152159504,
+              0.046284292866751536
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.05609683930787957,
+            "std_population": 0.0002145082416782988,
+            "min": 0.05579638654139098,
+            "max": 0.05628335315388837,
+            "values": [
+              0.056210778228359376,
+              0.05579638654139098,
+              0.05628335315388837
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.07168758543983754,
+            "std_population": 0.0003587362371550974,
+            "min": 0.07121829843326932,
+            "max": 0.07208915650487219,
+            "values": [
+              0.0717553013813711,
+              0.07121829843326932,
+              0.07208915650487219
+            ]
+          }
+        }
+      },
+      "retention_mean_of_seed_ratios": {
+        "c2sif_fp32_vs_exact_fp32": {
+          "mean": 0.9948935829342431,
+          "std_population": 0.00014182533394760822,
+          "min": 0.9947705552825212,
+          "max": 0.9950922819841913,
+          "values": [
+            0.9948179115360167,
+            0.9950922819841913,
+            0.9947705552825212
+          ]
+        },
+        "exact_sq8_vs_exact_fp32": {
+          "mean": 1.0000173719930685,
+          "std_population": 0.0005319817399343565,
+          "min": 0.9993523557655215,
+          "max": 1.0006545470073411,
+          "values": [
+            1.0006545470073411,
+            0.9993523557655215,
+            1.0000452132063429
+          ]
+        },
+        "c2sif_sq8_vs_c2sif_fp32": {
+          "mean": 0.9999377626718664,
+          "std_population": 0.001241596617312755,
+          "min": 0.9984396515015381,
+          "max": 1.001479970468896,
+          "values": [
+            0.9984396515015381,
+            0.999893666045165,
+            1.001479970468896
+          ]
+        },
+        "c2sif_sq8_vs_exact_fp32": {
+          "mean": 0.9948316350385323,
+          "std_population": 0.0012203325192062695,
+          "min": 0.9932656489015085,
+          "max": 0.9962427863276665,
+          "values": [
+            0.9932656489015085,
+            0.9949864698864221,
+            0.9962427863276665
+          ]
+        }
+      },
+      "retention_ratio_of_means": {
+        "c2sif_fp32_vs_exact_fp32": 0.9948929041761949,
+        "exact_sq8_vs_exact_fp32": 1.0000194319561433,
+        "c2sif_sq8_vs_c2sif_fp32": 0.9999387201463681,
+        "c2sif_sq8_vs_exact_fp32": 0.9948319372846476
+      }
+    },
+    "baby": {
+      "dimensions": {
+        "exact_dimension": 768,
+        "c2sif_dimension": 384
+      },
+      "fusion_weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "frozen_quantizers": {
+        "exact": "8bit",
+        "c2sif": "8bit"
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed42/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.06920069630663615,
+              "recall@20": 0.10733079054884147,
+              "ndcg@10": 0.037936396857540695,
+              "ndcg@20": 0.0477518228875213,
+              "balanced_score": 0.06056478877007705,
+              "users": 19445
+            },
+            "exact_sq8": {
+              "recall@10": 0.06909784210247055,
+              "recall@20": 0.10722793634467588,
+              "ndcg@10": 0.03790867098086038,
+              "ndcg@20": 0.04773177746899335,
+              "balanced_score": 0.060510347875209584,
+              "users": 19445
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.06845500332643559,
+              "recall@20": 0.10759649724293592,
+              "ndcg@10": 0.03761941412734713,
+              "ndcg@20": 0.04769864733747047,
+              "balanced_score": 0.06029486887740603,
+              "users": 19445
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.06886213455125773,
+              "recall@20": 0.1075536413245336,
+              "ndcg@10": 0.037756197302332824,
+              "ndcg@20": 0.047710236190593044,
+              "balanced_score": 0.06043678494413166,
+              "users": 19445
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9955432868147907,
+            "exact_sq8_vs_exact_fp32": 0.9991011131059312,
+            "c2sif_sq8_vs_c2sif_fp32": 1.0023537005613892,
+            "c2sif_sq8_vs_exact_fp32": 0.9978864976078538
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 768,
+              "code_bytes_per_item": 768,
+              "raw_codes_bytes": 5414400,
+              "serialized_index_bytes": 5420625,
+              "train_seconds": 0.0021224431693553925,
+              "add_seconds": 0.003402281552553177,
+              "decode_seconds": 0.0022219475358724594
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 384,
+              "code_bytes_per_item": 384,
+              "raw_codes_bytes": 2707200,
+              "serialized_index_bytes": 2710353,
+              "train_seconds": 0.0010775905102491379,
+              "add_seconds": 0.001682765781879425,
+              "decode_seconds": 0.0006705913692712784
+            },
+            "exact_fp32_item_bytes": 21657600,
+            "c2sif_fp32_item_bytes": 10828800
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed999/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.07078085524087069,
+              "recall@20": 0.10658117931324411,
+              "ndcg@10": 0.038337312388650506,
+              "ndcg@20": 0.04749425297265344,
+              "balanced_score": 0.06087861491964339,
+              "users": 19445
+            },
+            "exact_sq8": {
+              "recall@10": 0.07080656879191209,
+              "recall@20": 0.1067354606194925,
+              "ndcg@10": 0.03833379652189255,
+              "ndcg@20": 0.04752190034576684,
+              "balanced_score": 0.06091362953089385,
+              "users": 19445
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.07060637043023262,
+              "recall@20": 0.10613425330704834,
+              "ndcg@10": 0.038271423173789156,
+              "ndcg@20": 0.04738740211051211,
+              "balanced_score": 0.06071685138131673,
+              "users": 19445
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.07055065773630959,
+              "recall@20": 0.10644404037435666,
+              "ndcg@10": 0.03832379581176419,
+              "ndcg@20": 0.047526820975746516,
+              "balanced_score": 0.060814539892931396,
+              "users": 19445
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9973428512041514,
+            "exact_sq8_vs_exact_fp32": 1.000575154531631,
+            "c2sif_sq8_vs_c2sif_fp32": 1.001608919260341,
+            "c2sif_sq8_vs_exact_fp32": 0.9989474953266173
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 768,
+              "code_bytes_per_item": 768,
+              "raw_codes_bytes": 5414400,
+              "serialized_index_bytes": 5420625,
+              "train_seconds": 0.001954924315214157,
+              "add_seconds": 0.004854630678892136,
+              "decode_seconds": 0.0013641659170389175
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 384,
+              "code_bytes_per_item": 384,
+              "raw_codes_bytes": 2707200,
+              "serialized_index_bytes": 2710353,
+              "train_seconds": 0.001080857589840889,
+              "add_seconds": 0.002411702647805214,
+              "decode_seconds": 0.0007407627999782562
+            },
+            "exact_fp32_item_bytes": 21657600,
+            "c2sif_fp32_item_bytes": 10828800
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed2024/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.07012387401176294,
+              "recall@20": 0.10650999952877042,
+              "ndcg@10": 0.03805553170098108,
+              "ndcg@20": 0.04743393108383081,
+              "balanced_score": 0.06059555938496393,
+              "users": 19445
+            },
+            "exact_sq8": {
+              "recall@10": 0.07004673335863874,
+              "recall@20": 0.10646542937363199,
+              "ndcg@10": 0.03805982380235096,
+              "ndcg@20": 0.04745037437793002,
+              "balanced_score": 0.06057950611286688,
+              "users": 19445
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.06974674192982241,
+              "recall@20": 0.10647571479404859,
+              "ndcg@10": 0.0379300075063187,
+              "ndcg@20": 0.04740041229991676,
+              "balanced_score": 0.06044841034158039,
+              "users": 19445
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.0700795895627472,
+              "recall@20": 0.10646285801852788,
+              "ndcg@10": 0.038087225915612304,
+              "ndcg@20": 0.04746173917351018,
+              "balanced_score": 0.060600773176384716,
+              "users": 19445
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9975716200184126,
+            "exact_sq8_vs_exact_fp32": 0.9997350751068232,
+            "c2sif_sq8_vs_c2sif_fp32": 1.0025205432854787,
+            "c2sif_sq8_vs_exact_fp32": 1.000086042467034
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 768,
+              "code_bytes_per_item": 768,
+              "raw_codes_bytes": 5414400,
+              "serialized_index_bytes": 5420625,
+              "train_seconds": 0.0019161365926265717,
+              "add_seconds": 0.0033759456127882004,
+              "decode_seconds": 0.0013952162116765976
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 384,
+              "code_bytes_per_item": 384,
+              "raw_codes_bytes": 2707200,
+              "serialized_index_bytes": 2710353,
+              "train_seconds": 0.0010863132774829865,
+              "add_seconds": 0.0018431153148412704,
+              "decode_seconds": 0.0007157567888498306
+            },
+            "exact_fp32_item_bytes": 21657600,
+            "c2sif_fp32_item_bytes": 10828800
+          }
+        }
+      ],
+      "aggregate_metrics": {
+        "exact_fp32": {
+          "recall@10": {
+            "mean": 0.07003514185308993,
+            "std_population": 0.0006481412455874028,
+            "min": 0.06920069630663615,
+            "max": 0.07078085524087069,
+            "values": [
+              0.06920069630663615,
+              0.07078085524087069,
+              0.07012387401176294
+            ]
+          },
+          "recall@20": {
+            "mean": 0.10680732313028533,
+            "std_population": 0.000371286272433906,
+            "min": 0.10650999952877042,
+            "max": 0.10733079054884147,
+            "values": [
+              0.10733079054884147,
+              0.10658117931324411,
+              0.10650999952877042
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.03810974698239076,
+            "std_population": 0.00016810272320818875,
+            "min": 0.037936396857540695,
+            "max": 0.038337312388650506,
+            "values": [
+              0.037936396857540695,
+              0.038337312388650506,
+              0.03805553170098108
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.04756000231466852,
+            "std_population": 0.00013785507292070652,
+            "min": 0.04743393108383081,
+            "max": 0.0477518228875213,
+            "values": [
+              0.0477518228875213,
+              0.04749425297265344,
+              0.04743393108383081
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.06067965435822812,
+            "std_population": 0.00014124608887596842,
+            "min": 0.06056478877007705,
+            "max": 0.06087861491964339,
+            "values": [
+              0.06056478877007705,
+              0.06087861491964339,
+              0.06059555938496393
+            ]
+          }
+        },
+        "exact_sq8": {
+          "recall@10": {
+            "mean": 0.06998371475100713,
+            "std_population": 0.0006990065490791586,
+            "min": 0.06909784210247055,
+            "max": 0.07080656879191209,
+            "values": [
+              0.06909784210247055,
+              0.07080656879191209,
+              0.07004673335863874
+            ]
+          },
+          "recall@20": {
+            "mean": 0.10680960877926679,
+            "std_population": 0.00031567671482184476,
+            "min": 0.10646542937363199,
+            "max": 0.10722793634467588,
+            "values": [
+              0.10722793634467588,
+              0.1067354606194925,
+              0.10646542937363199
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.03810076376836796,
+            "std_population": 0.00017595452447072792,
+            "min": 0.03790867098086038,
+            "max": 0.03833379652189255,
+            "values": [
+              0.03790867098086038,
+              0.03833379652189255,
+              0.03805982380235096
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.0475680173975634,
+            "std_population": 0.00011942085737649114,
+            "min": 0.04745037437793002,
+            "max": 0.04773177746899335,
+            "values": [
+              0.04773177746899335,
+              0.04752190034576684,
+              0.04745037437793002
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.06066782783965677,
+            "std_population": 0.00017608628381226616,
+            "min": 0.060510347875209584,
+            "max": 0.06091362953089385,
+            "values": [
+              0.060510347875209584,
+              0.06091362953089385,
+              0.06057950611286688
+            ]
+          }
+        },
+        "c2sif_fp32": {
+          "recall@10": {
+            "mean": 0.0696027052288302,
+            "std_population": 0.0008841775961308309,
+            "min": 0.06845500332643559,
+            "max": 0.07060637043023262,
+            "values": [
+              0.06845500332643559,
+              0.07060637043023262,
+              0.06974674192982241
+            ]
+          },
+          "recall@20": {
+            "mean": 0.10673548844801095,
+            "std_population": 0.0006245804434336787,
+            "min": 0.10613425330704834,
+            "max": 0.10759649724293592,
+            "values": [
+              0.10759649724293592,
+              0.10613425330704834,
+              0.10647571479404859
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.03794028160248499,
+            "std_population": 0.0002662807002013548,
+            "min": 0.03761941412734713,
+            "max": 0.038271423173789156,
+            "values": [
+              0.03761941412734713,
+              0.038271423173789156,
+              0.0379300075063187
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.04749548724929978,
+            "std_population": 0.00014375403142457974,
+            "min": 0.04738740211051211,
+            "max": 0.04769864733747047,
+            "values": [
+              0.04769864733747047,
+              0.04738740211051211,
+              0.04740041229991676
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.06048671020010105,
+            "std_population": 0.00017438934939518292,
+            "min": 0.06029486887740603,
+            "max": 0.06071685138131673,
+            "values": [
+              0.06029486887740603,
+              0.06071685138131673,
+              0.06044841034158039
+            ]
+          }
+        },
+        "c2sif_sq8": {
+          "recall@10": {
+            "mean": 0.06983079395010483,
+            "std_population": 0.0007114314580557448,
+            "min": 0.06886213455125773,
+            "max": 0.07055065773630959,
+            "values": [
+              0.06886213455125773,
+              0.07055065773630959,
+              0.0700795895627472
+            ]
+          },
+          "recall@20": {
+            "mean": 0.10682017990580604,
+            "std_population": 0.0005186924364877607,
+            "min": 0.10644404037435666,
+            "max": 0.1075536413245336,
+            "values": [
+              0.1075536413245336,
+              0.10644404037435666,
+              0.10646285801852788
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.03805573967656977,
+            "std_population": 0.00023278825058259867,
+            "min": 0.037756197302332824,
+            "max": 0.03832379581176419,
+            "values": [
+              0.037756197302332824,
+              0.03832379581176419,
+              0.038087225915612304
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.04756626544661658,
+            "std_population": 0.00010521277357949379,
+            "min": 0.04746173917351018,
+            "max": 0.047710236190593044,
+            "values": [
+              0.047710236190593044,
+              0.047526820975746516,
+              0.04746173917351018
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.060617366004482594,
+            "std_population": 0.00015466348802887445,
+            "min": 0.06043678494413166,
+            "max": 0.060814539892931396,
+            "values": [
+              0.06043678494413166,
+              0.060814539892931396,
+              0.060600773176384716
+            ]
+          }
+        }
+      },
+      "retention_mean_of_seed_ratios": {
+        "c2sif_fp32_vs_exact_fp32": {
+          "mean": 0.9968192526791182,
+          "std_population": 0.0009070650317706135,
+          "min": 0.9955432868147907,
+          "max": 0.9975716200184126,
+          "values": [
+            0.9955432868147907,
+            0.9973428512041514,
+            0.9975716200184126
+          ]
+        },
+        "exact_sq8_vs_exact_fp32": {
+          "mean": 0.9998037809147952,
+          "std_population": 0.0006037327759898489,
+          "min": 0.9991011131059312,
+          "max": 1.000575154531631,
+          "values": [
+            0.9991011131059312,
+            1.000575154531631,
+            0.9997350751068232
+          ]
+        },
+        "c2sif_sq8_vs_c2sif_fp32": {
+          "mean": 1.0021610543690695,
+          "std_population": 0.0003963155370522055,
+          "min": 1.001608919260341,
+          "max": 1.0025205432854787,
+          "values": [
+            1.0023537005613892,
+            1.001608919260341,
+            1.0025205432854787
+          ]
+        },
+        "c2sif_sq8_vs_exact_fp32": {
+          "mean": 0.998973345133835,
+          "std_population": 0.0008981464454777113,
+          "min": 0.9978864976078538,
+          "max": 1.000086042467034,
+          "values": [
+            0.9978864976078538,
+            0.9989474953266173,
+            1.000086042467034
+          ]
+        }
+      },
+      "retention_ratio_of_means": {
+        "c2sif_fp32_vs_exact_fp32": 0.9968202825120261,
+        "exact_sq8_vs_exact_fp32": 0.9998050991111199,
+        "c2sif_sq8_vs_c2sif_fp32": 1.0021600745676085,
+        "c2sif_sq8_vs_exact_fp32": 0.9989734886527566
+      }
+    },
+    "clothing": {
+      "dimensions": {
+        "exact_dimension": 768,
+        "c2sif_dimension": 448
+      },
+      "fusion_weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "frozen_quantizers": {
+        "exact": "8bit",
+        "c2sif": "8bit"
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed42/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.07431168369549053,
+              "recall@20": 0.10751462592806187,
+              "ndcg@10": 0.04129861839282761,
+              "ndcg@20": 0.04973577811746684,
+              "balanced_score": 0.06364763521222451,
+              "users": 39387
+            },
+            "exact_sq8": {
+              "recall@10": 0.07417204371275511,
+              "recall@20": 0.10761618227914216,
+              "ndcg@10": 0.04124916639912796,
+              "ndcg@20": 0.049750324562700614,
+              "balanced_score": 0.06361832499333571,
+              "users": 39387
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.07388430071802758,
+              "recall@20": 0.10727977686618866,
+              "ndcg@10": 0.04106341297193439,
+              "ndcg@20": 0.049554848253923665,
+              "balanced_score": 0.06337278680372614,
+              "users": 39387
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.07400701464224961,
+              "recall@20": 0.1072205356613918,
+              "ndcg@10": 0.04114260176198571,
+              "ndcg@20": 0.049583935131767246,
+              "balanced_score": 0.06343017363304544,
+              "users": 39387
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9956817184553374,
+            "exact_sq8_vs_exact_fp32": 0.9995394924133305,
+            "c2sif_sq8_vs_c2sif_fp32": 1.0009055437233183,
+            "c2sif_sq8_vs_exact_fp32": 0.9965833517859073
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 768,
+              "code_bytes_per_item": 768,
+              "raw_codes_bytes": 17689344,
+              "serialized_index_bytes": 17695569,
+              "train_seconds": 0.006388241425156593,
+              "add_seconds": 0.011848924681544304,
+              "decode_seconds": 0.011485354974865913
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 448,
+              "code_bytes_per_item": 448,
+              "raw_codes_bytes": 10318784,
+              "serialized_index_bytes": 10322449,
+              "train_seconds": 0.0038704480975866318,
+              "add_seconds": 0.005979306995868683,
+              "decode_seconds": 0.003391128033399582
+            },
+            "exact_fp32_item_bytes": 70757376,
+            "c2sif_fp32_item_bytes": 41275136
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed999/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.07538491670565704,
+              "recall@20": 0.10773019137327161,
+              "ndcg@10": 0.04152584003072278,
+              "ndcg@20": 0.049759124192922374,
+              "balanced_score": 0.06400343183051206,
+              "users": 39387
+            },
+            "exact_sq8": {
+              "recall@10": 0.07547377851285231,
+              "recall@20": 0.10778096954881176,
+              "ndcg@10": 0.041543054785444414,
+              "ndcg@20": 0.049761936104238534,
+              "balanced_score": 0.0640373673331674,
+              "users": 39387
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.07510986825481454,
+              "recall@20": 0.10724356719101183,
+              "ndcg@10": 0.041289656999607044,
+              "ndcg@20": 0.04947193037616368,
+              "balanced_score": 0.06368939095065224,
+              "users": 39387
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.07498292281596416,
+              "recall@20": 0.10740859626151732,
+              "ndcg@10": 0.04126276748276657,
+              "ndcg@20": 0.049516088850227694,
+              "balanced_score": 0.06369077346412619,
+              "users": 39387
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9950933743569964,
+            "exact_sq8_vs_exact_fp32": 1.0005302137976788,
+            "c2sif_sq8_vs_c2sif_fp32": 1.0000217071234834,
+            "c2sif_sq8_vs_exact_fp32": 0.995114974971751
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 768,
+              "code_bytes_per_item": 768,
+              "raw_codes_bytes": 17689344,
+              "serialized_index_bytes": 17695569,
+              "train_seconds": 0.007465831935405731,
+              "add_seconds": 0.021976718679070473,
+              "decode_seconds": 0.008610328659415245
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 448,
+              "code_bytes_per_item": 448,
+              "raw_codes_bytes": 10318784,
+              "serialized_index_bytes": 10322449,
+              "train_seconds": 0.004322046414017677,
+              "add_seconds": 0.005248561501502991,
+              "decode_seconds": 0.0029352251440286636
+            },
+            "exact_fp32_item_bytes": 70757376,
+            "c2sif_fp32_item_bytes": 41275136
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed2024/A4/best_embeddings.npz"
+          },
+          "metrics": {
+            "exact_fp32": {
+              "recall@10": 0.07528692691690633,
+              "recall@20": 0.10728110677078612,
+              "ndcg@10": 0.0415241757165596,
+              "ndcg@20": 0.04965424433939956,
+              "balanced_score": 0.06388149234415717,
+              "users": 39387
+            },
+            "exact_sq8": {
+              "recall@10": 0.07521075965359611,
+              "recall@20": 0.10712877224416566,
+              "ndcg@10": 0.04148208654184942,
+              "ndcg@20": 0.04960024377762454,
+              "balanced_score": 0.06380910112322347,
+              "users": 39387
+            },
+            "c2sif_fp32": {
+              "recall@10": 0.07487012272601425,
+              "recall@20": 0.10673524138372947,
+              "ndcg@10": 0.04127896683167074,
+              "ndcg@20": 0.049390429788113976,
+              "balanced_score": 0.06353265452702882,
+              "users": 39387
+            },
+            "c2sif_sq8": {
+              "recall@10": 0.07478126091881898,
+              "recall@20": 0.10673524138372947,
+              "ndcg@10": 0.04126812199396172,
+              "ndcg@20": 0.04940185655077919,
+              "balanced_score": 0.06351329573458311,
+              "users": 39387
+            }
+          },
+          "retention": {
+            "c2sif_fp32_vs_exact_fp32": 0.9945392976224003,
+            "exact_sq8_vs_exact_fp32": 0.998866788826039,
+            "c2sif_sq8_vs_c2sif_fp32": 0.9996952938203225,
+            "c2sif_sq8_vs_exact_fp32": 0.9942362553524826
+          },
+          "storage": {
+            "exact_sq8": {
+              "quantizer": "8bit",
+              "dimension": 768,
+              "code_bytes_per_item": 768,
+              "raw_codes_bytes": 17689344,
+              "serialized_index_bytes": 17695569,
+              "train_seconds": 0.006002319976687431,
+              "add_seconds": 0.019817402586340904,
+              "decode_seconds": 0.008746020495891571
+            },
+            "c2sif_sq8": {
+              "quantizer": "8bit",
+              "dimension": 448,
+              "code_bytes_per_item": 448,
+              "raw_codes_bytes": 10318784,
+              "serialized_index_bytes": 10322449,
+              "train_seconds": 0.004099881276488304,
+              "add_seconds": 0.008653977885842323,
+              "decode_seconds": 0.0039635319262743
+            },
+            "exact_fp32_item_bytes": 70757376,
+            "c2sif_fp32_item_bytes": 41275136
+          }
+        }
+      ],
+      "aggregate_metrics": {
+        "exact_fp32": {
+          "recall@10": {
+            "mean": 0.07499450910601797,
+            "std_population": 0.00048448488495261724,
+            "min": 0.07431168369549053,
+            "max": 0.07538491670565704,
+            "values": [
+              0.07431168369549053,
+              0.07538491670565704,
+              0.07528692691690633
+            ]
+          },
+          "recall@20": {
+            "mean": 0.1075086413573732,
+            "std_population": 0.00018338685224071068,
+            "min": 0.10728110677078612,
+            "max": 0.10773019137327161,
+            "values": [
+              0.10751462592806187,
+              0.10773019137327161,
+              0.10728110677078612
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.04144954471337,
+            "std_population": 0.0001067231876078028,
+            "min": 0.04129861839282761,
+            "max": 0.04152584003072278,
+            "values": [
+              0.04129861839282761,
+              0.04152584003072278,
+              0.0415241757165596
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.04971638221659626,
+            "std_population": 4.4959957344864544e-05,
+            "min": 0.04965424433939956,
+            "max": 0.049759124192922374,
+            "values": [
+              0.04973577811746684,
+              0.049759124192922374,
+              0.04965424433939956
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.06384418646229792,
+            "std_population": 0.0001476292767084432,
+            "min": 0.06364763521222451,
+            "max": 0.06400343183051206,
+            "values": [
+              0.06364763521222451,
+              0.06400343183051206,
+              0.06388149234415717
+            ]
+          }
+        },
+        "exact_sq8": {
+          "recall@10": {
+            "mean": 0.07495219395973451,
+            "std_population": 0.0005620026903717452,
+            "min": 0.07417204371275511,
+            "max": 0.07547377851285231,
+            "values": [
+              0.07417204371275511,
+              0.07547377851285231,
+              0.07521075965359611
+            ]
+          },
+          "recall@20": {
+            "mean": 0.10750864135737319,
+            "std_population": 0.0002769044581777872,
+            "min": 0.10712877224416566,
+            "max": 0.10778096954881176,
+            "values": [
+              0.10761618227914216,
+              0.10778096954881176,
+              0.10712877224416566
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.0414247692421406,
+            "std_population": 0.00012664004247566176,
+            "min": 0.04124916639912796,
+            "max": 0.041543054785444414,
+            "values": [
+              0.04124916639912796,
+              0.041543054785444414,
+              0.04148208654184942
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.0497041681481879,
+            "std_population": 7.363836442128819e-05,
+            "min": 0.04960024377762454,
+            "max": 0.049761936104238534,
+            "values": [
+              0.049750324562700614,
+              0.049761936104238534,
+              0.04960024377762454
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.06382159781657552,
+            "std_population": 0.00017130138382678031,
+            "min": 0.06361832499333571,
+            "max": 0.0640373673331674,
+            "values": [
+              0.06361832499333571,
+              0.0640373673331674,
+              0.06380910112322347
+            ]
+          }
+        },
+        "c2sif_fp32": {
+          "recall@10": {
+            "mean": 0.07462143056628545,
+            "std_population": 0.0005303393816161125,
+            "min": 0.07388430071802758,
+            "max": 0.07510986825481454,
+            "values": [
+              0.07388430071802758,
+              0.07510986825481454,
+              0.07487012272601425
+            ]
+          },
+          "recall@20": {
+            "mean": 0.10708619514697665,
+            "std_population": 0.0002486016801996329,
+            "min": 0.10673524138372947,
+            "max": 0.10727977686618866,
+            "values": [
+              0.10727977686618866,
+              0.10724356719101183,
+              0.10673524138372947
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.041210678934404055,
+            "std_population": 0.00010422417409672015,
+            "min": 0.04106341297193439,
+            "max": 0.041289656999607044,
+            "values": [
+              0.04106341297193439,
+              0.041289656999607044,
+              0.04127896683167074
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.04947240280606711,
+            "std_population": 6.712438884793515e-05,
+            "min": 0.049390429788113976,
+            "max": 0.049554848253923665,
+            "values": [
+              0.049554848253923665,
+              0.04947193037616368,
+              0.049390429788113976
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.06353161076046906,
+            "std_population": 0.00012925520891934024,
+            "min": 0.06337278680372614,
+            "max": 0.06368939095065224,
+            "values": [
+              0.06337278680372614,
+              0.06368939095065224,
+              0.06353265452702882
+            ]
+          }
+        },
+        "c2sif_sq8": {
+          "recall@10": {
+            "mean": 0.07459039945901091,
+            "std_population": 0.00042065049903751656,
+            "min": 0.07400701464224961,
+            "max": 0.07498292281596416,
+            "values": [
+              0.07400701464224961,
+              0.07498292281596416,
+              0.07478126091881898
+            ]
+          },
+          "recall@20": {
+            "mean": 0.10712145776887953,
+            "std_population": 0.00028368294443935647,
+            "min": 0.10673524138372947,
+            "max": 0.10740859626151732,
+            "values": [
+              0.1072205356613918,
+              0.10740859626151732,
+              0.10673524138372947
+            ]
+          },
+          "ndcg@10": {
+            "mean": 0.041224497079571334,
+            "std_population": 5.794997831102438e-05,
+            "min": 0.04114260176198571,
+            "max": 0.04126812199396172,
+            "values": [
+              0.04114260176198571,
+              0.04126276748276657,
+              0.04126812199396172
+            ]
+          },
+          "ndcg@20": {
+            "mean": 0.049500626844258044,
+            "std_population": 7.513302707025894e-05,
+            "min": 0.04940185655077919,
+            "max": 0.049583935131767246,
+            "values": [
+              0.049583935131767246,
+              0.049516088850227694,
+              0.04940185655077919
+            ]
+          },
+          "balanced_score": {
+            "mean": 0.06354474761058491,
+            "std_population": 0.00010868910821805111,
+            "min": 0.06343017363304544,
+            "max": 0.06369077346412619,
+            "values": [
+              0.06343017363304544,
+              0.06369077346412619,
+              0.06351329573458311
+            ]
+          }
+        }
+      },
+      "retention_mean_of_seed_ratios": {
+        "c2sif_fp32_vs_exact_fp32": {
+          "mean": 0.995104796811578,
+          "std_population": 0.0004664612840194682,
+          "min": 0.9945392976224003,
+          "max": 0.9956817184553374,
+          "values": [
+            0.9956817184553374,
+            0.9950933743569964,
+            0.9945392976224003
+          ]
+        },
+        "exact_sq8_vs_exact_fp32": {
+          "mean": 0.9996454983456827,
+          "std_population": 0.0006832147550803044,
+          "min": 0.998866788826039,
+          "max": 1.0005302137976788,
+          "values": [
+            0.9995394924133305,
+            1.0005302137976788,
+            0.998866788826039
+          ]
+        },
+        "c2sif_sq8_vs_c2sif_fp32": {
+          "mean": 1.0002075148890415,
+          "std_population": 0.000511253101853069,
+          "min": 0.9996952938203225,
+          "max": 1.0009055437233183,
+          "values": [
+            1.0009055437233183,
+            1.0000217071234834,
+            0.9996952938203225
+          ]
+        },
+        "c2sif_sq8_vs_exact_fp32": {
+          "mean": 0.995311527370047,
+          "std_population": 0.0009682251979457474,
+          "min": 0.9942362553524826,
+          "max": 0.9965833517859073,
+          "values": [
+            0.9965833517859073,
+            0.995114974971751,
+            0.9942362553524826
+          ]
+        }
+      },
+      "retention_ratio_of_means": {
+        "c2sif_fp32_vs_exact_fp32": 0.9951040851305476,
+        "exact_sq8_vs_exact_fp32": 0.9996461910320412,
+        "c2sif_sq8_vs_c2sif_fp32": 1.0002067765944953,
+        "c2sif_sq8_vs_exact_fp32": 0.9953098493644392
+      }
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "warning": "ORACLE DIAGNOSTIC ONLY. Test targets are intentionally used for candidate selection and configuration comparison.",
+  "dataset": "sports",
+  "seed": 42,
+  "candidate_k": 100,
+  "protected_topk": 20,
+  "coverage": {
+    "users": 35598,
+    "total_target_occurrences": 40029,
+    "candidate_target_occurrences": 5457,
+    "candidate_target_coverage_percent": 13.632616353143971,
+    "users_with_at_least_one_candidate_target": 5308,
+    "users_with_candidate_target_percent": 14.910950053373785,
+    "total_candidate_rows": 2884437,
+    "candidate_positive_rate_percent": 0.18918769936732888
+  },
+  "results": {
+    "A0": {
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.11805679291774013,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.05436897243157514
+    },
+    "A3": {
+      "users": 35598,
+      "recall@10": 0.08152315048910365,
+      "recall@20": 0.12045483427372862,
+      "ndcg@10": 0.04505969426073165,
+      "ndcg@20": 0.05509798845240569
+    },
+    "StaticFusion": {
+      "users": 35598,
+      "recall@10": 0.08433490556362627,
+      "recall@20": 0.1227512670142874,
+      "ndcg@10": 0.04680101417410159,
+      "ndcg@20": 0.05670011189783343
+    },
+    "OraclePerUser": {
+      "users": 35598,
+      "recall@10": 0.216226366382274,
+      "recall@20": 0.25297791832428596,
+      "ndcg@10": 0.08499468977335811,
+      "ndcg@20": 0.09448071333442061
+    },
+    "Oracle_K10_B1": {
+      "users": 35598,
+      "recall@10": 0.2148065099965487,
+      "recall@20": 0.25156180746733564,
+      "ndcg@10": 0.08440459264583011,
+      "ndcg@20": 0.0938915783422189
+    },
+    "Oracle_K10_B2": {
+      "users": 35598,
+      "recall@10": 0.21610811468809107,
+      "recall@20": 0.252859666630103,
+      "ndcg@10": 0.08493703536196488,
+      "ndcg@20": 0.09442305892302737
+    },
+    "Oracle_K10_B3": {
+      "users": 35598,
+      "recall@10": 0.216226366382274,
+      "recall@20": 0.25297791832428596,
+      "ndcg@10": 0.08499468977335811,
+      "ndcg@20": 0.09448071333442061
+    },
+    "Oracle_K20_B1": {
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.25156180746733564,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.0854971766465234
+    },
+    "Oracle_K20_B2": {
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.252859666630103,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.08590557798012197
+    },
+    "Oracle_K20_B3": {
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.25297791832428596,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.08594860135082226
+    }
+  },
+  "fixed_oracle_configs": [
+    {
+      "method": "Oracle_K10_B1",
+      "promote_k": 10,
+      "budget": 1,
+      "avg_promotions_per_user": 0.14910950053373784,
+      "balanced_score": 0.14385375935842354,
+      "relative_to_static_percent": {
+        "recall@10": 154.70652816998583,
+        "recall@20": 104.9362206893193,
+        "ndcg@10": 80.34778548140378,
+        "ndcg@20": 65.59328579703666,
+        "average": 101.39595503443638
+      },
+      "users": 35598,
+      "recall@10": 0.2148065099965487,
+      "recall@20": 0.25156180746733564,
+      "ndcg@10": 0.08440459264583011,
+      "ndcg@20": 0.0938915783422189
+    },
+    {
+      "method": "Oracle_K10_B2",
+      "promote_k": 10,
+      "budget": 2,
+      "avg_promotions_per_user": 0.15281757402101243,
+      "balanced_score": 0.14468764566084072,
+      "relative_to_static_percent": {
+        "recall@10": 156.2499041693345,
+        "recall@20": 105.99352884941862,
+        "ndcg@10": 81.485458938979,
+        "ndcg@20": 66.5306394688709,
+        "average": 102.56488285665075
+      },
+      "users": 35598,
+      "recall@10": 0.21610811468809107,
+      "recall@20": 0.252859666630103,
+      "ndcg@10": 0.08493703536196488,
+      "ndcg@20": 0.09442305892302737
+    },
+    {
+      "method": "Oracle_K10_B3",
+      "promote_k": 10,
+      "budget": 3,
+      "avg_promotions_per_user": 0.15329512893982808,
+      "balanced_score": 0.14477099368995905,
+      "relative_to_static_percent": {
+        "recall@10": 156.39012095548327,
+        "recall@20": 106.08986324747349,
+        "ndcg@10": 81.60864945613052,
+        "ndcg@20": 66.6323225334425,
+        "average": 102.68023904813245
+      },
+      "users": 35598,
+      "recall@10": 0.216226366382274,
+      "recall@20": 0.25297791832428596,
+      "ndcg@10": 0.08499468977335811,
+      "ndcg@20": 0.09448071333442061
+    },
+    {
+      "method": "Oracle_K20_B1",
+      "promote_k": 20,
+      "budget": 1,
+      "avg_promotions_per_user": 0.14910950053373784,
+      "balanced_score": 0.09412491612897884,
+      "relative_to_static_percent": {
+        "recall@10": -3.5862214272609316,
+        "recall@20": 104.9362206893193,
+        "ndcg@10": -4.099648692873727,
+        "ndcg@20": 50.78837375238113,
+        "average": 37.009681080391445
+      },
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.25156180746733564,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.0854971766465234
+    },
+    {
+      "method": "Oracle_K20_B2",
+      "promote_k": 20,
+      "budget": 2,
+      "avg_promotions_per_user": 0.15281757402101243,
+      "balanced_score": 0.0943584316032363,
+      "relative_to_static_percent": {
+        "recall@10": -3.5862214272609316,
+        "recall@20": 105.99352884941862,
+        "ndcg@10": -4.099648692873727,
+        "ndcg@20": 51.508656869872084,
+        "average": 37.45407889978901
+      },
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.252859666630103,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.08590557798012197
+    },
+    {
+      "method": "Oracle_K20_B3",
+      "promote_k": 20,
+      "budget": 3,
+      "avg_promotions_per_user": 0.15329512893982808,
+      "balanced_score": 0.09438127487201149,
+      "relative_to_static_percent": {
+        "recall@10": -3.5862214272609316,
+        "recall@20": 106.08986324747349,
+        "ndcg@10": -4.099648692873727,
+        "ndcg@20": 51.58453568079545,
+        "average": 37.49713220203357
+      },
+      "users": 35598,
+      "recall@10": 0.08131046910964324,
+      "recall@20": 0.25297791832428596,
+      "ndcg@10": 0.044882337008261386,
+      "ndcg@20": 0.08594860135082226
+    }
+  ],
+  "best_fixed_oracle": {
+    "method": "Oracle_K10_B3",
+    "promote_k": 10,
+    "budget": 3,
+    "avg_promotions_per_user": 0.15329512893982808,
+    "balanced_score": 0.14477099368995905,
+    "relative_to_static_percent": {
+      "recall@10": 156.39012095548327,
+      "recall@20": 106.08986324747349,
+      "ndcg@10": 81.60864945613052,
+      "ndcg@20": 66.6323225334425,
+      "average": 102.68023904813245
+    },
+    "users": 35598,
+    "recall@10": 0.216226366382274,
+    "recall@20": 0.25297791832428596,
+    "ndcg@10": 0.08499468977335811,
+    "ndcg@20": 0.09448071333442061
+  },
+  "per_user_oracle": {
+    "users": 35598,
+    "recall@10": 0.216226366382274,
+    "recall@20": 0.25297791832428596,
+    "ndcg@10": 0.08499468977335811,
+    "ndcg@20": 0.09448071333442061,
+    "balanced_score": 0.14477099368995905,
+    "avg_promotions_per_user": 0.15329512893982808,
+    "choice_counts": {
+      "A0_NO_PROMOTION": 30290,
+      "ORACLE_K10_B1": 5176,
+      "ORACLE_K10_B2": 115,
+      "ORACLE_K10_B3": 17,
+      "ORACLE_K20_B1": 0,
+      "ORACLE_K20_B2": 0,
+      "ORACLE_K20_B3": 0
+    },
+    "relative_to_static_percent": {
+      "recall@10": 156.39012095548327,
+      "recall@20": 106.08986324747349,
+      "ndcg@10": 81.60864945613052,
+      "ndcg@20": 66.6323225334425,
+      "average": 102.68023904813245
+    }
+  },
+  "group_hit_at_20": {
+    "A0": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 158,
+        "hit_at_20_percent": 1.4502065167508031
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 793,
+        "hit_at_20_percent": 6.096248462484625
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 3739,
+        "hit_at_20_percent": 23.186158997891603
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 764,
+        "hit_at_20_percent": 100.0
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 0,
+        "hit_at_20_percent": 0.0
+      }
+    },
+    "A3": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 190,
+        "hit_at_20_percent": 1.7439192290041303
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 832,
+        "hit_at_20_percent": 6.396063960639607
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 3739,
+        "hit_at_20_percent": 23.186158997891603
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 0,
+        "hit_at_20_percent": 0.0
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 835,
+        "hit_at_20_percent": 100.0
+      }
+    },
+    "StaticFusion": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 174,
+        "hit_at_20_percent": 1.5970628728774667
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 837,
+        "hit_at_20_percent": 6.43450184501845
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 3850,
+        "hit_at_20_percent": 23.874488403819917
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 438,
+        "hit_at_20_percent": 57.32984293193717
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 469,
+        "hit_at_20_percent": 56.16766467065868
+      }
+    },
+    "OraclePerUser": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 693,
+        "hit_at_20_percent": 6.360715924736118
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 2360,
+        "hit_at_20_percent": 18.142681426814267
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 7083,
+        "hit_at_20_percent": 43.92285749720948
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 758,
+        "hit_at_20_percent": 99.21465968586388
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 835,
+        "hit_at_20_percent": 100.0
+      }
+    },
+    "Oracle_K10_B1": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 681,
+        "hit_at_20_percent": 6.2505736576411195
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 2303,
+        "hit_at_20_percent": 17.70448954489545
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 7004,
+        "hit_at_20_percent": 43.432965397494726
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 759,
+        "hit_at_20_percent": 99.3455497382199
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 832,
+        "hit_at_20_percent": 99.64071856287426
+      }
+    },
+    "Oracle_K10_B2": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 691,
+        "hit_at_20_percent": 6.342358880220284
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 2353,
+        "hit_at_20_percent": 18.08886838868389
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 7075,
+        "hit_at_20_percent": 43.87324817065608
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 758,
+        "hit_at_20_percent": 99.21465968586388
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 835,
+        "hit_at_20_percent": 100.0
+      }
+    },
+    "Oracle_K10_B3": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 693,
+        "hit_at_20_percent": 6.360715924736118
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 2360,
+        "hit_at_20_percent": 18.142681426814267
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 7083,
+        "hit_at_20_percent": 43.92285749720948
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 758,
+        "hit_at_20_percent": 99.21465968586388
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 835,
+        "hit_at_20_percent": 100.0
+      }
+    },
+    "Oracle_K20_B1": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 681,
+        "hit_at_20_percent": 6.2505736576411195
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 2303,
+        "hit_at_20_percent": 17.70448954489545
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 7004,
+        "hit_at_20_percent": 43.432965397494726
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 759,
+        "hit_at_20_percent": 99.3455497382199
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 832,
+        "hit_at_20_percent": 99.64071856287426
+      }
+    },
+    "Oracle_K20_B2": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 691,
+        "hit_at_20_percent": 6.342358880220284
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 2353,
+        "hit_at_20_percent": 18.08886838868389
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 7075,
+        "hit_at_20_percent": 43.87324817065608
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 758,
+        "hit_at_20_percent": 99.21465968586388
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 835,
+        "hit_at_20_percent": 100.0
+      }
+    },
+    "Oracle_K20_B3": {
+      "tail": {
+        "target_count": 10895,
+        "hit_count": 693,
+        "hit_at_20_percent": 6.360715924736118
+      },
+      "mid": {
+        "target_count": 13008,
+        "hit_count": 2360,
+        "hit_at_20_percent": 18.142681426814267
+      },
+      "head": {
+        "target_count": 16126,
+        "hit_count": 7083,
+        "hit_at_20_percent": 43.92285749720948
+      },
+      "a0_only": {
+        "target_count": 764,
+        "hit_count": 758,
+        "hit_at_20_percent": 99.21465968586388
+      },
+      "a3_only": {
+        "target_count": 835,
+        "hit_count": 835,
+        "hit_at_20_percent": 100.0
+      }
+    }
+  }
+}

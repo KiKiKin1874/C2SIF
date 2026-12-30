@@ -1,0 +1,57 @@
+Dataset: Baby
+Method: MIT 0.8 + Adaptive RME
+Seeds: 999, 2024, 3407
+
+Seed 999:
+Recall@10 = 0.0684683
+Recall@20 = 0.1049836
+NDCG@10   = 0.0377889
+NDCG@20   = 0.0471952
+
+Seed 2024:
+Recall@10 = 0.0685339
+Recall@20 = 0.1043668
+NDCG@10   = 0.0370986
+NDCG@20   = 0.0463342
+
+Seed 3407:
+Recall@10 = 0.0681788
+Recall@20 = 0.1050481
+NDCG@10   = 0.0374885
+NDCG@20   = 0.0469346
+
+Mean ± Std:
+Recall@10 = 0.0683937 ± 0.0001890
+Recall@20 = 0.1047995 ± 0.0003761
+NDCG@10   = 0.0374587 ± 0.0003461
+NDCG@20   = 0.0468214 ± 0.0004415
+EOFcd /root/autodl-tmp
+
+cat > saved_results/baby_adaptive_RME_3seeds_summary.txt << 'EOF'
+Dataset: Baby
+Method: MIT 0.8 + Adaptive RME
+Seeds: 999, 2024, 3407
+
+Seed 999:
+Recall@10 = 0.0684683
+Recall@20 = 0.1049836
+NDCG@10   = 0.0377889
+NDCG@20   = 0.0471952
+
+Seed 2024:
+Recall@10 = 0.0685339
+Recall@20 = 0.1043668
+NDCG@10   = 0.0370986
+NDCG@20   = 0.0463342
+
+Seed 3407:
+Recall@10 = 0.0681788
+Recall@20 = 0.1050481
+NDCG@10   = 0.0374885
+NDCG@20   = 0.0469346
+
+Mean ± Std:
+Recall@10 = 0.0683937 ± 0.0001890
+Recall@20 = 0.1047995 ± 0.0003761
+NDCG@10   = 0.0374587 ± 0.0003461
+NDCG@20   = 0.0468214 ± 0.0004415

@@ -1,0 +1,462 @@
+{
+  "artifact_type": "m3_c2sif_raw_frobenius_theory_check",
+  "teacher_count": 3,
+  "uses_relevance_targets": false,
+  "dimension_selection": "frozen validation-selected dimensions",
+  "dimension_freeze_manifest": "/root/MITRec_v12_score_fusion/formal_m3_c2sif_pareto_results/frozen_m3_dimensions_before_final_test.json",
+  "dimension_freeze_sha256": "efefb5557d704ae3e7361b3d731fb06565f81044a943e14280e6ca9e544748fa",
+  "comparison_definition": {
+    "c2sif": "Score-optimal rank-k approximation of raw fused score matrix.",
+    "item_pca": "Same centered Item-PCA basis as deployed baseline, but original uncentered items are projected for the raw-score rank-k theory comparison.",
+    "primary_error": "relative Frobenius norm ||S-S_k||_F / ||S||_F"
+  },
+  "datasets": {
+    "sports": {
+      "exact_dimension": 576,
+      "target_dimension": 288,
+      "fusion_weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "per_seed": [
+        {
+          "dataset": "sports",
+          "seed": 42,
+          "teacher_count": 3,
+          "exact_dim": 576,
+          "target_dim": 288,
+          "fusion_weights": {
+            "a0": 0.39,
+            "a3": 0.26,
+            "a4": 0.35
+          },
+          "num_users": 35598,
+          "num_items": 18357,
+          "c2sif_raw_frobenius_error": 0.028540087865359404,
+          "c2sif_spectrum_error": 0.02854265208344623,
+          "c2sif_gram_spectrum_abs_diff": 2.564218086826414e-06,
+          "c2sif_score_energy_retained": 0.9991853170120434,
+          "item_pca_deployed_raw_frobenius_error": 0.08549386511464406,
+          "item_pca_same_basis_raw_frobenius_error": 0.049707000233941805,
+          "c2sif_error_reduction_vs_item_pca": 0.42583363045370093,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed42/A4/best_embeddings.npz"
+          }
+        },
+        {
+          "dataset": "sports",
+          "seed": 999,
+          "teacher_count": 3,
+          "exact_dim": 576,
+          "target_dim": 288,
+          "fusion_weights": {
+            "a0": 0.39,
+            "a3": 0.26,
+            "a4": 0.35
+          },
+          "num_users": 35598,
+          "num_items": 18357,
+          "c2sif_raw_frobenius_error": 0.026361655918815605,
+          "c2sif_spectrum_error": 0.02636392565295115,
+          "c2sif_gram_spectrum_abs_diff": 2.2697341355466805e-06,
+          "c2sif_score_energy_retained": 0.9993049434241656,
+          "item_pca_deployed_raw_frobenius_error": 0.09483948487214945,
+          "item_pca_same_basis_raw_frobenius_error": 0.03648390828108499,
+          "c2sif_error_reduction_vs_item_pca": 0.27744429912179247,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed999/A4/best_embeddings.npz"
+          }
+        },
+        {
+          "dataset": "sports",
+          "seed": 2024,
+          "teacher_count": 3,
+          "exact_dim": 576,
+          "target_dim": 288,
+          "fusion_weights": {
+            "a0": 0.39,
+            "a3": 0.26,
+            "a4": 0.35
+          },
+          "num_users": 35598,
+          "num_items": 18357,
+          "c2sif_raw_frobenius_error": 0.026316061052695832,
+          "c2sif_spectrum_error": 0.026317981532153117,
+          "c2sif_gram_spectrum_abs_diff": 1.920479457285379e-06,
+          "c2sif_score_energy_retained": 0.9993073638480733,
+          "item_pca_deployed_raw_frobenius_error": 0.11221611143736758,
+          "item_pca_same_basis_raw_frobenius_error": 0.04074141244971463,
+          "c2sif_error_reduction_vs_item_pca": 0.3540709693072961,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/sports/seed2024/A4/best_embeddings.npz"
+          }
+        }
+      ],
+      "summary": {
+        "c2sif_raw_frobenius_error": {
+          "mean": 0.02707260161229028,
+          "std_population": 0.0010378364194047354,
+          "values": [
+            0.028540087865359404,
+            0.026361655918815605,
+            0.026316061052695832
+          ]
+        },
+        "item_pca_same_basis_raw_frobenius_error": {
+          "mean": 0.04231077365491381,
+          "std_population": 0.005511183245167037,
+          "values": [
+            0.049707000233941805,
+            0.03648390828108499,
+            0.04074141244971463
+          ]
+        },
+        "item_pca_deployed_raw_frobenius_error": {
+          "mean": 0.09751648714138703,
+          "std_population": 0.011072318877730025,
+          "values": [
+            0.08549386511464406,
+            0.09483948487214945,
+            0.11221611143736758
+          ]
+        },
+        "c2sif_error_reduction_vs_item_pca": {
+          "mean": 0.35244963296092985,
+          "std_population": 0.06059053810589991,
+          "values": [
+            0.42583363045370093,
+            0.27744429912179247,
+            0.3540709693072961
+          ]
+        },
+        "c2sif_score_energy_retained": {
+          "mean": 0.9992658747614275,
+          "std_population": 5.697150078382028e-05,
+          "values": [
+            0.9991853170120434,
+            0.9993049434241656,
+            0.9993073638480733
+          ]
+        },
+        "c2sif_gram_spectrum_abs_diff": {
+          "mean": 2.2514772265528247e-06,
+          "std_population": 2.6312207792246044e-07,
+          "values": [
+            2.564218086826414e-06,
+            2.2697341355466805e-06,
+            1.920479457285379e-06
+          ]
+        },
+        "c2sif_le_item_pca_seed_count": 3
+      }
+    },
+    "baby": {
+      "exact_dimension": 768,
+      "target_dimension": 384,
+      "fusion_weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "per_seed": [
+        {
+          "dataset": "baby",
+          "seed": 42,
+          "teacher_count": 3,
+          "exact_dim": 768,
+          "target_dim": 384,
+          "fusion_weights": {
+            "a0": 0.2925,
+            "a3": 0.3575,
+            "a4": 0.35
+          },
+          "num_users": 19445,
+          "num_items": 7050,
+          "c2sif_raw_frobenius_error": 0.016931682906468067,
+          "c2sif_spectrum_error": 0.01693469152319741,
+          "c2sif_gram_spectrum_abs_diff": 3.0086167293434662e-06,
+          "c2sif_score_energy_retained": 0.9997132162230141,
+          "item_pca_deployed_raw_frobenius_error": 0.6463755579369979,
+          "item_pca_same_basis_raw_frobenius_error": 0.028083117129706982,
+          "c2sif_error_reduction_vs_item_pca": 0.3970867682434962,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed42/A4/best_embeddings.npz"
+          }
+        },
+        {
+          "dataset": "baby",
+          "seed": 999,
+          "teacher_count": 3,
+          "exact_dim": 768,
+          "target_dim": 384,
+          "fusion_weights": {
+            "a0": 0.2925,
+            "a3": 0.3575,
+            "a4": 0.35
+          },
+          "num_users": 19445,
+          "num_items": 7050,
+          "c2sif_raw_frobenius_error": 0.015654808335793868,
+          "c2sif_spectrum_error": 0.01565751805912299,
+          "c2sif_gram_spectrum_abs_diff": 2.7097233291223377e-06,
+          "c2sif_score_energy_retained": 0.9997548421282282,
+          "item_pca_deployed_raw_frobenius_error": 0.6673364941256777,
+          "item_pca_same_basis_raw_frobenius_error": 0.024086854370502495,
+          "c2sif_error_reduction_vs_item_pca": 0.3500683777552444,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed999/A4/best_embeddings.npz"
+          }
+        },
+        {
+          "dataset": "baby",
+          "seed": 2024,
+          "teacher_count": 3,
+          "exact_dim": 768,
+          "target_dim": 384,
+          "fusion_weights": {
+            "a0": 0.2925,
+            "a3": 0.3575,
+            "a4": 0.35
+          },
+          "num_users": 19445,
+          "num_items": 7050,
+          "c2sif_raw_frobenius_error": 0.015947092967414478,
+          "c2sif_spectrum_error": 0.015949561657271252,
+          "c2sif_gram_spectrum_abs_diff": 2.4686898567743976e-06,
+          "c2sif_score_energy_retained": 0.9997456114829409,
+          "item_pca_deployed_raw_frobenius_error": 0.6610388361754976,
+          "item_pca_same_basis_raw_frobenius_error": 0.0248623596189857,
+          "c2sif_error_reduction_vs_item_pca": 0.35858489653424674,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/baby/seed2024/A4/best_embeddings.npz"
+          }
+        }
+      ],
+      "summary": {
+        "c2sif_raw_frobenius_error": {
+          "mean": 0.016177861403225472,
+          "std_population": 0.0005462250577271819,
+          "values": [
+            0.016931682906468067,
+            0.015654808335793868,
+            0.015947092967414478
+          ]
+        },
+        "item_pca_same_basis_raw_frobenius_error": {
+          "mean": 0.025677443706398392,
+          "std_population": 0.00173027946920263,
+          "values": [
+            0.028083117129706982,
+            0.024086854370502495,
+            0.0248623596189857
+          ]
+        },
+        "item_pca_deployed_raw_frobenius_error": {
+          "mean": 0.6582502960793911,
+          "std_population": 0.008781502467390305,
+          "values": [
+            0.6463755579369979,
+            0.6673364941256777,
+            0.6610388361754976
+          ]
+        },
+        "c2sif_error_reduction_vs_item_pca": {
+          "mean": 0.36858001417766245,
+          "std_population": 0.020454975654767907,
+          "values": [
+            0.3970867682434962,
+            0.3500683777552444,
+            0.35858489653424674
+          ]
+        },
+        "c2sif_score_energy_retained": {
+          "mean": 0.9997378899447278,
+          "std_population": 1.7849287763677204e-05,
+          "values": [
+            0.9997132162230141,
+            0.9997548421282282,
+            0.9997456114829409
+          ]
+        },
+        "c2sif_gram_spectrum_abs_diff": {
+          "mean": 2.729009971746734e-06,
+          "std_population": 2.2084570461198276e-07,
+          "values": [
+            3.0086167293434662e-06,
+            2.7097233291223377e-06,
+            2.4686898567743976e-06
+          ]
+        },
+        "c2sif_le_item_pca_seed_count": 3
+      }
+    },
+    "clothing": {
+      "exact_dimension": 768,
+      "target_dimension": 448,
+      "fusion_weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "per_seed": [
+        {
+          "dataset": "clothing",
+          "seed": 42,
+          "teacher_count": 3,
+          "exact_dim": 768,
+          "target_dim": 448,
+          "fusion_weights": {
+            "a0": 0.3575,
+            "a3": 0.2925,
+            "a4": 0.35
+          },
+          "num_users": 39387,
+          "num_items": 23033,
+          "c2sif_raw_frobenius_error": 0.022278354263975318,
+          "c2sif_spectrum_error": 0.02228097337248643,
+          "c2sif_gram_spectrum_abs_diff": 2.6191085111121337e-06,
+          "c2sif_score_energy_retained": 0.9995035582255746,
+          "item_pca_deployed_raw_frobenius_error": 0.22702106236666056,
+          "item_pca_same_basis_raw_frobenius_error": 0.027553862897279534,
+          "c2sif_error_reduction_vs_item_pca": 0.19146167101764455,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed42/A4/best_embeddings.npz"
+          }
+        },
+        {
+          "dataset": "clothing",
+          "seed": 999,
+          "teacher_count": 3,
+          "exact_dim": 768,
+          "target_dim": 448,
+          "fusion_weights": {
+            "a0": 0.3575,
+            "a3": 0.2925,
+            "a4": 0.35
+          },
+          "num_users": 39387,
+          "num_items": 23033,
+          "c2sif_raw_frobenius_error": 0.0218828842283595,
+          "c2sif_spectrum_error": 0.02188549853567408,
+          "c2sif_gram_spectrum_abs_diff": 2.61430731458151e-06,
+          "c2sif_score_energy_retained": 0.999521024953845,
+          "item_pca_deployed_raw_frobenius_error": 0.23418715077297744,
+          "item_pca_same_basis_raw_frobenius_error": 0.02704096847081848,
+          "c2sif_error_reduction_vs_item_pca": 0.19075072137395435,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed999/A4/best_embeddings.npz"
+          }
+        },
+        {
+          "dataset": "clothing",
+          "seed": 2024,
+          "teacher_count": 3,
+          "exact_dim": 768,
+          "target_dim": 448,
+          "fusion_weights": {
+            "a0": 0.3575,
+            "a3": 0.2925,
+            "a4": 0.35
+          },
+          "num_users": 39387,
+          "num_items": 23033,
+          "c2sif_raw_frobenius_error": 0.021560073288227295,
+          "c2sif_spectrum_error": 0.021562731107609284,
+          "c2sif_gram_spectrum_abs_diff": 2.6578193819890017e-06,
+          "c2sif_score_energy_retained": 0.9995350486271809,
+          "item_pca_deployed_raw_frobenius_error": 0.2204873471293651,
+          "item_pca_same_basis_raw_frobenius_error": 0.025059049693834476,
+          "c2sif_error_reduction_vs_item_pca": 0.13962925363718273,
+          "c2sif_le_item_pca": true,
+          "paths": {
+            "a0": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A0/best_embeddings.npz",
+            "a3": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A3/best_embeddings.npz",
+            "a4": "/root/MITRec_v12_score_fusion/formal_m3_teachers/clothing/seed2024/A4/best_embeddings.npz"
+          }
+        }
+      ],
+      "summary": {
+        "c2sif_raw_frobenius_error": {
+          "mean": 0.02190710392685404,
+          "std_population": 0.0002937366568620692,
+          "values": [
+            0.022278354263975318,
+            0.0218828842283595,
+            0.021560073288227295
+          ]
+        },
+        "item_pca_same_basis_raw_frobenius_error": {
+          "mean": 0.02655129368731083,
+          "std_population": 0.0010757506759540509,
+          "values": [
+            0.027553862897279534,
+            0.02704096847081848,
+            0.025059049693834476
+          ]
+        },
+        "item_pca_deployed_raw_frobenius_error": {
+          "mean": 0.22723185342300103,
+          "std_population": 0.005594907185435599,
+          "values": [
+            0.22702106236666056,
+            0.23418715077297744,
+            0.2204873471293651
+          ]
+        },
+        "c2sif_error_reduction_vs_item_pca": {
+          "mean": 0.1739472153429272,
+          "std_population": 0.024268199137646156,
+          "values": [
+            0.19146167101764455,
+            0.19075072137395435,
+            0.13962925363718273
+          ]
+        },
+        "c2sif_score_energy_retained": {
+          "mean": 0.9995198772688668,
+          "std_population": 1.2881491475207451e-05,
+          "values": [
+            0.9995035582255746,
+            0.999521024953845,
+            0.9995350486271809
+          ]
+        },
+        "c2sif_gram_spectrum_abs_diff": {
+          "mean": 2.630411735894215e-06,
+          "std_population": 1.947900015185964e-08,
+          "values": [
+            2.6191085111121337e-06,
+            2.61430731458151e-06,
+            2.6578193819890017e-06
+          ]
+        },
+        "c2sif_le_item_pca_seed_count": 3
+      }
+    }
+  }
+}

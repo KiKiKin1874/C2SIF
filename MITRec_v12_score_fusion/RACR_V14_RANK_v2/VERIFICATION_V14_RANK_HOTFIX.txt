@@ -1,0 +1,12 @@
+Verification performed in the packaging environment:
+- Reproduced original padding BCE failure: loss = NaN.
+- Applied finite-padding BCE fix.
+- Re-ran the regression reproduction: finite loss = 1.4259110689163208.
+- Verified padding gradient = 0.0.
+- Python syntax compilation passed for all package Python files.
+- Shell syntax check passed.
+- ZIP integrity check passed after packaging.
+
+The complete project-dependent pytest suite must be run in the user's AutoDL
+MITRec project, where racr_v12_core.py and the V1.3/V1.3F modules are present.
+Expected result after the added regression test: 7 passed.

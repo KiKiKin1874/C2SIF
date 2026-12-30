@@ -1,0 +1,28 @@
+{
+  "dataset": "clothing",
+  "seed": 999,
+  "method": "MITRec",
+  "best_epoch": 400,
+  "balanced_valid_score": 0.061045842043673845,
+  "tucker_scale": 0.8,
+  "memory_mode": "ztrg",
+  "valid_results": {
+    "precision@10": 0.007256201284687752,
+    "precision@20": 0.005237768806967086,
+    "recall@10": 0.07160409558535843,
+    "recall@20": 0.10313236242857693,
+    "ndcg@10": 0.039564743413801964,
+    "ndcg@20": 0.04753168070461894
+  },
+  "test_results": {
+    "precision@10": 0.0075887983344758245,
+    "precision@20": 0.005471348414451836,
+    "recall@10": 0.07302500099742844,
+    "recall@20": 0.10526914246542551,
+    "ndcg@10": 0.04010557432283906,
+    "ndcg@20": 0.048265109074840946
+  },
+  "evaluation_protocol": "validation_only_selection_test_once_after_training",
+  "embedding_path": "formal_results/clothing/seed999/A3/best_embeddings.npz",
+  "test_evaluation_count": 1
+}

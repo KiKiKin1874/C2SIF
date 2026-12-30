@@ -1,0 +1,80 @@
+{
+  "artifact_type": "c2sif_final_experiment_lock",
+  "created_at_utc": "2026-07-17T09:22:29.367630+00:00",
+  "project_root": "/root/MITRec_v12_score_fusion",
+  "status": "FROZEN",
+  "frozen_protocol": {
+    "dimension_selection_source": "validation_only",
+    "test_dimension_scan": false,
+    "test_training": false,
+    "test_hyperparameter_search": false,
+    "adapter_in_core_method": false,
+    "post_test_tuning_permitted": false
+  },
+  "frozen_dimensions": {
+    "sports": {
+      "selected_dimension": 288,
+      "exact_dimension": 384,
+      "storage_reduction": 0.25
+    },
+    "baby": {
+      "selected_dimension": 320,
+      "exact_dimension": 512,
+      "storage_reduction": 0.375
+    },
+    "clothing": {
+      "selected_dimension": 384,
+      "exact_dimension": 512,
+      "storage_reduction": 0.25
+    }
+  },
+  "final_statistics": {
+    "paired_blocks": 9,
+    "balanced_scoreopt_vs_pca_wins": 4,
+    "score_error_scoreopt_vs_pca_wins": 9,
+    "top20_scoreopt_vs_pca_wins": 9,
+    "score_error_exact_sign_test_two_sided_p": 0.00390625,
+    "top20_exact_sign_test_two_sided_p": 0.00390625
+  },
+  "source_artifact_hashes": {
+    "formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50",
+    "formal_c2sif_ablation_results/sports/c2sif_core_ablation_test_v2.json": "2a17ec49baff66792801c34533b8179f6a6cd5e65a9229eb30e7ee8c0ac792d3",
+    "formal_c2sif_pareto_results/sports/c2sif_dimension_quality_pareto_validation.json": "f01ecf9c8a7b721d42dfae4f27967c89d39c3c320f60df24cb0126c2fd370cbf",
+    "formal_c2sif_pareto_results/sports/c2sif_dimension_latency_pareto.json": "09ff5b15c85fe9be829bc32d71c3046a5063693fd96c7574172a8befb1a61272",
+    "formal_c2sif_efficiency_results/sports/c2sif_cpu_stability.json": "adda750293a06440fe67904494f3cdf8e79ecd23bdbcdccad77fa90c995d2185",
+    "formal_c2sif_cross_dataset_results/baby_clothing_frozen_final_test.json": "fced3499340ef7f2b34e45161d24ad96c7516b3c3a7c5f78b751a10530e42c34",
+    "formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac",
+    "formal_c2sif_cross_dataset_results/frozen_dimensions_before_final_test.json": "c7e0f4a709aef6c4b29b3b0e8a73dbbaeb6d6d950fce19c59e3f9f1bfec49000",
+    "formal_c2sif_pareto_results/baby/c2sif_dynamic_dimension_quality_pareto_validation.json": "1eda95e17573d2d7e6d81b306e3ffc55d8ce7e61b4660be8d14f527c26505da5",
+    "formal_c2sif_pareto_results/baby/c2sif_frozen_dimension_latency.json": "2e3686600293297a6cf2b7f5b051693870ad5f0a04752e579bc3a2d7b2b16f8e",
+    "formal_c2sif_pareto_results/clothing/c2sif_dynamic_dimension_quality_pareto_validation.json": "35057ce37c513004553a441283837d9263db5966bb9fc94600550d0ff90ed5d6",
+    "formal_c2sif_pareto_results/clothing/c2sif_frozen_dimension_latency.json": "92e5a1710883783f31afe6b5984ac6b9793584af291d56f0af6885d4f56ca5f8",
+    "generate_c2sif_paper_artifacts.py": "7a09917389b736f3cc0869e236cdcb766baef677d5f5d7eafbe73c771ffce6a7"
+  },
+  "paper_artifact_hashes": {
+    "cross_dataset_statistical_report.md": "e60d801db249fec06171193473650d6169c7d96ed6637242c95ecb752a047edf",
+    "figure_frozen_test_quality_storage.pdf": "8b80cbb90e40f9a2c17c4441be64c5438dde78fedcd04dc1f7dff11ab4a6320a",
+    "figure_frozen_test_quality_storage.png": "4f5d8c1a86e5c940183e42a1bdf9f7ec41cef662d972ba88b89e567173710c53",
+    "figure_latency_speedup.pdf": "60f84c826ec419d1abcc3d6d7f38db43148bd56db6f0c669956cd66d1c23d03d",
+    "figure_latency_speedup.png": "eaa557ca174027d8c1fc0cf49e5a392ef6d090b34cabcbbfe75cf3a0af399b1a",
+    "figure_quality_storage_pareto.pdf": "a386386de942f2f16529a59d4735131f9c4427580a151ecb963246e67af1b9ff",
+    "figure_quality_storage_pareto.png": "45b2d733455e157a590f5a556c8fb1c626c2168a1c937bc36fa5ff5f1441bf62",
+    "figure_score_fidelity.pdf": "2cfe4d1fde0a8eaa1d1e7efb7f9310ad141d360004ef9216967234f741eab798",
+    "figure_score_fidelity.png": "ff0f7d08516804413ec1b167e441c4bf137977f2c89f9e278db9c1f6e69c45c5",
+    "figure_top20_fidelity.pdf": "4992a9c62057b36f7ec5ed9c9fbc2daeb62203243cf065168881a9755fa5cb11",
+    "figure_top20_fidelity.png": "1bfe6403e892a37f9406a162ef17deb928dfc2c8bca7d03812a1b67a1584ba09",
+    "generated_artifact_manifest.json": "87542247c09a5f915a5bce1a0f1bba7fc6d7aa7d4ef9deb83960c17774cb61d4",
+    "table_dataset_summary.csv": "49d5fe18fbcab04d4d23d5b1977ed1a9ebe88c6e5529a15e8348fbcbb3dc4b3f",
+    "table_efficiency.csv": "02a12efc6def0637c9202faaddbc7ff3cfade2437933dcd2f8451f20eab8b3d3",
+    "table_efficiency_batch1024.csv": "0e84ecef969cc74b1b1d8b2d1145ac7e5372fddbf012d5448a1d1b6175a8d6ff",
+    "table_efficiency_batch1024.tex": "3e59d72ea704699bbdd4f8fc5314b3e4c39e8abf7ff172a16c660ee558dbac1a",
+    "table_fidelity_statistics.csv": "40aa25e0cc74c3cc9ed69dc0d1c95963f451ad3a0e22acd3c4a16d090aae51b9",
+    "table_main_results.csv": "7f5a4ff6c045e12634003afb714706f714f9e5bad187c48c2ded3bf97781756e",
+    "table_main_results.tex": "1d7b7103ee75732302a3896db661830f3f90ccaba37867037532930e7c473f0e",
+    "table_same_budget_ablation.csv": "d797e71af6ef0f86620bb99c33256dacddc8036b9ed684b67db04d48bfcf4828",
+    "table_same_budget_ablation.tex": "fc7316957a2c74460eac8af82c92bae87dcaa29cff412ddfca597403016a7ced",
+    "table_validation_pareto.csv": "187a0cdacd4c8dff2319ff380af45db99ccd67c11f16d1c6c9016d6294c8928e",
+    "unified_analysis.log": "191b7a0addca91d9af1323656a2862531fae8d048f3dc1e4d5f19dc73d3cc0be",
+    "unified_analysis_summary.json": "e5c89cd11af2d5d523ec53e4903312253c8d231d94ffa7d74bc6c23e7cc2a361"
+  }
+}

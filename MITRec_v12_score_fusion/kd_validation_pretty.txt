@@ -1,0 +1,2954 @@
+{
+    "artifact_type": "c2sif_sampled_score_kd_validation_selection",
+    "status": "VALIDATION_SELECTION_COMPLETE",
+    "protocol_version": "c2sif-sampled-score-kd-v1",
+    "datasets": [
+        "sports",
+        "baby",
+        "clothing"
+    ],
+    "seeds": [
+        42,
+        999,
+        2024
+    ],
+    "candidates": [
+        {
+            "candidate_id": "score_mse",
+            "steps": 1000,
+            "batch_size": 16384,
+            "learning_rate": 0.03,
+            "pairwise_weight": 0.0
+        },
+        {
+            "candidate_id": "score_plus_pairwise",
+            "steps": 1000,
+            "batch_size": 16384,
+            "learning_rate": 0.03,
+            "pairwise_weight": 0.5
+        }
+    ],
+    "protocol": {
+        "training_objective": "sampled teacher-score MSE with optional pairwise score-difference MSE",
+        "student": "transductive k-dimensional user/item embedding tables",
+        "same_target_dimension_as_c2sif": true,
+        "labels_used_for_training": false,
+        "validation_targets_used_for_training": false,
+        "validation_targets_used_for_selection": true,
+        "test_targets_used": false,
+        "post_test_tuning_allowed": false
+    },
+    "source_embedding_manifests": {
+        "sports": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json",
+            "sha256": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50"
+        },
+        "baby": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json",
+            "sha256": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac"
+        },
+        "clothing": {
+            "path": "/root/MITRec_v12_score_fusion/formal_c2sif_cross_dataset_results/baby_clothing_same_budget_ablation.json",
+            "sha256": "3517a3086b5919d4bd5434c79feda7d40d586b115996cf7ac5161ed4a79734ac"
+        }
+    },
+    "results": {
+        "sports": {
+            "config": {
+                "teacher_dimension": 192,
+                "exact_dimension": 384,
+                "target_dimension": 288
+            },
+            "per_seed": [
+                {
+                    "seed": 42,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "cce41ed9bb38e5863940a554ca264c202a80d6f1fafc6cfc91ce8687ea6c2002",
+                        "a3_sha256": "ebab033db82b617a5a86b1f6a9d88cb6f40d2939b01dfb0111f7f4a221581e2c"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.08179582420546169,
+                            "recall@20": 0.11975415927950553,
+                            "ndcg@10": 0.04507073078283064,
+                            "ndcg@20": 0.05474647992427049,
+                            "balanced_score": 0.07011616184051044
+                        },
+                        "c2sif": {
+                            "recall@10": 0.0813533836189119,
+                            "recall@20": 0.11965365425737573,
+                            "ndcg@10": 0.04491586626429954,
+                            "ndcg@20": 0.054686471039335494,
+                            "balanced_score": 0.06992706762211798
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 21260844,
+                            "validation_metrics": {
+                                "recall@10": 0.041953231205412174,
+                                "recall@20": 0.06304222916668212,
+                                "ndcg@10": 0.02225866472435915,
+                                "ndcg@20": 0.027640177676553412,
+                                "balanced_score": 0.035715705132557896
+                            },
+                            "balanced_retention_vs_exact": 0.509379067465195,
+                            "balanced_retention_vs_c2sif": 0.5107565117067914,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.8918639555364855,
+                                "top20_overlap": 0.33310546875,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.991389339789748,
+                                "final_loss": {
+                                    "score_mse": 0.8022345304489136,
+                                    "pairwise_mse": 0.8041839599609375,
+                                    "total_loss": 0.8022345304489136
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 1.9828156232833862,
+                                        "pairwise_mse": 1.9779515266418457,
+                                        "total_loss": 1.9828156232833862
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.0998830795288086,
+                                        "pairwise_mse": 2.0879392623901367,
+                                        "total_loss": 2.0998830795288086
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 1.921434998512268,
+                                        "pairwise_mse": 1.926345944404602,
+                                        "total_loss": 1.921434998512268
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 1.729485273361206,
+                                        "pairwise_mse": 1.7303467988967896,
+                                        "total_loss": 1.729485273361206
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 1.5144540071487427,
+                                        "pairwise_mse": 1.51710844039917,
+                                        "total_loss": 1.5144540071487427
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 1.333295464515686,
+                                        "pairwise_mse": 1.3418614864349365,
+                                        "total_loss": 1.333295464515686
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 1.1929302215576172,
+                                        "pairwise_mse": 1.2058913707733154,
+                                        "total_loss": 1.1929302215576172
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 1.044729232788086,
+                                        "pairwise_mse": 1.0393331050872803,
+                                        "total_loss": 1.044729232788086
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.9556845426559448,
+                                        "pairwise_mse": 0.9493002891540527,
+                                        "total_loss": 0.9556845426559448
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.862515926361084,
+                                        "pairwise_mse": 0.8603821992874146,
+                                        "total_loss": 0.862515926361084
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.8022345304489136,
+                                        "pairwise_mse": 0.8041839599609375,
+                                        "total_loss": 0.8022345304489136
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": -0.03295426070690155,
+                                    "std": 1.285773515701294,
+                                    "sample_pairs": 53955
+                                },
+                                "initial_factor_std": 0.2752543024220894,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.050144421841809575,
+                                "student_parameter_bytes": 62156160
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed42/score_mse.pt",
+                            "checkpoint_sha256": "b34cda55820a165ccc34d4432f1269279878bd68409472f2e224509fa10fa313",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 21360844,
+                            "validation_metrics": {
+                                "recall@10": 0.031532245058285856,
+                                "recall@20": 0.0490103514739246,
+                                "ndcg@10": 0.016760506601104678,
+                                "ndcg@20": 0.0211934070978417,
+                                "balanced_score": 0.027219657609469237
+                            },
+                            "balanced_retention_vs_exact": 0.3882080378470283,
+                            "balanced_retention_vs_c2sif": 0.38925781582266206,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.0348676811338071,
+                                "top20_overlap": 0.23662109375,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.8567731641232967,
+                                "final_loss": {
+                                    "score_mse": 1.0805855989456177,
+                                    "pairwise_mse": 1.0816261768341064,
+                                    "total_loss": 1.0811059474945068
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 1.9816076755523682,
+                                        "pairwise_mse": 1.9803776741027832,
+                                        "total_loss": 1.9809926748275757
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.304800510406494,
+                                        "pairwise_mse": 2.2700743675231934,
+                                        "total_loss": 2.2874374389648438
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 2.2775919437408447,
+                                        "pairwise_mse": 2.2776129245758057,
+                                        "total_loss": 2.277602434158325
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 2.278271198272705,
+                                        "pairwise_mse": 2.278646945953369,
+                                        "total_loss": 2.278459072113037
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 2.1445202827453613,
+                                        "pairwise_mse": 2.136589527130127,
+                                        "total_loss": 2.140554904937744
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 1.9544647932052612,
+                                        "pairwise_mse": 1.953824758529663,
+                                        "total_loss": 1.9541447162628174
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 1.720057487487793,
+                                        "pairwise_mse": 1.7277759313583374,
+                                        "total_loss": 1.72391676902771
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 1.5419172048568726,
+                                        "pairwise_mse": 1.5191199779510498,
+                                        "total_loss": 1.5305185317993164
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 1.3858635425567627,
+                                        "pairwise_mse": 1.371816873550415,
+                                        "total_loss": 1.3788402080535889
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 1.2191054821014404,
+                                        "pairwise_mse": 1.2246224880218506,
+                                        "total_loss": 1.2218639850616455
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 1.0805855989456177,
+                                        "pairwise_mse": 1.0816261768341064,
+                                        "total_loss": 1.0811059474945068
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": -0.03203063830733299,
+                                    "std": 1.2843108177185059,
+                                    "sample_pairs": 53955
+                                },
+                                "initial_factor_std": 0.2750976930049874,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.050144421841809575,
+                                "student_parameter_bytes": 62156160
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "4a6a64105245582718244bdf8b5fb04db0ae35e28197e22c146527f512cef8a0",
+                            "checkpoint_retained": false
+                        }
+                    }
+                },
+                {
+                    "seed": 999,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "619ad101e7829067a3e424e107c082abb6f3e3f6ccc8b34b6a4ac477def94e24",
+                        "a3_sha256": "c2838ef188c3baacae2351a448cfc38150ca2e9ff23b9b6902fcdbe3933582b9"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.08115572894417987,
+                            "recall@20": 0.11862439358291024,
+                            "ndcg@10": 0.04501444627725059,
+                            "ndcg@20": 0.05455682309157606,
+                            "balanced_score": 0.06973062267520376
+                        },
+                        "c2sif": {
+                            "recall@10": 0.08065242351503592,
+                            "recall@20": 0.11836922943511172,
+                            "ndcg@10": 0.04477366474233058,
+                            "ndcg@20": 0.05438358649134131,
+                            "balanced_score": 0.06943631786922509
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 21261801,
+                            "validation_metrics": {
+                                "recall@10": 0.041060714198250026,
+                                "recall@20": 0.06326608154098462,
+                                "ndcg@10": 0.02184691217987847,
+                                "ndcg@20": 0.027525666249444386,
+                                "balanced_score": 0.03535341201503876
+                            },
+                            "balanced_retention_vs_exact": 0.5069998037979726,
+                            "balanced_retention_vs_c2sif": 0.5091487149653102,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.8953853393828188,
+                                "top20_overlap": 0.34267578125,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.867896370589733,
+                                "final_loss": {
+                                    "score_mse": 0.7999179363250732,
+                                    "pairwise_mse": 0.789321780204773,
+                                    "total_loss": 0.7999179363250732
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 1.9932321310043335,
+                                        "pairwise_mse": 1.9742231369018555,
+                                        "total_loss": 1.9932321310043335
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.131709575653076,
+                                        "pairwise_mse": 2.1383583545684814,
+                                        "total_loss": 2.131709575653076
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 1.910876750946045,
+                                        "pairwise_mse": 1.9158802032470703,
+                                        "total_loss": 1.910876750946045
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 1.7300856113433838,
+                                        "pairwise_mse": 1.7321088314056396,
+                                        "total_loss": 1.7300856113433838
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 1.5282585620880127,
+                                        "pairwise_mse": 1.5184165239334106,
+                                        "total_loss": 1.5282585620880127
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 1.345874309539795,
+                                        "pairwise_mse": 1.3296570777893066,
+                                        "total_loss": 1.345874309539795
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 1.1706334352493286,
+                                        "pairwise_mse": 1.1579562425613403,
+                                        "total_loss": 1.1706334352493286
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 1.0526410341262817,
+                                        "pairwise_mse": 1.0335859060287476,
+                                        "total_loss": 1.0526410341262817
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.9438635110855103,
+                                        "pairwise_mse": 0.9426745176315308,
+                                        "total_loss": 0.9438635110855103
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.8583396673202515,
+                                        "pairwise_mse": 0.8479270935058594,
+                                        "total_loss": 0.8583396673202515
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.7999179363250732,
+                                        "pairwise_mse": 0.789321780204773,
+                                        "total_loss": 0.7999179363250732
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": -0.02049073576927185,
+                                    "std": 1.3014609813690186,
+                                    "sample_pairs": 53955
+                                },
+                                "initial_factor_std": 0.27692837301604,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.050144421841809575,
+                                "student_parameter_bytes": 62156160
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed999/score_mse.pt",
+                            "checkpoint_sha256": "7df029c56190cd8d6e9a9ff45fae82562d06d45b675d8da63feb99a962e01a7e",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 21361801,
+                            "validation_metrics": {
+                                "recall@10": 0.03134288461621847,
+                                "recall@20": 0.04768586402383631,
+                                "ndcg@10": 0.016565951240437672,
+                                "ndcg@20": 0.020728100505394552,
+                                "balanced_score": 0.026765547169590655
+                            },
+                            "balanced_retention_vs_exact": 0.3838420788849272,
+                            "balanced_retention_vs_c2sif": 0.38546898785733896,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.0400995462035285,
+                                "top20_overlap": 0.23701171875,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.183938629925251,
+                                "final_loss": {
+                                    "score_mse": 1.0795061588287354,
+                                    "pairwise_mse": 1.0782229900360107,
+                                    "total_loss": 1.078864574432373
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.0124716758728027,
+                                        "pairwise_mse": 2.016268730163574,
+                                        "total_loss": 2.0143702030181885
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.275949716567993,
+                                        "pairwise_mse": 2.267828941345215,
+                                        "total_loss": 2.2718892097473145
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 2.303997039794922,
+                                        "pairwise_mse": 2.2802696228027344,
+                                        "total_loss": 2.292133331298828
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 2.255974292755127,
+                                        "pairwise_mse": 2.2392220497131348,
+                                        "total_loss": 2.247598171234131
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 2.1099166870117188,
+                                        "pairwise_mse": 2.0976481437683105,
+                                        "total_loss": 2.1037824153900146
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 1.9220671653747559,
+                                        "pairwise_mse": 1.9136853218078613,
+                                        "total_loss": 1.9178762435913086
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 1.7037208080291748,
+                                        "pairwise_mse": 1.689531922340393,
+                                        "total_loss": 1.6966264247894287
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 1.5304847955703735,
+                                        "pairwise_mse": 1.538079857826233,
+                                        "total_loss": 1.5342823266983032
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 1.3383710384368896,
+                                        "pairwise_mse": 1.3335984945297241,
+                                        "total_loss": 1.335984706878662
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 1.2065260410308838,
+                                        "pairwise_mse": 1.2085845470428467,
+                                        "total_loss": 1.2075552940368652
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 1.0795061588287354,
+                                        "pairwise_mse": 1.0782229900360107,
+                                        "total_loss": 1.078864574432373
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": -0.021633058786392212,
+                                    "std": 1.3025184869766235,
+                                    "sample_pairs": 53955
+                                },
+                                "initial_factor_std": 0.2770408596161122,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.050144421841809575,
+                                "student_parameter_bytes": 62156160
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "5900d4e7405220018dd9bc6ee6db9a88bc3f5c63ad701280fe82d8fd46e10ef3",
+                            "checkpoint_retained": false
+                        }
+                    }
+                },
+                {
+                    "seed": 2024,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "12b107cfd96c51b2938698a0321be1af9b31787d18047942644f359b51221e85",
+                        "a3_sha256": "81fb1a794a875fa90c79b158b48f9ea181216d46321b0c2d16522065db2a929e"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.08051342649629845,
+                            "recall@20": 0.1200205477130421,
+                            "ndcg@10": 0.044026007600623814,
+                            "ndcg@20": 0.054078433168251,
+                            "balanced_score": 0.06925710434191036
+                        },
+                        "c2sif": {
+                            "recall@10": 0.0803907604289164,
+                            "recall@20": 0.11951256037292934,
+                            "ndcg@10": 0.043903942347182444,
+                            "ndcg@20": 0.053864157682726635,
+                            "balanced_score": 0.06904079281886089
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 21262826,
+                            "validation_metrics": {
+                                "recall@10": 0.043812851786590154,
+                                "recall@20": 0.06793888378523122,
+                                "ndcg@10": 0.02335823301364949,
+                                "ndcg@20": 0.0295149240260421,
+                                "balanced_score": 0.03784865025467077
+                            },
+                            "balanced_retention_vs_exact": 0.5464948414218781,
+                            "balanced_retention_vs_c2sif": 0.5482070629457068,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.8517594289338037,
+                                "top20_overlap": 0.366015625,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.0798879861831665,
+                                "final_loss": {
+                                    "score_mse": 0.7288553714752197,
+                                    "pairwise_mse": 0.7146373987197876,
+                                    "total_loss": 0.7288553714752197
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.00543212890625,
+                                        "pairwise_mse": 1.9824341535568237,
+                                        "total_loss": 2.00543212890625
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.141902446746826,
+                                        "pairwise_mse": 2.1247806549072266,
+                                        "total_loss": 2.141902446746826
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 1.8931875228881836,
+                                        "pairwise_mse": 1.9032237529754639,
+                                        "total_loss": 1.8931875228881836
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 1.7205538749694824,
+                                        "pairwise_mse": 1.7113265991210938,
+                                        "total_loss": 1.7205538749694824
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 1.4710040092468262,
+                                        "pairwise_mse": 1.466878056526184,
+                                        "total_loss": 1.4710040092468262
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 1.2853550910949707,
+                                        "pairwise_mse": 1.2928359508514404,
+                                        "total_loss": 1.2853550910949707
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 1.117140293121338,
+                                        "pairwise_mse": 1.1236603260040283,
+                                        "total_loss": 1.117140293121338
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 0.9860695600509644,
+                                        "pairwise_mse": 0.9799544811248779,
+                                        "total_loss": 0.9860695600509644
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.8755234479904175,
+                                        "pairwise_mse": 0.873597264289856,
+                                        "total_loss": 0.8755234479904175
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.7697059512138367,
+                                        "pairwise_mse": 0.7720040082931519,
+                                        "total_loss": 0.7697059512138367
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.7288553714752197,
+                                        "pairwise_mse": 0.7146373987197876,
+                                        "total_loss": 0.7288553714752197
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 0.02015813998878002,
+                                    "std": 1.2518359422683716,
+                                    "sample_pairs": 53955
+                                },
+                                "initial_factor_std": 0.2715973864183001,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.050144421841809575,
+                                "student_parameter_bytes": 62156160
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed2024/score_mse.pt",
+                            "checkpoint_sha256": "8cd0fc850781a35bbdb4c6a21003e8540d6d469e51cc3b7d8657dc50c6d6df46",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 21362826,
+                            "validation_metrics": {
+                                "recall@10": 0.03380668281151841,
+                                "recall@20": 0.05283339760271822,
+                                "ndcg@10": 0.018131732927981217,
+                                "ndcg@20": 0.02297327470415041,
+                                "balanced_score": 0.029369282015876623
+                            },
+                            "balanced_retention_vs_exact": 0.42406165107460386,
+                            "balanced_retention_vs_c2sif": 0.4253902774977026,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.0042406656392515,
+                                "top20_overlap": 0.27080078125,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.067081995308399,
+                                "final_loss": {
+                                    "score_mse": 0.9884332418441772,
+                                    "pairwise_mse": 0.9877799153327942,
+                                    "total_loss": 0.9881066083908081
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 1.961530327796936,
+                                        "pairwise_mse": 1.9328407049179077,
+                                        "total_loss": 1.9471855163574219
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.2758898735046387,
+                                        "pairwise_mse": 2.2734837532043457,
+                                        "total_loss": 2.274686813354492
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 2.2767109870910645,
+                                        "pairwise_mse": 2.233729600906372,
+                                        "total_loss": 2.255220413208008
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 2.262683153152466,
+                                        "pairwise_mse": 2.2858896255493164,
+                                        "total_loss": 2.2742862701416016
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 2.085233211517334,
+                                        "pairwise_mse": 2.085843086242676,
+                                        "total_loss": 2.085538148880005
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 1.877133846282959,
+                                        "pairwise_mse": 1.9033175706863403,
+                                        "total_loss": 1.8902256488800049
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 1.649492621421814,
+                                        "pairwise_mse": 1.657684564590454,
+                                        "total_loss": 1.6535885334014893
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 1.4187982082366943,
+                                        "pairwise_mse": 1.4195343255996704,
+                                        "total_loss": 1.4191663265228271
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 1.2919121980667114,
+                                        "pairwise_mse": 1.2810509204864502,
+                                        "total_loss": 1.2864816188812256
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 1.1114583015441895,
+                                        "pairwise_mse": 1.1189674139022827,
+                                        "total_loss": 1.1152129173278809
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.9884332418441772,
+                                        "pairwise_mse": 0.9877799153327942,
+                                        "total_loss": 0.9881066083908081
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 0.006923779845237732,
+                                    "std": 1.2604273557662964,
+                                    "sample_pairs": 53955
+                                },
+                                "initial_factor_std": 0.2725277861147644,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.050144421841809575,
+                                "student_parameter_bytes": 62156160
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "4ce09f18ddf51204c0eac334cd49a423a5986ee715cad351ce0c651ae560ec67",
+                            "checkpoint_retained": false
+                        }
+                    }
+                }
+            ],
+            "candidate_aggregate": [
+                {
+                    "candidate_id": "score_mse",
+                    "candidate": {
+                        "candidate_id": "score_mse",
+                        "steps": 1000,
+                        "batch_size": 16384,
+                        "learning_rate": 0.03,
+                        "pairwise_weight": 0.0
+                    },
+                    "aggregate": {
+                        "balanced_score": {
+                            "count": 3,
+                            "mean": 0.03630592246742247,
+                            "std": 0.00110085446961635,
+                            "median": 0.035715705132557896,
+                            "min": 0.03535341201503876,
+                            "max": 0.03784865025467077,
+                            "values": [
+                                0.035715705132557896,
+                                0.03535341201503876,
+                                0.03784865025467077
+                            ]
+                        },
+                        "top20_overlap": {
+                            "count": 3,
+                            "mean": 0.347265625,
+                            "std": 0.013821953439773845,
+                            "median": 0.34267578125,
+                            "min": 0.33310546875,
+                            "max": 0.366015625,
+                            "values": [
+                                0.33310546875,
+                                0.34267578125,
+                                0.366015625
+                            ]
+                        },
+                        "row_centered_relative_frobenius_error": {
+                            "count": 3,
+                            "mean": 0.8796695746177027,
+                            "std": 0.019787743851867014,
+                            "median": 0.8918639555364855,
+                            "min": 0.8517594289338037,
+                            "max": 0.8953853393828188,
+                            "values": [
+                                0.8918639555364855,
+                                0.8953853393828188,
+                                0.8517594289338037
+                            ]
+                        },
+                        "training_seconds": {
+                            "count": 3,
+                            "mean": 3.9797245655208826,
+                            "std": 0.08693737780546869,
+                            "median": 3.991389339789748,
+                            "min": 3.867896370589733,
+                            "max": 4.0798879861831665,
+                            "values": [
+                                3.991389339789748,
+                                3.867896370589733,
+                                4.0798879861831665
+                            ]
+                        },
+                        "sampled_score_pairs": {
+                            "count": 3,
+                            "mean": 32768000.0,
+                            "std": 0.0,
+                            "median": 32768000.0,
+                            "min": 32768000.0,
+                            "max": 32768000.0,
+                            "values": [
+                                32768000.0,
+                                32768000.0,
+                                32768000.0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "candidate_id": "score_plus_pairwise",
+                    "candidate": {
+                        "candidate_id": "score_plus_pairwise",
+                        "steps": 1000,
+                        "batch_size": 16384,
+                        "learning_rate": 0.03,
+                        "pairwise_weight": 0.5
+                    },
+                    "aggregate": {
+                        "balanced_score": {
+                            "count": 3,
+                            "mean": 0.027784828931645505,
+                            "std": 0.001135612244562027,
+                            "median": 0.027219657609469237,
+                            "min": 0.026765547169590655,
+                            "max": 0.029369282015876623,
+                            "values": [
+                                0.027219657609469237,
+                                0.026765547169590655,
+                                0.029369282015876623
+                            ]
+                        },
+                        "top20_overlap": {
+                            "count": 3,
+                            "mean": 0.24814453125,
+                            "std": 0.01602118170879896,
+                            "median": 0.23701171875,
+                            "min": 0.23662109375,
+                            "max": 0.27080078125,
+                            "values": [
+                                0.23662109375,
+                                0.23701171875,
+                                0.27080078125
+                            ]
+                        },
+                        "row_centered_relative_frobenius_error": {
+                            "count": 3,
+                            "mean": 1.0264026309921956,
+                            "std": 0.01581576500954595,
+                            "median": 1.0348676811338071,
+                            "min": 1.0042406656392515,
+                            "max": 1.0400995462035285,
+                            "values": [
+                                1.0348676811338071,
+                                1.0400995462035285,
+                                1.0042406656392515
+                            ]
+                        },
+                        "training_seconds": {
+                            "count": 3,
+                            "mean": 4.035931263118982,
+                            "std": 0.135368845727282,
+                            "median": 4.067081995308399,
+                            "min": 3.8567731641232967,
+                            "max": 4.183938629925251,
+                            "values": [
+                                3.8567731641232967,
+                                4.183938629925251,
+                                4.067081995308399
+                            ]
+                        },
+                        "sampled_score_pairs": {
+                            "count": 3,
+                            "mean": 32768000.0,
+                            "std": 0.0,
+                            "median": 32768000.0,
+                            "min": 32768000.0,
+                            "max": 32768000.0,
+                            "values": [
+                                32768000.0,
+                                32768000.0,
+                                32768000.0
+                            ]
+                        }
+                    }
+                }
+            ],
+            "selection": {
+                "selected_candidate_id": "score_mse",
+                "selected_candidate": {
+                    "candidate_id": "score_mse",
+                    "steps": 1000,
+                    "batch_size": 16384,
+                    "learning_rate": 0.03,
+                    "pairwise_weight": 0.0
+                },
+                "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+                "validation_balanced_mean": 0.03630592246742247,
+                "validation_top20_overlap_mean": 0.347265625
+            },
+            "selected_checkpoints": [
+                {
+                    "seed": 42,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed42/score_mse.pt",
+                    "sha256": "b34cda55820a165ccc34d4432f1269279878bd68409472f2e224509fa10fa313",
+                    "training_seed": 21260844
+                },
+                {
+                    "seed": 999,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed999/score_mse.pt",
+                    "sha256": "7df029c56190cd8d6e9a9ff45fae82562d06d45b675d8da63feb99a962e01a7e",
+                    "training_seed": 21261801
+                },
+                {
+                    "seed": 2024,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/sports/seed2024/score_mse.pt",
+                    "sha256": "8cd0fc850781a35bbdb4c6a21003e8540d6d469e51cc3b7d8657dc50c6d6df46",
+                    "training_seed": 21262826
+                }
+            ]
+        },
+        "baby": {
+            "config": {
+                "teacher_dimension": 256,
+                "exact_dimension": 512,
+                "target_dimension": 320
+            },
+            "per_seed": [
+                {
+                    "seed": 42,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/baby/seed42/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "471e1b104fee9c75af3ab4d3f6472fe76b84fef9894b77bb96d1f8b41d3041c4",
+                        "a3_sha256": "3d82ced83af55f1c7fa5b5106be382fd1cdd84d2ec8a8080b32bcb1209607ad5"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.06935122261812926,
+                            "recall@20": 0.10502289730497497,
+                            "ndcg@10": 0.037396398064695406,
+                            "ndcg@20": 0.04646379244470123,
+                            "balanced_score": 0.059644532158881304
+                        },
+                        "c2sif": {
+                            "recall@10": 0.06915837098531877,
+                            "recall@20": 0.10409720946748462,
+                            "ndcg@10": 0.03731040047571792,
+                            "ndcg@20": 0.04620708485993222,
+                            "balanced_score": 0.059354763773634044
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 22260844,
+                            "validation_metrics": {
+                                "recall@10": 0.0605086385286951,
+                                "recall@20": 0.09405772079981388,
+                                "ndcg@10": 0.032271330354470655,
+                                "ndcg@20": 0.0408040584838678,
+                                "balanced_score": 0.05232184086949416
+                            },
+                            "balanced_retention_vs_exact": 0.8772277856102394,
+                            "balanced_retention_vs_c2sif": 0.8815103884338265,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.42584171957803185,
+                                "top20_overlap": 0.6955078125,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.023720731958747,
+                                "final_loss": {
+                                    "score_mse": 0.18071946501731873,
+                                    "pairwise_mse": 0.17146141827106476,
+                                    "total_loss": 0.18071946501731873
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.684764862060547,
+                                        "pairwise_mse": 1.9376469850540161,
+                                        "total_loss": 2.684764862060547
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 1.2598187923431396,
+                                        "pairwise_mse": 1.2162561416625977,
+                                        "total_loss": 1.2598187923431396
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 0.7088116407394409,
+                                        "pairwise_mse": 0.6926599144935608,
+                                        "total_loss": 0.7088116407394409
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 0.4889906942844391,
+                                        "pairwise_mse": 0.47578001022338867,
+                                        "total_loss": 0.4889906942844391
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 0.37247204780578613,
+                                        "pairwise_mse": 0.35836222767829895,
+                                        "total_loss": 0.37247204780578613
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 0.28855055570602417,
+                                        "pairwise_mse": 0.2755642235279083,
+                                        "total_loss": 0.28855055570602417
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 0.24210965633392334,
+                                        "pairwise_mse": 0.2351551651954651,
+                                        "total_loss": 0.24210965633392334
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 0.2101338803768158,
+                                        "pairwise_mse": 0.2041139304637909,
+                                        "total_loss": 0.2101338803768158
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.1903287172317505,
+                                        "pairwise_mse": 0.18265700340270996,
+                                        "total_loss": 0.1903287172317505
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.18121159076690674,
+                                        "pairwise_mse": 0.174516499042511,
+                                        "total_loss": 0.18121159076690674
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.18071946501731873,
+                                        "pairwise_mse": 0.17146141827106476,
+                                        "total_loss": 0.18071946501731873
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 1.2695845365524292,
+                                    "std": 1.4969440698623657,
+                                    "sample_pairs": 26495
+                                },
+                                "initial_factor_std": 0.28927792426693416,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.23903025263107985,
+                                "student_parameter_bytes": 33913600
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed42/score_mse.pt",
+                            "checkpoint_sha256": "7b375cc688977642a753cb932b383ff12abee24722d20c76877947e21f5f2c74",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 22360844,
+                            "validation_metrics": {
+                                "recall@10": 0.05810858465268339,
+                                "recall@20": 0.08934259021170822,
+                                "ndcg@10": 0.031149964374372327,
+                                "ndcg@20": 0.039129644966522555,
+                                "balanced_score": 0.05015515473975502
+                            },
+                            "balanced_retention_vs_exact": 0.8409011341752426,
+                            "balanced_retention_vs_c2sif": 0.84500639124832,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.4976844866334385,
+                                "top20_overlap": 0.6390625,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.9143119044601917,
+                                "final_loss": {
+                                    "score_mse": 0.2447323203086853,
+                                    "pairwise_mse": 0.23146158456802368,
+                                    "total_loss": 0.2380969524383545
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.679173469543457,
+                                        "pairwise_mse": 1.9574049711227417,
+                                        "total_loss": 2.318289279937744
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 1.3422356843948364,
+                                        "pairwise_mse": 1.2890254259109497,
+                                        "total_loss": 1.315630555152893
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 0.8371707201004028,
+                                        "pairwise_mse": 0.8004546165466309,
+                                        "total_loss": 0.8188126683235168
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 0.5914462804794312,
+                                        "pairwise_mse": 0.5774723887443542,
+                                        "total_loss": 0.5844593048095703
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 0.4499303102493286,
+                                        "pairwise_mse": 0.4372093081474304,
+                                        "total_loss": 0.4435698091983795
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 0.3676297068595886,
+                                        "pairwise_mse": 0.35486674308776855,
+                                        "total_loss": 0.3612482249736786
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 0.3086189925670624,
+                                        "pairwise_mse": 0.29163336753845215,
+                                        "total_loss": 0.30012619495391846
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 0.2829872667789459,
+                                        "pairwise_mse": 0.2681029438972473,
+                                        "total_loss": 0.2755451202392578
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.2554423213005066,
+                                        "pairwise_mse": 0.2468346804380417,
+                                        "total_loss": 0.25113850831985474
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.24790123105049133,
+                                        "pairwise_mse": 0.23841539025306702,
+                                        "total_loss": 0.24315831065177917
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.2447323203086853,
+                                        "pairwise_mse": 0.23146158456802368,
+                                        "total_loss": 0.2380969524383545
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 1.262705683708191,
+                                    "std": 1.5123356580734253,
+                                    "sample_pairs": 26495
+                                },
+                                "initial_factor_std": 0.2907612997051472,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.23903025263107985,
+                                "student_parameter_bytes": 33913600
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "c06f4f34a42a9ce5c116f56a5f1ab789da290dd5ebd512df392edd48207e79b7",
+                            "checkpoint_retained": false
+                        }
+                    }
+                },
+                {
+                    "seed": 999,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/baby/seed999/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "7fce36eb67a06a4de63055b3d74dd1b23f0a61b82de49585d0c7a0f1a95edacc",
+                        "a3_sha256": "1fc3b708afcf563a4886382dd0768662114e93802eb19ca0bcd837abeb6ddb42"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.0670631451346288,
+                            "recall@20": 0.10427714310203381,
+                            "ndcg@10": 0.0367010018132812,
+                            "ndcg@20": 0.046172940635400186,
+                            "balanced_score": 0.05867250407128718
+                        },
+                        "c2sif": {
+                            "recall@10": 0.0670374315835874,
+                            "recall@20": 0.10430457088981131,
+                            "ndcg@10": 0.03669779559269848,
+                            "ndcg@20": 0.04617897846458015,
+                            "balanced_score": 0.05867137301277461
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 22261801,
+                            "validation_metrics": {
+                                "recall@10": 0.06010028284906146,
+                                "recall@20": 0.09419326794744641,
+                                "ndcg@10": 0.03258685595563033,
+                                "ndcg@20": 0.04123006405784958,
+                                "balanced_score": 0.052515585610545465
+                            },
+                            "balanced_retention_vs_exact": 0.8950629675995924,
+                            "balanced_retention_vs_c2sif": 0.8950802224981367,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.4067435030438079,
+                                "top20_overlap": 0.71298828125,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.8728295732289553,
+                                "final_loss": {
+                                    "score_mse": 0.1619628369808197,
+                                    "pairwise_mse": 0.15368333458900452,
+                                    "total_loss": 0.1619628369808197
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.9591102600097656,
+                                        "pairwise_mse": 1.9806907176971436,
+                                        "total_loss": 2.9591102600097656
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 1.2610386610031128,
+                                        "pairwise_mse": 1.1949141025543213,
+                                        "total_loss": 1.2610386610031128
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 0.6985668540000916,
+                                        "pairwise_mse": 0.6794428825378418,
+                                        "total_loss": 0.6985668540000916
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 0.46127596497535706,
+                                        "pairwise_mse": 0.4490495026111603,
+                                        "total_loss": 0.46127596497535706
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 0.3527565002441406,
+                                        "pairwise_mse": 0.3416116237640381,
+                                        "total_loss": 0.3527565002441406
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 0.2786444127559662,
+                                        "pairwise_mse": 0.2686166763305664,
+                                        "total_loss": 0.2786444127559662
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 0.22561798989772797,
+                                        "pairwise_mse": 0.2136629819869995,
+                                        "total_loss": 0.22561798989772797
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 0.19747859239578247,
+                                        "pairwise_mse": 0.19201651215553284,
+                                        "total_loss": 0.19747859239578247
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.17658433318138123,
+                                        "pairwise_mse": 0.16688597202301025,
+                                        "total_loss": 0.17658433318138123
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.16656655073165894,
+                                        "pairwise_mse": 0.15990392863750458,
+                                        "total_loss": 0.16656655073165894
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.1619628369808197,
+                                        "pairwise_mse": 0.15368333458900452,
+                                        "total_loss": 0.1619628369808197
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 1.46688711643219,
+                                    "std": 1.5096787214279175,
+                                    "sample_pairs": 26495
+                                },
+                                "initial_factor_std": 0.29050577641837827,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.23903025263107985,
+                                "student_parameter_bytes": 33913600
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed999/score_mse.pt",
+                            "checkpoint_sha256": "ebde02ffdc8517ed22d4808274106b3b099f2c0c4c691972169919dca6e9061a",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 22361801,
+                            "validation_metrics": {
+                                "recall@10": 0.058818890888831736,
+                                "recall@20": 0.08944777088001567,
+                                "ndcg@10": 0.0319879643816511,
+                                "ndcg@20": 0.03976672139354976,
+                                "balanced_score": 0.05086255656653353
+                            },
+                            "balanced_retention_vs_exact": 0.8668891394977015,
+                            "balanced_retention_vs_c2sif": 0.8669058512651332,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.46894401494063526,
+                                "top20_overlap": 0.6583984375,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.841826567426324,
+                                "final_loss": {
+                                    "score_mse": 0.217913419008255,
+                                    "pairwise_mse": 0.2047903835773468,
+                                    "total_loss": 0.2113519012928009
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.9003727436065674,
+                                        "pairwise_mse": 1.9150993824005127,
+                                        "total_loss": 2.40773606300354
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 1.3320828676223755,
+                                        "pairwise_mse": 1.2427819967269897,
+                                        "total_loss": 1.2874324321746826
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 0.8029131889343262,
+                                        "pairwise_mse": 0.7645375728607178,
+                                        "total_loss": 0.783725380897522
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 0.5487944483757019,
+                                        "pairwise_mse": 0.5257500410079956,
+                                        "total_loss": 0.5372722148895264
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 0.4284514784812927,
+                                        "pairwise_mse": 0.40918245911598206,
+                                        "total_loss": 0.4188169836997986
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 0.3408234417438507,
+                                        "pairwise_mse": 0.32620829343795776,
+                                        "total_loss": 0.33351588249206543
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 0.2878949046134949,
+                                        "pairwise_mse": 0.2781679630279541,
+                                        "total_loss": 0.2830314338207245
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 0.2566338777542114,
+                                        "pairwise_mse": 0.24721699953079224,
+                                        "total_loss": 0.25192543864250183
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.23304468393325806,
+                                        "pairwise_mse": 0.22153440117835999,
+                                        "total_loss": 0.22728954255580902
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.22037574648857117,
+                                        "pairwise_mse": 0.21151116490364075,
+                                        "total_loss": 0.21594345569610596
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.217913419008255,
+                                        "pairwise_mse": 0.2047903835773468,
+                                        "total_loss": 0.2113519012928009
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 1.4668747186660767,
+                                    "std": 1.528627872467041,
+                                    "sample_pairs": 26495
+                                },
+                                "initial_factor_std": 0.2923232728990793,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.23903025263107985,
+                                "student_parameter_bytes": 33913600
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "57cd4adfe62f0458915ddd0455d0941586496d9d6a6d46e6f1b0a3d6afa797fb",
+                            "checkpoint_retained": false
+                        }
+                    }
+                },
+                {
+                    "seed": 2024,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/baby/seed2024/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "5a11c2e38713d552ac6bea179502ee3ff7da6391ff76e623b0f64bc53c061fd1",
+                        "a3_sha256": "0709994dfb7f161860cd0b2e08ca6ce645d9ef409a1c557b75ba534d41ab15e1"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.06862401890558227,
+                            "recall@20": 0.10478376128028996,
+                            "ndcg@10": 0.03709102048146075,
+                            "ndcg@20": 0.04632731587500983,
+                            "balanced_score": 0.059288302110835814
+                        },
+                        "c2sif": {
+                            "recall@10": 0.06849545115037528,
+                            "recall@20": 0.10402949711640892,
+                            "ndcg@10": 0.037100713899226485,
+                            "ndcg@20": 0.0461913259864578,
+                            "balanced_score": 0.05911398422873813
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 22262826,
+                            "validation_metrics": {
+                                "recall@10": 0.06021464692845511,
+                                "recall@20": 0.09462550049590422,
+                                "ndcg@10": 0.03259375764002572,
+                                "ndcg@20": 0.04135194404355238,
+                                "balanced_score": 0.0526423386028161
+                            },
+                            "balanced_retention_vs_exact": 0.8879043036922276,
+                            "balanced_retention_vs_c2sif": 0.8905225944358551,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.4052941238264613,
+                                "top20_overlap": 0.70146484375,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.851362695917487,
+                                "final_loss": {
+                                    "score_mse": 0.1625903844833374,
+                                    "pairwise_mse": 0.15712407231330872,
+                                    "total_loss": 0.1625903844833374
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.8537755012512207,
+                                        "pairwise_mse": 1.9334321022033691,
+                                        "total_loss": 2.8537755012512207
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 1.2477569580078125,
+                                        "pairwise_mse": 1.197624921798706,
+                                        "total_loss": 1.2477569580078125
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 0.6931821703910828,
+                                        "pairwise_mse": 0.6668484807014465,
+                                        "total_loss": 0.6931821703910828
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 0.46143943071365356,
+                                        "pairwise_mse": 0.44601261615753174,
+                                        "total_loss": 0.46143943071365356
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 0.35060691833496094,
+                                        "pairwise_mse": 0.33668845891952515,
+                                        "total_loss": 0.35060691833496094
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 0.27732956409454346,
+                                        "pairwise_mse": 0.2623213529586792,
+                                        "total_loss": 0.27732956409454346
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 0.22941385209560394,
+                                        "pairwise_mse": 0.22079552710056305,
+                                        "total_loss": 0.22941385209560394
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 0.1968376338481903,
+                                        "pairwise_mse": 0.18983934819698334,
+                                        "total_loss": 0.1968376338481903
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.17403510212898254,
+                                        "pairwise_mse": 0.16523048281669617,
+                                        "total_loss": 0.17403510212898254
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.16470952332019806,
+                                        "pairwise_mse": 0.1593485176563263,
+                                        "total_loss": 0.16470952332019806
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.1625903844833374,
+                                        "pairwise_mse": 0.15712407231330872,
+                                        "total_loss": 0.1625903844833374
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 1.401121973991394,
+                                    "std": 1.5139710903167725,
+                                    "sample_pairs": 26495
+                                },
+                                "initial_factor_std": 0.29091847113571945,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.23903025263107985,
+                                "student_parameter_bytes": 33913600
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed2024/score_mse.pt",
+                            "checkpoint_sha256": "f01c99d2bcb1c32e6aa084b5818a0199487ca7c83b4db5698c30fe92b4e951e9",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 22362826,
+                            "validation_metrics": {
+                                "recall@10": 0.058647467215222425,
+                                "recall@20": 0.09257576314146126,
+                                "ndcg@10": 0.031219824153599265,
+                                "ndcg@20": 0.03984187020555529,
+                                "balanced_score": 0.05097757622630534
+                            },
+                            "balanced_retention_vs_exact": 0.859825200104498,
+                            "balanced_retention_vs_c2sif": 0.8623606899689009,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 0.4664644588262032,
+                                "top20_overlap": 0.67255859375,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.9181168768554926,
+                                "final_loss": {
+                                    "score_mse": 0.23215913772583008,
+                                    "pairwise_mse": 0.21949195861816406,
+                                    "total_loss": 0.22582554817199707
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.884894371032715,
+                                        "pairwise_mse": 1.965582251548767,
+                                        "total_loss": 2.4252383708953857
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 1.3695216178894043,
+                                        "pairwise_mse": 1.272849678993225,
+                                        "total_loss": 1.32118558883667
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 0.8362062573432922,
+                                        "pairwise_mse": 0.8076338768005371,
+                                        "total_loss": 0.8219200372695923
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 0.5831416249275208,
+                                        "pairwise_mse": 0.5653910040855408,
+                                        "total_loss": 0.5742663145065308
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 0.4474296569824219,
+                                        "pairwise_mse": 0.4263763427734375,
+                                        "total_loss": 0.4369029998779297
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 0.3600772023200989,
+                                        "pairwise_mse": 0.3459175229072571,
+                                        "total_loss": 0.352997362613678
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 0.31224778294563293,
+                                        "pairwise_mse": 0.2996657192707062,
+                                        "total_loss": 0.30595675110816956
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 0.2670888304710388,
+                                        "pairwise_mse": 0.2587360739707947,
+                                        "total_loss": 0.26291245222091675
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 0.24527908861637115,
+                                        "pairwise_mse": 0.23548832535743713,
+                                        "total_loss": 0.24038371443748474
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 0.2312585860490799,
+                                        "pairwise_mse": 0.21796917915344238,
+                                        "total_loss": 0.22461387515068054
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 0.23215913772583008,
+                                        "pairwise_mse": 0.21949195861816406,
+                                        "total_loss": 0.22582554817199707
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 1.409576177597046,
+                                    "std": 1.4970451593399048,
+                                    "sample_pairs": 26495
+                                },
+                                "initial_factor_std": 0.28928769165274865,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.23903025263107985,
+                                "student_parameter_bytes": 33913600
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "2651208cb3f7727003830db853b319747f86226c903b1473a74d9120eaf9086a",
+                            "checkpoint_retained": false
+                        }
+                    }
+                }
+            ],
+            "candidate_aggregate": [
+                {
+                    "candidate_id": "score_mse",
+                    "candidate": {
+                        "candidate_id": "score_mse",
+                        "steps": 1000,
+                        "batch_size": 16384,
+                        "learning_rate": 0.03,
+                        "pairwise_weight": 0.0
+                    },
+                    "aggregate": {
+                        "balanced_score": {
+                            "count": 3,
+                            "mean": 0.05249325502761858,
+                            "std": 0.00013179198373830512,
+                            "median": 0.052515585610545465,
+                            "min": 0.05232184086949416,
+                            "max": 0.0526423386028161,
+                            "values": [
+                                0.05232184086949416,
+                                0.052515585610545465,
+                                0.0526423386028161
+                            ]
+                        },
+                        "top20_overlap": {
+                            "count": 3,
+                            "mean": 0.7033203125,
+                            "std": 0.007255975475041313,
+                            "median": 0.70146484375,
+                            "min": 0.6955078125,
+                            "max": 0.71298828125,
+                            "values": [
+                                0.6955078125,
+                                0.71298828125,
+                                0.70146484375
+                            ]
+                        },
+                        "row_centered_relative_frobenius_error": {
+                            "count": 3,
+                            "mean": 0.41262644881610033,
+                            "std": 0.009363322452074736,
+                            "median": 0.4067435030438079,
+                            "min": 0.4052941238264613,
+                            "max": 0.42584171957803185,
+                            "values": [
+                                0.42584171957803185,
+                                0.4067435030438079,
+                                0.4052941238264613
+                            ]
+                        },
+                        "training_seconds": {
+                            "count": 3,
+                            "mean": 3.9159710003683963,
+                            "std": 0.07669293839166173,
+                            "median": 3.8728295732289553,
+                            "min": 3.851362695917487,
+                            "max": 4.023720731958747,
+                            "values": [
+                                4.023720731958747,
+                                3.8728295732289553,
+                                3.851362695917487
+                            ]
+                        },
+                        "sampled_score_pairs": {
+                            "count": 3,
+                            "mean": 32768000.0,
+                            "std": 0.0,
+                            "median": 32768000.0,
+                            "min": 32768000.0,
+                            "max": 32768000.0,
+                            "values": [
+                                32768000.0,
+                                32768000.0,
+                                32768000.0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "candidate_id": "score_plus_pairwise",
+                    "candidate": {
+                        "candidate_id": "score_plus_pairwise",
+                        "steps": 1000,
+                        "batch_size": 16384,
+                        "learning_rate": 0.03,
+                        "pairwise_weight": 0.5
+                    },
+                    "aggregate": {
+                        "balanced_score": {
+                            "count": 3,
+                            "mean": 0.05066509584419796,
+                            "std": 0.0003636273990720645,
+                            "median": 0.05086255656653353,
+                            "min": 0.05015515473975502,
+                            "max": 0.05097757622630534,
+                            "values": [
+                                0.05015515473975502,
+                                0.05086255656653353,
+                                0.05097757622630534
+                            ]
+                        },
+                        "top20_overlap": {
+                            "count": 3,
+                            "mean": 0.6566731770833334,
+                            "std": 0.013729031690938392,
+                            "median": 0.6583984375,
+                            "min": 0.6390625,
+                            "max": 0.67255859375,
+                            "values": [
+                                0.6390625,
+                                0.6583984375,
+                                0.67255859375
+                            ]
+                        },
+                        "row_centered_relative_frobenius_error": {
+                            "count": 3,
+                            "mean": 0.47769765346675896,
+                            "std": 0.014169031363168168,
+                            "median": 0.46894401494063526,
+                            "min": 0.4664644588262032,
+                            "max": 0.4976844866334385,
+                            "values": [
+                                0.4976844866334385,
+                                0.46894401494063526,
+                                0.4664644588262032
+                            ]
+                        },
+                        "training_seconds": {
+                            "count": 3,
+                            "mean": 3.8914184495806694,
+                            "std": 0.03510114466737631,
+                            "median": 3.9143119044601917,
+                            "min": 3.841826567426324,
+                            "max": 3.9181168768554926,
+                            "values": [
+                                3.9143119044601917,
+                                3.841826567426324,
+                                3.9181168768554926
+                            ]
+                        },
+                        "sampled_score_pairs": {
+                            "count": 3,
+                            "mean": 32768000.0,
+                            "std": 0.0,
+                            "median": 32768000.0,
+                            "min": 32768000.0,
+                            "max": 32768000.0,
+                            "values": [
+                                32768000.0,
+                                32768000.0,
+                                32768000.0
+                            ]
+                        }
+                    }
+                }
+            ],
+            "selection": {
+                "selected_candidate_id": "score_mse",
+                "selected_candidate": {
+                    "candidate_id": "score_mse",
+                    "steps": 1000,
+                    "batch_size": 16384,
+                    "learning_rate": 0.03,
+                    "pairwise_weight": 0.0
+                },
+                "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+                "validation_balanced_mean": 0.05249325502761858,
+                "validation_top20_overlap_mean": 0.7033203125
+            },
+            "selected_checkpoints": [
+                {
+                    "seed": 42,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed42/score_mse.pt",
+                    "sha256": "7b375cc688977642a753cb932b383ff12abee24722d20c76877947e21f5f2c74",
+                    "training_seed": 22260844
+                },
+                {
+                    "seed": 999,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed999/score_mse.pt",
+                    "sha256": "ebde02ffdc8517ed22d4808274106b3b099f2c0c4c691972169919dca6e9061a",
+                    "training_seed": 22261801
+                },
+                {
+                    "seed": 2024,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/baby/seed2024/score_mse.pt",
+                    "sha256": "f01c99d2bcb1c32e6aa084b5818a0199487ca7c83b4db5698c30fe92b4e951e9",
+                    "training_seed": 22262826
+                }
+            ]
+        },
+        "clothing": {
+            "config": {
+                "teacher_dimension": 256,
+                "exact_dimension": 512,
+                "target_dimension": 384
+            },
+            "per_seed": [
+                {
+                    "seed": 42,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed42/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "2a7c7c2b60edd1c6bd7056c13d45911589bfcdb98c76100536ba233925b84516",
+                        "a3_sha256": "e25ab5283b8bcb52a04be70f1c7fdf153e030ddd1901affa5eb052be47a48bba"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.07426207267398523,
+                            "recall@20": 0.10800849948538271,
+                            "ndcg@10": 0.040717984781229385,
+                            "ndcg@20": 0.04926262588980228,
+                            "balanced_score": 0.06333331318966125
+                        },
+                        "c2sif": {
+                            "recall@10": 0.0738643102989207,
+                            "recall@20": 0.10773472048892874,
+                            "ndcg@10": 0.04047271670891927,
+                            "ndcg@20": 0.04904525943355501,
+                            "balanced_score": 0.06304308141113843
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 23260844,
+                            "validation_metrics": {
+                                "recall@10": 0.007864953489144212,
+                                "recall@20": 0.01248576746329812,
+                                "ndcg@10": 0.00410016496013096,
+                                "ndcg@20": 0.005271419450821366,
+                                "balanced_score": 0.006787503653960669
+                            },
+                            "balanced_retention_vs_exact": 0.10717114441233251,
+                            "balanced_retention_vs_c2sif": 0.10766452879572373,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.4175695295127784,
+                                "top20_overlap": 0.0734375,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.007628185674548,
+                                "final_loss": {
+                                    "score_mse": 1.9490121603012085,
+                                    "pairwise_mse": 1.927907943725586,
+                                    "total_loss": 1.9490121603012085
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.0008888244628906,
+                                        "pairwise_mse": 1.9586002826690674,
+                                        "total_loss": 2.0008888244628906
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.5230712890625,
+                                        "pairwise_mse": 2.4569220542907715,
+                                        "total_loss": 2.5230712890625
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 3.0460405349731445,
+                                        "pairwise_mse": 2.9813573360443115,
+                                        "total_loss": 3.0460405349731445
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 3.3991217613220215,
+                                        "pairwise_mse": 3.345947742462158,
+                                        "total_loss": 3.3991217613220215
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 3.6542630195617676,
+                                        "pairwise_mse": 3.6251654624938965,
+                                        "total_loss": 3.6542630195617676
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 3.6198670864105225,
+                                        "pairwise_mse": 3.6618947982788086,
+                                        "total_loss": 3.6198670864105225
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 3.422208309173584,
+                                        "pairwise_mse": 3.3909289836883545,
+                                        "total_loss": 3.422208309173584
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 3.080235242843628,
+                                        "pairwise_mse": 3.0597290992736816,
+                                        "total_loss": 3.080235242843628
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 2.692178726196289,
+                                        "pairwise_mse": 2.69266939163208,
+                                        "total_loss": 2.692178726196289
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 2.2820730209350586,
+                                        "pairwise_mse": 2.2447352409362793,
+                                        "total_loss": 2.2820730209350586
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 1.9490121603012085,
+                                        "pairwise_mse": 1.927907943725586,
+                                        "total_loss": 1.9490121603012085
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 0.024771640077233315,
+                                    "std": 1.4021824598312378,
+                                    "sample_pairs": 62420
+                                },
+                                "initial_factor_std": 0.2674973345999258,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.03611989875612661,
+                                "student_parameter_bytes": 95877120
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed42/score_mse.pt",
+                            "checkpoint_sha256": "4c07c021c72371d466aeec541aa30cc62fcd302ac8a5e4b287a4921d334b14f3",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 23360844,
+                            "validation_metrics": {
+                                "recall@10": 0.00264892815734464,
+                                "recall@20": 0.004138421306522457,
+                                "ndcg@10": 0.0013600675230253092,
+                                "ndcg@20": 0.0017337087415574533,
+                                "balanced_score": 0.0022548121824201893
+                            },
+                            "balanced_retention_vs_exact": 0.03560230894075936,
+                            "balanced_retention_vs_c2sif": 0.03576621148505298,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.859516055049335,
+                                "top20_overlap": 0.026953125,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.015613483265042,
+                                "final_loss": {
+                                    "score_mse": 3.2389845848083496,
+                                    "pairwise_mse": 3.2135486602783203,
+                                    "total_loss": 3.226266622543335
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.0004615783691406,
+                                        "pairwise_mse": 1.9618260860443115,
+                                        "total_loss": 1.981143832206726
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.6959614753723145,
+                                        "pairwise_mse": 2.6476821899414062,
+                                        "total_loss": 2.6718218326568604
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 3.5726430416107178,
+                                        "pairwise_mse": 3.4758801460266113,
+                                        "total_loss": 3.524261474609375
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 4.402326583862305,
+                                        "pairwise_mse": 4.342807769775391,
+                                        "total_loss": 4.372567176818848
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 5.090213298797607,
+                                        "pairwise_mse": 4.958199977874756,
+                                        "total_loss": 5.024206638336182
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 5.484305381774902,
+                                        "pairwise_mse": 5.5117506980896,
+                                        "total_loss": 5.498027801513672
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 5.5188164710998535,
+                                        "pairwise_mse": 5.554687976837158,
+                                        "total_loss": 5.536752223968506
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 5.1909918785095215,
+                                        "pairwise_mse": 5.183327674865723,
+                                        "total_loss": 5.187159538269043
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 4.593848705291748,
+                                        "pairwise_mse": 4.546934127807617,
+                                        "total_loss": 4.570391654968262
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 3.9644839763641357,
+                                        "pairwise_mse": 3.894059658050537,
+                                        "total_loss": 3.929271697998047
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 3.2389845848083496,
+                                        "pairwise_mse": 3.2135486602783203,
+                                        "total_loss": 3.226266622543335
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 0.02120347134768963,
+                                    "std": 1.4170681238174438,
+                                    "sample_pairs": 62420
+                                },
+                                "initial_factor_std": 0.26891347098539553,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.03611989875612661,
+                                "student_parameter_bytes": 95877120
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "9bb60f34452400404fa7d067461200e7fde55c15e587379f37ed97363ac97fcf",
+                            "checkpoint_retained": false
+                        }
+                    }
+                },
+                {
+                    "seed": 999,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed999/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "373f9e1cd6a42421cb16ab6939c22513373914e38100e011d5d57e9dd63ae491",
+                        "a3_sha256": "4a682f372c182a4dce167c96842eed979fcc1874e6de2ffe1796534812b90ff9"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.07315383899282141,
+                            "recall@20": 0.10632842542736672,
+                            "ndcg@10": 0.0401716202509869,
+                            "ndcg@20": 0.048536735715297485,
+                            "balanced_score": 0.062404959342826465
+                        },
+                        "c2sif": {
+                            "recall@10": 0.07283647539569546,
+                            "recall@20": 0.10583333821585023,
+                            "ndcg@10": 0.039890561715919245,
+                            "ndcg@20": 0.048211787026193734,
+                            "balanced_score": 0.062050987801832456
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 23261801,
+                            "validation_metrics": {
+                                "recall@10": 0.007997562647574072,
+                                "recall@20": 0.012279855451460295,
+                                "ndcg@10": 0.004333374045275343,
+                                "ndcg@20": 0.005421128781075887,
+                                "balanced_score": 0.006930534054634708
+                            },
+                            "balanced_retention_vs_exact": 0.11105742440374464,
+                            "balanced_retention_vs_c2sif": 0.11169095449001118,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.4221682591358324,
+                                "top20_overlap": 0.071484375,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.029093239456415,
+                                "final_loss": {
+                                    "score_mse": 1.8529658317565918,
+                                    "pairwise_mse": 1.8346328735351562,
+                                    "total_loss": 1.8529658317565918
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.0013437271118164,
+                                        "pairwise_mse": 1.9475634098052979,
+                                        "total_loss": 2.0013437271118164
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.4580817222595215,
+                                        "pairwise_mse": 2.4179341793060303,
+                                        "total_loss": 2.4580817222595215
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 2.9466562271118164,
+                                        "pairwise_mse": 2.909311294555664,
+                                        "total_loss": 2.9466562271118164
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 3.2625484466552734,
+                                        "pairwise_mse": 3.255086898803711,
+                                        "total_loss": 3.2625484466552734
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 3.489995241165161,
+                                        "pairwise_mse": 3.4761743545532227,
+                                        "total_loss": 3.489995241165161
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 3.408597469329834,
+                                        "pairwise_mse": 3.423262596130371,
+                                        "total_loss": 3.408597469329834
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 3.229264259338379,
+                                        "pairwise_mse": 3.240278959274292,
+                                        "total_loss": 3.229264259338379
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 2.8608689308166504,
+                                        "pairwise_mse": 2.8121213912963867,
+                                        "total_loss": 2.8608689308166504
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 2.5318329334259033,
+                                        "pairwise_mse": 2.508791923522949,
+                                        "total_loss": 2.5318329334259033
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 2.170414447784424,
+                                        "pairwise_mse": 2.190095901489258,
+                                        "total_loss": 2.170414447784424
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 1.8529658317565918,
+                                        "pairwise_mse": 1.8346328735351562,
+                                        "total_loss": 1.8529658317565918
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": -0.00047547038411721587,
+                                    "std": 1.4265553951263428,
+                                    "sample_pairs": 62420
+                                },
+                                "initial_factor_std": 0.26981215718355106,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.03611989875612661,
+                                "student_parameter_bytes": 95877120
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed999/score_mse.pt",
+                            "checkpoint_sha256": "d4a885ba0e8e20f225a44f6a97bdea61b7d23332ea0d3c6fe910fa88724cd58d",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 23361801,
+                            "validation_metrics": {
+                                "recall@10": 0.003080542649435939,
+                                "recall@20": 0.005129442032481106,
+                                "ndcg@10": 0.0017980395842363602,
+                                "ndcg@20": 0.002313666054217139,
+                                "balanced_score": 0.0028474054952871116
+                            },
+                            "balanced_retention_vs_exact": 0.045627871971595554,
+                            "balanced_retention_vs_c2sif": 0.04588815740340275,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.861262139976779,
+                                "top20_overlap": 0.035937500000000004,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 3.968684224411845,
+                                "final_loss": {
+                                    "score_mse": 3.24942684173584,
+                                    "pairwise_mse": 3.178845167160034,
+                                    "total_loss": 3.2141361236572266
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 1.967934012413025,
+                                        "pairwise_mse": 1.934784173965454,
+                                        "total_loss": 1.9513590335845947
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.6758766174316406,
+                                        "pairwise_mse": 2.594965934753418,
+                                        "total_loss": 2.6354212760925293
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 3.5154733657836914,
+                                        "pairwise_mse": 3.4906058311462402,
+                                        "total_loss": 3.503039598464966
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 4.374145030975342,
+                                        "pairwise_mse": 4.329250335693359,
+                                        "total_loss": 4.35169792175293
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 5.0128173828125,
+                                        "pairwise_mse": 4.938631057739258,
+                                        "total_loss": 4.975724220275879
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 5.484788417816162,
+                                        "pairwise_mse": 5.451630115509033,
+                                        "total_loss": 5.468209266662598
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 5.437857627868652,
+                                        "pairwise_mse": 5.487440586090088,
+                                        "total_loss": 5.462649345397949
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 5.071023941040039,
+                                        "pairwise_mse": 4.997878074645996,
+                                        "total_loss": 5.034451007843018
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 4.581131935119629,
+                                        "pairwise_mse": 4.572031021118164,
+                                        "total_loss": 4.5765814781188965
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 3.855621099472046,
+                                        "pairwise_mse": 3.873035430908203,
+                                        "total_loss": 3.864328384399414
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 3.24942684173584,
+                                        "pairwise_mse": 3.178845167160034,
+                                        "total_loss": 3.2141361236572266
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 0.006901010405272245,
+                                    "std": 1.4221155643463135,
+                                    "sample_pairs": 62420
+                                },
+                                "initial_factor_std": 0.26939196535588117,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.03611989875612661,
+                                "student_parameter_bytes": 95877120
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "70b2819ff472861b308a50dc3299a47e9ca9e32ec4486ee953f09083e6cdc656",
+                            "checkpoint_retained": false
+                        }
+                    }
+                },
+                {
+                    "seed": 2024,
+                    "paths": {
+                        "a0_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A0/best_embeddings.npz",
+                        "a3_path": "/root/MITRec_v12_score_fusion/formal_results/clothing/seed2024/A3/best_embeddings.npz"
+                    },
+                    "hashes": {
+                        "a0_sha256": "379adef5dc61f951e4f3b69f62ec09250f082a7edf20df53e20920412755a0c5",
+                        "a3_sha256": "817ccc6cb60e7c9e165e270cfc8fd45189482fc30b0470c821da703e78b8d832"
+                    },
+                    "parent_validation_metrics": {
+                        "exact": {
+                            "recall@10": 0.07389910636921071,
+                            "recall@20": 0.10641364162195911,
+                            "ndcg@10": 0.040451492361679275,
+                            "ndcg@20": 0.048679446027647816,
+                            "balanced_score": 0.0627305603605426
+                        },
+                        "c2sif": {
+                            "recall@10": 0.07364521549150996,
+                            "recall@20": 0.10599472167375285,
+                            "ndcg@10": 0.04028101613819594,
+                            "ndcg@20": 0.04846337069120482,
+                            "balanced_score": 0.062479234886474666
+                        }
+                    },
+                    "candidates": {
+                        "score_mse": {
+                            "candidate": {
+                                "candidate_id": "score_mse",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.0
+                            },
+                            "training_seed": 23262826,
+                            "validation_metrics": {
+                                "recall@10": 0.008401672294581122,
+                                "recall@20": 0.012999050187716498,
+                                "ndcg@10": 0.004453861874183245,
+                                "ndcg@20": 0.005626296185944296,
+                                "balanced_score": 0.007232845253222081
+                            },
+                            "balanced_retention_vs_exact": 0.11530018561370171,
+                            "balanced_retention_vs_c2sif": 0.11576398568843274,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.4141216130624297,
+                                "top20_overlap": 0.06904296875,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.221240222454071,
+                                "final_loss": {
+                                    "score_mse": 1.874858021736145,
+                                    "pairwise_mse": 1.8692008256912231,
+                                    "total_loss": 1.874858021736145
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 1.9793987274169922,
+                                        "pairwise_mse": 1.9165979623794556,
+                                        "total_loss": 1.9793987274169922
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.514496326446533,
+                                        "pairwise_mse": 2.4622862339019775,
+                                        "total_loss": 2.514496326446533
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 3.0002851486206055,
+                                        "pairwise_mse": 3.0211944580078125,
+                                        "total_loss": 3.0002851486206055
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 3.279179096221924,
+                                        "pairwise_mse": 3.263356924057007,
+                                        "total_loss": 3.279179096221924
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 3.38454270362854,
+                                        "pairwise_mse": 3.3274850845336914,
+                                        "total_loss": 3.38454270362854
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 3.402766704559326,
+                                        "pairwise_mse": 3.4512298107147217,
+                                        "total_loss": 3.402766704559326
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 3.216538190841675,
+                                        "pairwise_mse": 3.2165472507476807,
+                                        "total_loss": 3.216538190841675
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 2.868499517440796,
+                                        "pairwise_mse": 2.8582048416137695,
+                                        "total_loss": 2.868499517440796
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 2.5772476196289062,
+                                        "pairwise_mse": 2.502775192260742,
+                                        "total_loss": 2.5772476196289062
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 2.2153542041778564,
+                                        "pairwise_mse": 2.171290874481201,
+                                        "total_loss": 2.2153542041778564
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 1.874858021736145,
+                                        "pairwise_mse": 1.8692008256912231,
+                                        "total_loss": 1.874858021736145
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 0.028687523677945137,
+                                    "std": 1.4322789907455444,
+                                    "sample_pairs": 62420
+                                },
+                                "initial_factor_std": 0.2703528826920419,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.03611989875612661,
+                                "student_parameter_bytes": 95877120
+                            },
+                            "checkpoint_path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed2024/score_mse.pt",
+                            "checkpoint_sha256": "e44a485007c924ce75d2f19b9c474bd45378c11b2a3f2e123d62660b01c685ee",
+                            "checkpoint_retained": true
+                        },
+                        "score_plus_pairwise": {
+                            "candidate": {
+                                "candidate_id": "score_plus_pairwise",
+                                "steps": 1000,
+                                "batch_size": 16384,
+                                "learning_rate": 0.03,
+                                "pairwise_weight": 0.5
+                            },
+                            "training_seed": 23362826,
+                            "validation_metrics": {
+                                "recall@10": 0.003485498599368658,
+                                "recall@20": 0.0057641692267330165,
+                                "ndcg@10": 0.0019235814519618759,
+                                "ndcg@20": 0.002494675729076124,
+                                "balanced_score": 0.00313351356714139
+                            },
+                            "balanced_retention_vs_exact": 0.04995194605518563,
+                            "balanced_retention_vs_c2sif": 0.05015287995819751,
+                            "fidelity": {
+                                "row_centered_relative_frobenius_error": 1.8354167430014834,
+                                "top20_overlap": 0.033496093750000004,
+                                "sample_users": 512,
+                                "sample_items": 4096
+                            },
+                            "training": {
+                                "training_seconds": 4.295349149033427,
+                                "final_loss": {
+                                    "score_mse": 3.2927792072296143,
+                                    "pairwise_mse": 3.2676258087158203,
+                                    "total_loss": 3.2802023887634277
+                                },
+                                "loss_snapshots": [
+                                    {
+                                        "step": 1,
+                                        "score_mse": 2.027122974395752,
+                                        "pairwise_mse": 1.9796955585479736,
+                                        "total_loss": 2.0034093856811523
+                                    },
+                                    {
+                                        "step": 100,
+                                        "score_mse": 2.7102603912353516,
+                                        "pairwise_mse": 2.6727519035339355,
+                                        "total_loss": 2.6915061473846436
+                                    },
+                                    {
+                                        "step": 200,
+                                        "score_mse": 3.53348970413208,
+                                        "pairwise_mse": 3.5075266361236572,
+                                        "total_loss": 3.520508289337158
+                                    },
+                                    {
+                                        "step": 300,
+                                        "score_mse": 4.401763439178467,
+                                        "pairwise_mse": 4.3445234298706055,
+                                        "total_loss": 4.373143196105957
+                                    },
+                                    {
+                                        "step": 400,
+                                        "score_mse": 5.057690143585205,
+                                        "pairwise_mse": 5.050680160522461,
+                                        "total_loss": 5.054184913635254
+                                    },
+                                    {
+                                        "step": 500,
+                                        "score_mse": 5.523650169372559,
+                                        "pairwise_mse": 5.39720344543457,
+                                        "total_loss": 5.4604268074035645
+                                    },
+                                    {
+                                        "step": 600,
+                                        "score_mse": 5.492669105529785,
+                                        "pairwise_mse": 5.533249378204346,
+                                        "total_loss": 5.5129594802856445
+                                    },
+                                    {
+                                        "step": 700,
+                                        "score_mse": 5.149275779724121,
+                                        "pairwise_mse": 5.138977527618408,
+                                        "total_loss": 5.144126892089844
+                                    },
+                                    {
+                                        "step": 800,
+                                        "score_mse": 4.604914665222168,
+                                        "pairwise_mse": 4.608186721801758,
+                                        "total_loss": 4.606550693511963
+                                    },
+                                    {
+                                        "step": 900,
+                                        "score_mse": 3.9838905334472656,
+                                        "pairwise_mse": 3.9802446365356445,
+                                        "total_loss": 3.982067584991455
+                                    },
+                                    {
+                                        "step": 1000,
+                                        "score_mse": 3.2927792072296143,
+                                        "pairwise_mse": 3.2676258087158203,
+                                        "total_loss": 3.2802023887634277
+                                    }
+                                ],
+                                "teacher_scale": {
+                                    "mean": 0.041050106287002563,
+                                    "std": 1.4200737476348877,
+                                    "sample_pairs": 62420
+                                },
+                                "initial_factor_std": 0.26919850477959434,
+                                "sampled_score_pairs": 32768000,
+                                "sampled_pair_fraction_of_catalog": 0.03611989875612661,
+                                "student_parameter_bytes": 95877120
+                            },
+                            "checkpoint_path": null,
+                            "checkpoint_sha256": "9d793eb44a7dcf435e36182356b3ffbc69baabc8630ab169a3c9cd64eb4a320d",
+                            "checkpoint_retained": false
+                        }
+                    }
+                }
+            ],
+            "candidate_aggregate": [
+                {
+                    "candidate_id": "score_mse",
+                    "candidate": {
+                        "candidate_id": "score_mse",
+                        "steps": 1000,
+                        "batch_size": 16384,
+                        "learning_rate": 0.03,
+                        "pairwise_weight": 0.0
+                    },
+                    "aggregate": {
+                        "balanced_score": {
+                            "count": 3,
+                            "mean": 0.006983627653939153,
+                            "std": 0.00018564568892292976,
+                            "median": 0.006930534054634708,
+                            "min": 0.006787503653960669,
+                            "max": 0.007232845253222081,
+                            "values": [
+                                0.006787503653960669,
+                                0.006930534054634708,
+                                0.007232845253222081
+                            ]
+                        },
+                        "top20_overlap": {
+                            "count": 3,
+                            "mean": 0.07132161458333333,
+                            "std": 0.0017977475613911557,
+                            "median": 0.071484375,
+                            "min": 0.06904296875,
+                            "max": 0.0734375,
+                            "values": [
+                                0.0734375,
+                                0.071484375,
+                                0.06904296875
+                            ]
+                        },
+                        "row_centered_relative_frobenius_error": {
+                            "count": 3,
+                            "mean": 1.4179531339036802,
+                            "std": 0.003296209186746843,
+                            "median": 1.4175695295127784,
+                            "min": 1.4141216130624297,
+                            "max": 1.4221682591358324,
+                            "values": [
+                                1.4175695295127784,
+                                1.4221682591358324,
+                                1.4141216130624297
+                            ]
+                        },
+                        "training_seconds": {
+                            "count": 3,
+                            "mean": 4.085987215861678,
+                            "std": 0.09603894688328628,
+                            "median": 4.029093239456415,
+                            "min": 4.007628185674548,
+                            "max": 4.221240222454071,
+                            "values": [
+                                4.007628185674548,
+                                4.029093239456415,
+                                4.221240222454071
+                            ]
+                        },
+                        "sampled_score_pairs": {
+                            "count": 3,
+                            "mean": 32768000.0,
+                            "std": 0.0,
+                            "median": 32768000.0,
+                            "min": 32768000.0,
+                            "max": 32768000.0,
+                            "values": [
+                                32768000.0,
+                                32768000.0,
+                                32768000.0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "candidate_id": "score_plus_pairwise",
+                    "candidate": {
+                        "candidate_id": "score_plus_pairwise",
+                        "steps": 1000,
+                        "batch_size": 16384,
+                        "learning_rate": 0.03,
+                        "pairwise_weight": 0.5
+                    },
+                    "aggregate": {
+                        "balanced_score": {
+                            "count": 3,
+                            "mean": 0.002745243748282897,
+                            "std": 0.0003659296815791742,
+                            "median": 0.0028474054952871116,
+                            "min": 0.0022548121824201893,
+                            "max": 0.00313351356714139,
+                            "values": [
+                                0.0022548121824201893,
+                                0.0028474054952871116,
+                                0.00313351356714139
+                            ]
+                        },
+                        "top20_overlap": {
+                            "count": 3,
+                            "mean": 0.032128906250000006,
+                            "std": 0.0037931209472125064,
+                            "median": 0.033496093750000004,
+                            "min": 0.026953125,
+                            "max": 0.035937500000000004,
+                            "values": [
+                                0.026953125,
+                                0.035937500000000004,
+                                0.033496093750000004
+                            ]
+                        },
+                        "row_centered_relative_frobenius_error": {
+                            "count": 3,
+                            "mean": 1.8520649793425326,
+                            "std": 0.011793643290463233,
+                            "median": 1.859516055049335,
+                            "min": 1.8354167430014834,
+                            "max": 1.861262139976779,
+                            "values": [
+                                1.859516055049335,
+                                1.861262139976779,
+                                1.8354167430014834
+                            ]
+                        },
+                        "training_seconds": {
+                            "count": 3,
+                            "mean": 4.0932156189034385,
+                            "std": 0.14420832577960715,
+                            "median": 4.015613483265042,
+                            "min": 3.968684224411845,
+                            "max": 4.295349149033427,
+                            "values": [
+                                4.015613483265042,
+                                3.968684224411845,
+                                4.295349149033427
+                            ]
+                        },
+                        "sampled_score_pairs": {
+                            "count": 3,
+                            "mean": 32768000.0,
+                            "std": 0.0,
+                            "median": 32768000.0,
+                            "min": 32768000.0,
+                            "max": 32768000.0,
+                            "values": [
+                                32768000.0,
+                                32768000.0,
+                                32768000.0
+                            ]
+                        }
+                    }
+                }
+            ],
+            "selection": {
+                "selected_candidate_id": "score_mse",
+                "selected_candidate": {
+                    "candidate_id": "score_mse",
+                    "steps": 1000,
+                    "batch_size": 16384,
+                    "learning_rate": 0.03,
+                    "pairwise_weight": 0.0
+                },
+                "selection_rule": "Highest three-seed mean validation Balanced score; ties broken by higher Top-20 overlap, lower training time, then candidate_id.",
+                "validation_balanced_mean": 0.006983627653939153,
+                "validation_top20_overlap_mean": 0.07132161458333333
+            },
+            "selected_checkpoints": [
+                {
+                    "seed": 42,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed42/score_mse.pt",
+                    "sha256": "4c07c021c72371d466aeec541aa30cc62fcd302ac8a5e4b287a4921d334b14f3",
+                    "training_seed": 23260844
+                },
+                {
+                    "seed": 999,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed999/score_mse.pt",
+                    "sha256": "d4a885ba0e8e20f225a44f6a97bdea61b7d23332ea0d3c6fe910fa88724cd58d",
+                    "training_seed": 23261801
+                },
+                {
+                    "seed": 2024,
+                    "path": "/root/MITRec_v12_score_fusion/formal_c2sif_kd_results/selected_checkpoints/clothing/seed2024/score_mse.pt",
+                    "sha256": "e44a485007c924ce75d2f19b9c474bd45378c11b2a3f2e123d62660b01c685ee",
+                    "training_seed": 23262826
+                }
+            ]
+        }
+    },
+    "environment": {
+        "python": "3.8.10 (default, Jun  4 2021, 15:09:15) \n[GCC 7.5.0]",
+        "numpy": "1.24.2",
+        "torch": "2.0.0+cu118",
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 4090",
+        "cpu_threads": 16
+    }
+}

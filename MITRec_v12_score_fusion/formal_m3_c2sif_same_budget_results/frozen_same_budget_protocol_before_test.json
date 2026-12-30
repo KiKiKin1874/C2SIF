@@ -1,0 +1,63 @@
+{
+  "artifact_type": "m3_c2sif_same_budget_freeze",
+  "teacher_count": 3,
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "datasets": {
+    "sports": {
+      "exact_dimension": 576,
+      "target_dimension": 288,
+      "fusion_weights": {
+        "a0": 0.39,
+        "a3": 0.26,
+        "a4": 0.35
+      },
+      "validation_balanced_retention": 0.9953953039690966,
+      "quality_floor": 0.995
+    },
+    "baby": {
+      "exact_dimension": 768,
+      "target_dimension": 384,
+      "fusion_weights": {
+        "a0": 0.2925,
+        "a3": 0.3575,
+        "a4": 0.35
+      },
+      "validation_balanced_retention": 0.9964432754008119,
+      "quality_floor": 0.995
+    },
+    "clothing": {
+      "exact_dimension": 768,
+      "target_dimension": 448,
+      "fusion_weights": {
+        "a0": 0.3575,
+        "a3": 0.2925,
+        "a4": 0.35
+      },
+      "validation_balanced_retention": 0.9953640042348031,
+      "quality_floor": 0.995
+    }
+  },
+  "methods": [
+    "exact_single",
+    "item_pca",
+    "c2sif"
+  ],
+  "protocol": {
+    "dimension_scan_on_test": false,
+    "test_targets_used_at_freeze": false,
+    "item_pca": "Centered Item-PCA; project users and centered items with the same PCA basis.",
+    "c2sif": "Score-optimal thin-QR/core-SVD rank-k factorization.",
+    "same_target_dimension": true,
+    "fidelity_users": 512,
+    "fidelity_items": 4096,
+    "fidelity_topk": 20,
+    "fidelity_rng_rule": "900000 + seed",
+    "evaluation_split_after_freeze": "test"
+  },
+  "dimension_freeze_manifest": "/root/MITRec_v12_score_fusion/formal_m3_c2sif_pareto_results/frozen_m3_dimensions_before_final_test.json",
+  "dimension_freeze_sha256": "efefb5557d704ae3e7361b3d731fb06565f81044a943e14280e6ca9e544748fa"
+}

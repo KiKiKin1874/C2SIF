@@ -1,0 +1,19 @@
+RACR-V1.3F delivery verification
+
+1. Python compilation
+   Command: python -m py_compile RACR_V13F_delivery/*.py RACR_V13F_delivery/tests/*.py
+   Result: PASS
+
+2. Shell syntax
+   Command: bash -n RACR_V13F_delivery/run_racr_v13f_sports42.sh
+   Result: PASS
+
+3. Unit tests
+   Command: python -m pytest -q RACR_V13F_delivery/tests/test_racr_v13f.py
+   Result: 3 passed
+
+Verified behaviors:
+- Gate and Rank use disjoint parameter sets.
+- Branch-specific freeze helpers affect only the requested branch.
+- Two-stage training restores the selected Rank checkpoint.
+- Rank tensors remain exactly unchanged during Gate-only training.

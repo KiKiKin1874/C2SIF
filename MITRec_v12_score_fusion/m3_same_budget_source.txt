@@ -1,0 +1,1565 @@
+===== CROSS DATASET ABLATION =====
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Frozen same-budget compression ablation for C²SIF on Baby/Clothing.
+
+Methods
+-------
+- A0
+- A3
+- Fixed Dual 0.5/0.5 fusion (reported through its exact single-index form)
+- Exact Single fusion
+- Random Orthogonal Projection
+- Item-PCA
+- Score-Optimal compression
+
+The target dimensions are read from the existing validation-only dimension
+freeze manifest. Test mode performs no dimension scan, training, adapter,
+or hyperparameter search.
+
+Python 3.8 compatible.
+"""
+from __future__ import annotations
+
+import argparse
+import gc
+import hashlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+from statistics import mean, pstdev
+from typing import Any, Dict, List, Mapping, Sequence, Tuple
+
+import numpy as np
+import torch
+
+_THIS_DIR = Path(__file__).resolve().parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+
+METRICS = (
+    "recall@10",
+    "recall@20",
+    "ndcg@10",
+    "ndcg@20",
+    "balanced_score",
+)
+ABLATION_METHODS = (
+    "a0",
+    "a3",
+    "fixed_dual",
+    "exact_single",
+    "random_orthogonal",
+    "item_pca",
+    "score_optimal",
+)
+EXPECTED_DIMENSIONS = {
+    "sports": (384, 288),
+    "baby": (512, 320),
+    "clothing": (512, 384),
+}
+
+
+def parse_int_list(raw: str) -> List[int]:
+    values: List[int] = []
+    for token in raw.split(","):
+        token = token.strip()
+        if token:
+            value = int(token)
+            if value not in values:
+                values.append(value)
+    if not values:
+        raise ValueError("No integers supplied")
+    return values
+
+
+def parse_str_list(raw: str) -> List[str]:
+    values: List[str] = []
+    for token in raw.split(","):
+        token = token.strip().lower()
+        if token and token not in values:
+            values.append(token)
+    if not values:
+        raise ValueError("No values supplied")
+    return values
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        while True:
+            chunk = handle.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resolve_path(
+    raw: str,
+    project_root: Path,
+    must_exist: bool = True,
+) -> Path:
+    path = Path(raw)
+    if not path.is_absolute():
+        path = project_root / path
+    path = path.resolve()
+    if must_exist and not path.exists():
+        raise FileNotFoundError(path)
+    return path
+
+
+def to_pair_array(values: Any) -> np.ndarray:
+    pairs = np.asarray(values)
+    if pairs.ndim != 2 or pairs.shape[1] < 2:
+        raise ValueError(
+            "Interaction array must have shape [N, >=2], got {}".format(
+                pairs.shape
+            )
+        )
+    return np.ascontiguousarray(
+        pairs[:, :2],
+        dtype=np.int64,
+    )
+
+
+def build_user_item_dict(
+    pairs: Any,
+    num_users: int,
+    num_items: int,
+) -> Dict[int, List[int]]:
+    pair_array = to_pair_array(pairs)
+    result: Dict[int, set] = {
+        user: set() for user in range(int(num_users))
+    }
+    for user_raw, item_raw in pair_array:
+        user = int(user_raw)
+        item = int(item_raw)
+        if not 0 <= user < int(num_users):
+            raise ValueError("User ID outside range")
+        if not 0 <= item < int(num_items):
+            raise ValueError("Item ID outside range")
+        result[user].add(item)
+    return {
+        user: sorted(items)
+        for user, items in result.items()
+    }
+
+
+def build_mask_dict(
+    pair_groups: Sequence[Any],
+    num_users: int,
+    num_items: int,
+) -> Dict[int, List[int]]:
+    result: Dict[int, set] = {
+        user: set() for user in range(int(num_users))
+    }
+    for pairs in pair_groups:
+        pair_array = to_pair_array(pairs)
+        for user_raw, item_raw in pair_array:
+            user = int(user_raw)
+            item = int(item_raw)
+            if not 0 <= user < int(num_users):
+                raise ValueError("User ID outside range")
+            if not 0 <= item < int(num_items):
+                raise ValueError("Item ID outside range")
+            result[user].add(item)
+    return {
+        user: sorted(items)
+        for user, items in result.items()
+    }
+
+
+def count_interactions(
+    values: Mapping[int, Sequence[int]],
+) -> int:
+    return int(sum(len(items) for items in values.values()))
+
+
+def assert_target_mask_disjoint(
+    targets: Mapping[int, Sequence[int]],
+    masks: Mapping[int, Sequence[int]],
+) -> None:
+    overlap = 0
+    for user, items in targets.items():
+        overlap += len(
+            set(items).intersection(masks.get(user, []))
+        )
+    if overlap:
+        raise ValueError(
+            "Test targets overlap with mask in {} entries".format(
+                overlap
+            )
+        )
+
+
+def summarize_metric_rows(
+    rows: Sequence[Mapping[str, float]],
+) -> Dict[str, Dict[str, Any]]:
+    if not rows:
+        raise ValueError("rows must not be empty")
+    result: Dict[str, Dict[str, Any]] = {}
+    for metric in METRICS:
+        values = [float(row[metric]) for row in rows]
+        result[metric] = {
+            "mean": float(mean(values)),
+            "std": float(pstdev(values)),
+            "values": values,
+        }
+    return result
+
+
+def average_metric_rows(
+    rows: Sequence[Mapping[str, float]],
+) -> Dict[str, float]:
+    if not rows:
+        raise ValueError("rows must not be empty")
+    return {
+        metric: float(mean(float(row[metric]) for row in rows))
+        for metric in METRICS
+    }
+
+
+def summarize_fidelity_rows(
+    rows: Sequence[Mapping[str, float]],
+    topk: int,
+) -> Dict[str, Dict[str, Any]]:
+    if not rows:
+        raise ValueError("rows must not be empty")
+    keys = (
+        "row_centered_relative_frobenius_error",
+        "top{}_overlap".format(int(topk)),
+    )
+    result: Dict[str, Dict[str, Any]] = {}
+    for key in keys:
+        values = [float(row[key]) for row in rows]
+        result[key] = {
+            "mean": float(mean(values)),
+            "std": float(pstdev(values)),
+            "values": values,
+        }
+    return result
+
+
+def average_fidelity_rows(
+    rows: Sequence[Mapping[str, float]],
+    topk: int,
+) -> Dict[str, float]:
+    summary = summarize_fidelity_rows(rows, topk)
+    return {
+        key: float(value["mean"])
+        for key, value in summary.items()
+    }
+
+
+def validate_dimension_freeze(
+    freeze_path: Path,
+) -> Dict[str, Dict[str, Any]]:
+    with freeze_path.open("r", encoding="utf-8") as handle:
+        frozen = json.load(handle)
+
+    if frozen.get("selection_source") != "validation_only":
+        raise ValueError(
+            "Dimension freeze must come from validation only"
+        )
+
+    entries = frozen.get("frozen_datasets", {})
+    for dataset, (
+        expected_exact,
+        expected_selected,
+    ) in EXPECTED_DIMENSIONS.items():
+        if dataset not in entries:
+            raise ValueError(
+                "Missing frozen dataset {}".format(dataset)
+            )
+        row = entries[dataset]
+        if int(row["exact_dimension"]) != expected_exact:
+            raise ValueError(
+                "{} exact dimension mismatch".format(dataset)
+            )
+        if int(row["selected_dimension"]) != expected_selected:
+            raise ValueError(
+                "{} selected dimension mismatch".format(dataset)
+            )
+
+    return {
+        dataset: dict(entries[dataset])
+        for dataset in entries
+    }
+
+
+def canonicalize_columns(
+    matrix: torch.Tensor,
+) -> torch.Tensor:
+    matrix = matrix.clone()
+    for column in range(int(matrix.shape[1])):
+        pivot = int(
+            torch.argmax(torch.abs(matrix[:, column])).item()
+        )
+        if float(matrix[pivot, column]) < 0.0:
+            matrix[:, column].mul_(-1.0)
+    return matrix
+
+
+def canonicalize_svd_pair(
+    left: torch.Tensor,
+    right: torch.Tensor,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    left = left.clone()
+    right = right.clone()
+    for column in range(int(left.shape[1])):
+        pivot = int(
+            torch.argmax(torch.abs(left[:, column])).item()
+        )
+        if float(left[pivot, column]) < 0.0:
+            left[:, column].mul_(-1.0)
+            right[:, column].mul_(-1.0)
+    return left, right
+
+
+@torch.no_grad()
+def random_orthogonal_embeddings(
+    user_full: np.ndarray,
+    item_full: np.ndarray,
+    target_dim: int,
+    projection_seed: int,
+    device: torch.device,
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    users_np = np.ascontiguousarray(
+        np.asarray(user_full, dtype=np.float32)
+    )
+    items_np = np.ascontiguousarray(
+        np.asarray(item_full, dtype=np.float32)
+    )
+    exact_dim = int(users_np.shape[1])
+    target_dim = int(target_dim)
+    if items_np.shape[1] != exact_dim:
+        raise ValueError("User/item dimensions differ")
+    if not 0 < target_dim <= exact_dim:
+        raise ValueError("Invalid target dimension")
+
+    rng = np.random.default_rng(int(projection_seed))
+    gaussian = rng.normal(
+        size=(exact_dim, target_dim)
+    ).astype(np.float64)
+    projection_np, _ = np.linalg.qr(
+        gaussian,
+        mode="reduced",
+    )
+    projection_np = np.ascontiguousarray(
+        projection_np,
+        dtype=np.float32,
+    )
+    projection = torch.from_numpy(projection_np).to(device)
+    users = torch.from_numpy(users_np).to(device) @ projection
+    items = torch.from_numpy(items_np).to(device) @ projection
+    return (
+        users.contiguous(),
+        items.contiguous(),
+        projection.contiguous(),
+    )
+
+
+@torch.no_grad()
+def item_pca_embeddings(
+    user_full: np.ndarray,
+    item_full: np.ndarray,
+    target_dim: int,
+    device: torch.device,
+) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, float]]:
+    users_np = np.ascontiguousarray(
+        np.asarray(user_full, dtype=np.float32)
+    )
+    items_np = np.ascontiguousarray(
+        np.asarray(item_full, dtype=np.float32)
+    )
+    exact_dim = int(users_np.shape[1])
+    target_dim = int(target_dim)
+    if items_np.shape[1] != exact_dim:
+        raise ValueError("User/item dimensions differ")
+    if not 0 < target_dim <= exact_dim:
+        raise ValueError("Invalid target dimension")
+
+    users = torch.from_numpy(users_np).to(device)
+    items = torch.from_numpy(items_np).to(device)
+    item_mean = items.mean(dim=0, keepdim=True)
+    centered = items - item_mean
+
+    covariance = centered.T @ centered
+    eigenvalues, eigenvectors = torch.linalg.eigh(covariance)
+    order = torch.argsort(eigenvalues, descending=True)
+    eigenvalues = torch.clamp(eigenvalues[order], min=0.0)
+    components = eigenvectors[:, order[:target_dim]]
+    components = canonicalize_columns(components)
+
+    compressed_users = users @ components
+    compressed_items = centered @ components
+    total_variance = float(torch.clamp(eigenvalues.sum(), min=1e-12))
+    retained_variance = float(eigenvalues[:target_dim].sum())
+
+    return (
+        compressed_users.contiguous(),
+        compressed_items.contiguous(),
+        {
+            "target_dim": int(target_dim),
+            "exact_dim": int(exact_dim),
+            "explained_variance_ratio": float(
+                retained_variance / total_variance
+            ),
+            "item_centering_used": True,
+            "ranking_invariance_note": (
+                "The omitted user dot item-mean term is constant "
+                "across items for each user and does not affect ranking."
+            ),
+        },
+    )
+
+
+@torch.no_grad()
+def prepare_score_optimal_factorization(
+    user_full: np.ndarray,
+    item_full: np.ndarray,
+    device: torch.device,
+) -> Dict[str, torch.Tensor]:
+    users_np = np.ascontiguousarray(
+        np.asarray(user_full, dtype=np.float32)
+    )
+    items_np = np.ascontiguousarray(
+        np.asarray(item_full, dtype=np.float32)
+    )
+    if (
+        users_np.ndim != 2
+        or items_np.ndim != 2
+        or users_np.shape[1] != items_np.shape[1]
+    ):
+        raise ValueError("Invalid full embeddings")
+
+    users = torch.from_numpy(users_np).to(device)
+    items = torch.from_numpy(items_np).to(device)
+    q_user, r_user = torch.linalg.qr(users, mode="reduced")
+    q_item, r_item = torch.linalg.qr(items, mode="reduced")
+    core = r_user @ r_item.T
+    left, singular, right_h = torch.linalg.svd(
+        core,
+        full_matrices=False,
+    )
+    right = right_h.T
+    left, right = canonicalize_svd_pair(left, right)
+    return {
+        "q_user": q_user.contiguous(),
+        "q_item": q_item.contiguous(),
+        "left": left.contiguous(),
+        "right": right.contiguous(),
+        "singular": singular.contiguous(),
+    }
+
+
+@torch.no_grad()
+def embeddings_from_factorization(
+    factors: Mapping[str, torch.Tensor],
+    target_dim: int,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    target_dim = int(target_dim)
+    singular = factors["singular"]
+    if (
+        target_dim <= 0
+        or target_dim > int(singular.numel())
+    ):
+        raise ValueError("target_dim outside available rank")
+
+    singular_k = torch.clamp(
+        singular[:target_dim],
+        min=1e-12,
+    )
+    root = torch.sqrt(singular_k)
+    users = factors["q_user"] @ (
+        factors["left"][:, :target_dim] * root
+    )
+    items = factors["q_item"] @ (
+        factors["right"][:, :target_dim] * root
+    )
+    return users.contiguous(), items.contiguous()
+
+
+@torch.no_grad()
+def fidelity_diagnostics(
+    exact_user: torch.Tensor,
+    exact_item: torch.Tensor,
+    approximate_user: torch.Tensor,
+    approximate_item: torch.Tensor,
+    sample_users: np.ndarray,
+    sample_items: np.ndarray,
+    topk: int,
+) -> Dict[str, float]:
+    device = exact_user.device
+    uid = torch.as_tensor(
+        sample_users,
+        dtype=torch.long,
+        device=device,
+    )
+    iid = torch.as_tensor(
+        sample_items,
+        dtype=torch.long,
+        device=device,
+    )
+
+    exact_scores = exact_user[uid] @ exact_item[iid].T
+    approximate_scores = (
+        approximate_user[uid] @ approximate_item[iid].T
+    )
+    exact_centered = (
+        exact_scores
+        - exact_scores.mean(dim=1, keepdim=True)
+    )
+    approximate_centered = (
+        approximate_scores
+        - approximate_scores.mean(dim=1, keepdim=True)
+    )
+    denominator = torch.clamp(
+        torch.linalg.norm(exact_centered),
+
+===== CORE ABLATION =====
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+C²SIF core ablation on the frozen Sports test protocol.
+
+Methods:
+1. A0 single expert (192D)
+2. A3 single expert (192D)
+3. Fixed-0.5 / Exact Single-Index (384D, mathematically identical)
+4. Gaussian Orthogonal Random Projection (288D, mean over fixed projection seeds)
+5. Shared Item-PCA Projection (288D)
+6. Score-Optimal Asymmetric Consolidation (288D)
+
+The script does not tune any hyperparameter. It uses the already frozen:
+- dataset: sports
+- seeds: 42, 999, 2024
+- target dimension: 288
+
+It reports:
+- Recall@10/20 and NDCG@10/20
+- balanced score
+- quality retention vs Fixed-0.5
+- sampled row-centered score approximation error
+- sampled Top-20 overlap with Fixed-0.5
+- exact fusion equivalence error
+- three-seed mean and population standard deviation
+
+Test targets are used only for this predefined ablation report.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+from statistics import mean, pstdev
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+
+import numpy as np
+import torch
+
+_THIS_DIR = Path(__file__).resolve().parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+
+METRICS = ("recall@10", "recall@20", "ndcg@10", "ndcg@20")
+ALL_METRICS = METRICS + ("balanced_score",)
+
+
+def parse_int_list(raw: str) -> List[int]:
+    values: List[int] = []
+    for token in raw.split(","):
+        token = token.strip()
+        if not token:
+            continue
+        value = int(token)
+        if value not in values:
+            values.append(value)
+    if not values:
+        raise ValueError("No integer values supplied")
+    return values
+
+
+def resolve_existing_path(raw: str, root: Path) -> Path:
+    path = Path(raw)
+    if not path.is_absolute():
+        path = root / path
+    path = path.resolve()
+    if not path.exists():
+        raise FileNotFoundError(path)
+    return path
+
+
+def metric_ratio(
+    method: Mapping[str, float],
+    baseline: Mapping[str, float],
+) -> Dict[str, float]:
+    result: Dict[str, float] = {}
+    for key in ALL_METRICS:
+        denominator = float(baseline[key])
+        result[key] = (
+            float(method[key]) / denominator
+            if abs(denominator) > 1e-15
+            else float("nan")
+        )
+    return result
+
+
+def metric_delta(
+    method: Mapping[str, float],
+    baseline: Mapping[str, float],
+) -> Dict[str, float]:
+    return {
+        key: float(method[key]) - float(baseline[key])
+        for key in ALL_METRICS
+    }
+
+
+def average_metric_dicts(rows: Sequence[Mapping[str, float]]) -> Dict[str, float]:
+    if not rows:
+        raise ValueError("No metric rows supplied")
+    result: Dict[str, float] = {}
+    for key in ALL_METRICS:
+        result[key] = float(mean([float(row[key]) for row in rows]))
+    result["users"] = int(rows[0].get("users", 0))
+    return result
+
+
+def summarize_metric_dicts(
+    rows: Sequence[Mapping[str, float]],
+) -> Dict[str, Dict[str, Any]]:
+    if not rows:
+        raise ValueError("No metric rows supplied")
+    result: Dict[str, Dict[str, Any]] = {}
+    for key in ALL_METRICS:
+        values = [float(row[key]) for row in rows]
+        result[key] = {
+            "mean": float(mean(values)),
+            "std": float(pstdev(values)),
+            "values": values,
+        }
+    return result
+
+
+def canonicalize_columns(matrix: torch.Tensor) -> torch.Tensor:
+    matrix = matrix.clone()
+    for col in range(matrix.shape[1]):
+        pivot = int(torch.argmax(torch.abs(matrix[:, col])).item())
+        if float(matrix[pivot, col]) < 0.0:
+            matrix[:, col].mul_(-1.0)
+    return matrix
+
+
+@torch.no_grad()
+def item_pca_projection(
+    user_full: np.ndarray,
+    item_full: np.ndarray,
+    target_dim: int,
+    device: torch.device,
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """
+    Fit a centered PCA subspace on item embeddings and project users with the
+    same basis. Removing the item mean changes each user's scores only by a
+    user-specific constant, which does not affect item ranking.
+    """
+    users = torch.as_tensor(user_full, dtype=torch.float32, device=device)
+    items = torch.as_tensor(item_full, dtype=torch.float32, device=device)
+    target_dim = int(target_dim)
+
+    if users.ndim != 2 or items.ndim != 2:
+        raise ValueError("Embeddings must be rank-2")
+    if users.shape[1] != items.shape[1]:
+        raise ValueError("User/item dimensions differ")
+    if target_dim <= 0 or target_dim > int(items.shape[1]):
+        raise ValueError("Invalid target_dim")
+
+    item_mean = items.mean(dim=0, keepdim=True)
+    centered_items = items - item_mean
+
+    # Work in the small D x D covariance space.
+    covariance = centered_items.T @ centered_items
+    eigenvalues, eigenvectors = torch.linalg.eigh(covariance)
+    order = torch.argsort(eigenvalues, descending=True)
+    projection = eigenvectors[:, order[:target_dim]]
+    projection = canonicalize_columns(projection)
+
+    compressed_users = users @ projection
+    compressed_items = centered_items @ projection
+    return (
+        compressed_users.contiguous(),
+        compressed_items.contiguous(),
+        projection.contiguous(),
+    )
+
+
+@torch.no_grad()
+def random_orthogonal_projection(
+    user_full: np.ndarray,
+    item_full: np.ndarray,
+    target_dim: int,
+    projection_seed: int,
+    device: torch.device,
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    users = torch.as_tensor(user_full, dtype=torch.float32, device=device)
+    items = torch.as_tensor(item_full, dtype=torch.float32, device=device)
+    full_dim = int(users.shape[1])
+    target_dim = int(target_dim)
+    if target_dim <= 0 or target_dim > full_dim:
+        raise ValueError("Invalid target_dim")
+
+    generator = torch.Generator(device="cpu")
+    generator.manual_seed(int(projection_seed))
+    gaussian = torch.randn(
+        full_dim,
+        target_dim,
+        generator=generator,
+        dtype=torch.float32,
+    )
+    projection, _ = torch.linalg.qr(gaussian, mode="reduced")
+    projection = canonicalize_columns(projection).to(device)
+
+    return (
+        (users @ projection).contiguous(),
+        (items @ projection).contiguous(),
+        projection.contiguous(),
+    )
+
+
+@torch.no_grad()
+def exact_equivalence_error(
+    user_a0: np.ndarray,
+    item_a0: np.ndarray,
+    user_a3: np.ndarray,
+    item_a3: np.ndarray,
+    sample_users: np.ndarray,
+    sample_items: np.ndarray,
+    device: torch.device,
+) -> float:
+    u0 = torch.as_tensor(
+        user_a0[sample_users], dtype=torch.float32, device=device
+    )
+    u3 = torch.as_tensor(
+        user_a3[sample_users], dtype=torch.float32, device=device
+    )
+    i0 = torch.as_tensor(
+        item_a0[sample_items], dtype=torch.float32, device=device
+    )
+    i3 = torch.as_tensor(
+        item_a3[sample_items], dtype=torch.float32, device=device
+    )
+
+    dual = 0.5 * (u0 @ i0.T) + 0.5 * (u3 @ i3.T)
+    exact_u = torch.cat((0.5 * u0, 0.5 * u3), dim=1)
+    exact_i = torch.cat((i0, i3), dim=1)
+    single = exact_u @ exact_i.T
+    return float(torch.max(torch.abs(dual - single)).cpu())
+
+
+@torch.no_grad()
+def fidelity_diagnostics(
+    exact_user: torch.Tensor,
+    exact_item: torch.Tensor,
+    approximate_user: torch.Tensor,
+    approximate_item: torch.Tensor,
+    sample_users: np.ndarray,
+    sample_items: np.ndarray,
+    topk: int,
+) -> Dict[str, float]:
+    device = exact_user.device
+    uid = torch.as_tensor(sample_users, dtype=torch.long, device=device)
+    iid = torch.as_tensor(sample_items, dtype=torch.long, device=device)
+
+    exact_scores = exact_user[uid] @ exact_item[iid].T
+    approx_scores = approximate_user[uid] @ approximate_item[iid].T
+
+    # Row centering removes user-specific additive constants, which do not
+    # change rankings and arise naturally in centered PCA.
+    exact_centered = exact_scores - exact_scores.mean(dim=1, keepdim=True)
+    approx_centered = approx_scores - approx_scores.mean(dim=1, keepdim=True)
+
+    numerator = torch.linalg.norm(approx_centered - exact_centered)
+    denominator = torch.clamp(torch.linalg.norm(exact_centered), min=1e-12)
+    relative_error = float((numerator / denominator).cpu())
+
+    k = min(int(topk), int(exact_scores.shape[1]))
+    exact_top = torch.topk(exact_scores, k=k, dim=1).indices
+    approx_top = torch.topk(approx_scores, k=k, dim=1).indices
+
+    overlaps: List[float] = []
+    exact_top_cpu = exact_top.cpu().numpy()
+    approx_top_cpu = approx_top.cpu().numpy()
+    for row in range(exact_top_cpu.shape[0]):
+        left = set(int(x) for x in exact_top_cpu[row].tolist())
+        right = set(int(x) for x in approx_top_cpu[row].tolist())
+        overlaps.append(len(left.intersection(right)) / float(k))
+
+    return {
+        "row_centered_relative_frobenius_error": relative_error,
+        "top{}_overlap".format(k): float(mean(overlaps)),
+        "sample_user_count": int(len(sample_users)),
+        "sample_item_count": int(len(sample_items)),
+    }
+
+
+def run_selftest() -> None:
+    rng = np.random.default_rng(20260717)
+    users = rng.normal(size=(23, 12)).astype(np.float32)
+    items = rng.normal(size=(31, 12)).astype(np.float32)
+
+    pca_u, pca_i, pca_p = item_pca_projection(
+        users, items, target_dim=7, device=torch.device("cpu")
+    )
+    assert tuple(pca_u.shape) == (23, 7)
+    assert tuple(pca_i.shape) == (31, 7)
+    torch.testing.assert_close(
+        pca_p.T @ pca_p,
+        torch.eye(7),
+        rtol=1e-5,
+        atol=1e-5,
+    )
+
+    rp_u, rp_i, rp_p = random_orthogonal_projection(
+        users,
+        items,
+        target_dim=7,
+        projection_seed=11,
+        device=torch.device("cpu"),
+    )
+    assert tuple(rp_u.shape) == (23, 7)
+    assert tuple(rp_i.shape) == (31, 7)
+    torch.testing.assert_close(
+        rp_p.T @ rp_p,
+        torch.eye(7),
+        rtol=1e-5,
+        atol=1e-5,
+    )
+
+    user_a0 = rng.normal(size=(9, 4)).astype(np.float32)
+    item_a0 = rng.normal(size=(13, 4)).astype(np.float32)
+    user_a3 = rng.normal(size=(9, 4)).astype(np.float32)
+    item_a3 = rng.normal(size=(13, 4)).astype(np.float32)
+    error = exact_equivalence_error(
+        user_a0,
+        item_a0,
+        user_a3,
+        item_a3,
+        np.arange(9),
+        np.arange(13),
+        torch.device("cpu"),
+    )
+    assert error < 2e-6
+
+    baseline = {
+        "recall@10": 0.10,
+        "recall@20": 0.20,
+        "ndcg@10": 0.05,
+        "ndcg@20": 0.08,
+        "balanced_score": 0.10,
+    }
+    method = dict(baseline)
+    method["balanced_score"] = 0.0996
+    assert math.isclose(
+        metric_ratio(method, baseline)["balanced_score"],
+        0.996,
+        abs_tol=1e-12,
+    )
+    print("C2SIF_CORE_ABLATION_SELFTEST = PASS")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--mode",
+        choices=("selftest", "evaluate"),
+        default="evaluate",
+    )
+    parser.add_argument("--project_root", default=".")
+    parser.add_argument("--dataset", default="sports")
+    parser.add_argument("--seeds", default="42,999,2024")
+    parser.add_argument("--target_dim", type=int, default=288)
+    parser.add_argument(
+        "--stage2_template",
+        default=(
+            "formal_c2drec_stage2b_results/kd02/"
+            "{dataset}/seed{seed}/c2drec_stage2_smoke.json"
+        ),
+    )
+    parser.add_argument(
+        "--random_projection_seeds",
+        default="101,202,303",
+    )
+    parser.add_argument("--eval_batch_size", type=int, default=128)
+    parser.add_argument("--fidelity_users", type=int, default=512)
+    parser.add_argument("--fidelity_items", type=int, default=4096)
+    parser.add_argument("--fidelity_topk", type=int, default=20)
+    parser.add_argument(
+        "--output",
+        default=(
+            "formal_c2sif_ablation_results/sports/"
+            "c2sif_core_ablation_test.json"
+        ),
+    )
+    args = parser.parse_args()
+
+    if args.mode == "selftest":
+        run_selftest()
+        return
+
+    project_root = Path(args.project_root).resolve()
+    seeds = parse_int_list(args.seeds)
+    projection_seeds = parse_int_list(args.random_projection_seeds)
+    target_dim = int(args.target_dim)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    import train_c2drec_stage2 as s2
+    import analyze_c2sif_user_adapter as s5c
+    from MITRec.load_data import load_data
+    from formal_dynamic_gate_fusion_v4_complementary import load_embeddings
+
+    loaded = load_data(args.dataset)
+    test_user_items_dict = loaded[7]
+    test_mask_user_items_dict = loaded[8]
+    num_users = int(loaded[9])
+    num_items = int(loaded[10])
+
+    methods = (
+        "a0_192d",
+        "a3_192d",
+        "fixed_exact_single_index_384d",
+        "random_orthogonal_288d",
+        "item_pca_288d",
+        "score_optimal_288d",
+    )
+    per_seed: List[Dict[str, Any]] = []
+    method_metric_rows: Dict[str, List[Mapping[str, float]]] = {
+        method: [] for method in methods
+    }
+
+    print("=" * 110)
+    print("C²SIF CORE ABLATION")
+    print("=" * 110)
+    print("dataset =", args.dataset)
+    print("seeds =", seeds)
+    print("target_dim =", target_dim)
+    print("random_projection_seeds =", projection_seeds)
+    print("device =", device)
+    print(
+        "PREDEFINED ABLATIONS ONLY; NO HYPERPARAMETER SEARCH.",
+        flush=True,
+    )
+
+    for seed in seeds:
+        print()
+        print("#" * 110)
+        print("SEED {}".format(seed))
+        print("#" * 110, flush=True)
+
+        stage2_raw = args.stage2_template.format(
+            dataset=args.dataset,
+            seed=seed,
+        )
+        stage2_path = resolve_existing_path(stage2_raw, project_root)
+        with stage2_path.open("r", encoding="utf-8") as handle:
+            stage2 = json.load(handle)
+
+        if str(stage2["dataset"]) != args.dataset:
+            raise ValueError("Stage-2 dataset mismatch")
+        if int(stage2["seed"]) != int(seed):
+            raise ValueError("Stage-2 seed mismatch")
+
+        a0_path = resolve_existing_path(
+            str(stage2["a0_path"]), project_root
+        )
+        a3_path = resolve_existing_path(
+            str(stage2["a3_path"]), project_root
+        )
+        user_a0, item_a0 = load_embeddings(str(a0_path))
+        user_a3, item_a3 = load_embeddings(str(a3_path))
+        user_a0 = np.asarray(user_a0, dtype=np.float32)
+        item_a0 = np.asarray(item_a0, dtype=np.float32)
+        user_a3 = np.asarray(user_a3, dtype=np.float32)
+        item_a3 = np.asarray(item_a3, dtype=np.float32)
+
+        if user_a0.shape != user_a3.shape:
+            raise ValueError("A0/A3 user shapes differ")
+        if item_a0.shape != item_a3.shape:
+            raise ValueError("A0/A3 item shapes differ")
+        if user_a0.shape[0] != num_users:
+            raise ValueError("User count mismatch")
+        if item_a0.shape[0] != num_items:
+            raise ValueError("Item count mismatch")
+
+        exact_user_np = np.concatenate(
+            (0.5 * user_a0, 0.5 * user_a3),
+            axis=1,
+        ).astype(np.float32)
+        exact_item_np = np.concatenate(
+            (item_a0, item_a3),
+            axis=1,
+        ).astype(np.float32)
+        exact_dim = int(exact_user_np.shape[1])
+        if target_dim <= 0 or target_dim > exact_dim:
+            raise ValueError("target_dim outside exact dimension")
+
+        rng = np.random.default_rng(900000 + int(seed))
+        fidelity_user_ids = np.sort(
+            rng.choice(
+                num_users,
+                size=min(args.fidelity_users, num_users),
+                replace=False,
+            )
+        ).astype(np.int64)
+        fidelity_item_ids = np.sort(
+            rng.choice(
+                num_items,
+                size=min(args.fidelity_items, num_items),
+                replace=False,
+            )
+        ).astype(np.int64)
+
+        equivalence_error = exact_equivalence_error(
+            user_a0,
+            item_a0,
+            user_a3,
+            item_a3,
+            fidelity_user_ids,
+            fidelity_item_ids,
+            device,
+        )
+
+        a0_user_t = torch.from_numpy(user_a0)
+        a0_item_t = torch.from_numpy(item_a0)
+        a3_user_t = torch.from_numpy(user_a3)
+        a3_item_t = torch.from_numpy(item_a3)
+        exact_user_t = torch.from_numpy(exact_user_np).to(device)
+        exact_item_t = torch.from_numpy(exact_item_np).to(device)
+
+        metrics_a0 = s2.evaluate_embeddings(
+            a0_user_t,
+
+===== RAW FROBENIUS =====
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+from __future__ import annotations
+
+import argparse
+import csv
+import gc
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from formal_dynamic_gate_fusion_v4_complementary import load_embeddings
+from analyze_c2sif_score_optimal_compression import (
+    score_optimal_decomposition,
+    materialize_score_optimal_embeddings,
+)
+from evaluate_c2sif_core_ablation import item_pca_projection
+
+
+TARGET_DIMS = {
+    "sports": 288,
+    "baby": 320,
+    "clothing": 384,
+}
+
+
+def gram_xtx(x: np.ndarray, block_rows: int) -> np.ndarray:
+    x = np.asarray(x, dtype=np.float32)
+    d = int(x.shape[1])
+    out = np.zeros((d, d), dtype=np.float64)
+
+    for start in range(0, x.shape[0], block_rows):
+        end = min(start + block_rows, x.shape[0])
+        xb = np.asarray(x[start:end], dtype=np.float64)
+        out += xb.T @ xb
+
+    return out
+
+
+def gram_cross(
+    x: np.ndarray,
+    y: np.ndarray,
+    block_rows: int,
+) -> np.ndarray:
+    x = np.asarray(x, dtype=np.float32)
+    y = np.asarray(y, dtype=np.float32)
+
+    if x.shape[0] != y.shape[0]:
+        raise ValueError("row count mismatch")
+
+    out = np.zeros(
+        (x.shape[1], y.shape[1]),
+        dtype=np.float64,
+    )
+
+    for start in range(0, x.shape[0], block_rows):
+        end = min(start + block_rows, x.shape[0])
+        xb = np.asarray(x[start:end], dtype=np.float64)
+        yb = np.asarray(y[start:end], dtype=np.float64)
+        out += xb.T @ yb
+
+    return out
+
+
+def score_norm_sq(
+    user: np.ndarray,
+    item: np.ndarray,
+    block_rows: int,
+) -> float:
+    gu = gram_xtx(user, block_rows)
+    gv = gram_xtx(item, block_rows)
+    return float(np.sum(gu * gv))
+
+
+def relative_frobenius_error(
+    user_exact: np.ndarray,
+    item_exact: np.ndarray,
+    user_approx: np.ndarray,
+    item_approx: np.ndarray,
+    block_rows: int,
+) -> dict:
+
+    gu = gram_xtx(user_exact, block_rows)
+    gv = gram_xtx(item_exact, block_rows)
+
+    ga = gram_xtx(user_approx, block_rows)
+    gb = gram_xtx(item_approx, block_rows)
+
+    cua = gram_cross(
+        user_exact,
+        user_approx,
+        block_rows,
+    )
+    cvb = gram_cross(
+        item_exact,
+        item_approx,
+        block_rows,
+    )
+
+    exact_sq = float(np.sum(gu * gv))
+    approx_sq = float(np.sum(ga * gb))
+    cross = float(np.sum(cua * cvb))
+
+    residual_sq = (
+        exact_sq
+        + approx_sq
+        - 2.0 * cross
+    )
+
+    # Protect against tiny negative numerical residue.
+    residual_sq = max(residual_sq, 0.0)
+
+    relative = math.sqrt(
+        residual_sq / max(exact_sq, 1e-300)
+    )
+
+    return {
+        "exact_score_frobenius_sq": exact_sq,
+        "approx_score_frobenius_sq": approx_sq,
+        "cross_inner_product": cross,
+        "residual_frobenius_sq": residual_sq,
+        "relative_frobenius_error": relative,
+    }
+
+
+def exact_representation(
+    u0: np.ndarray,
+    i0: np.ndarray,
+    u3: np.ndarray,
+    i3: np.ndarray,
+):
+    # Equivalent to 0.5*A0 + 0.5*A3.
+    # Weight is absorbed on user side. This differs from sqrt(0.5)
+    # scaling only by a global factor redistribution and preserves
+    # the exact fused score matrix.
+    users = np.concatenate(
+        (0.5 * u0, 0.5 * u3),
+        axis=1,
+    ).astype(np.float32)
+
+    items = np.concatenate(
+        (i0, i3),
+        axis=1,
+    ).astype(np.float32)
+
+    return (
+        np.ascontiguousarray(users),
+        np.ascontiguousarray(items),
+    )
+
+
+def load_dataset_seed(
+    root: Path,
+    dataset: str,
+    seed: int,
+):
+    p0 = (
+        root
+        / "formal_results"
+        / dataset
+        / ("seed%d" % seed)
+        / "A0"
+        / "best_embeddings.npz"
+    )
+
+    p3 = (
+        root
+        / "formal_results"
+        / dataset
+        / ("seed%d" % seed)
+        / "A3"
+        / "best_embeddings.npz"
+    )
+
+    if not p0.exists():
+        raise FileNotFoundError(str(p0))
+    if not p3.exists():
+        raise FileNotFoundError(str(p3))
+
+    u0, i0 = load_embeddings(str(p0))
+    u3, i3 = load_embeddings(str(p3))
+
+    u0 = np.ascontiguousarray(u0, dtype=np.float32)
+    i0 = np.ascontiguousarray(i0, dtype=np.float32)
+    u3 = np.ascontiguousarray(u3, dtype=np.float32)
+    i3 = np.ascontiguousarray(i3, dtype=np.float32)
+
+    return u0, i0, u3, i3, p0, p3
+
+
+def run_selftest():
+    rng = np.random.default_rng(123)
+
+    u = rng.normal(size=(13, 7)).astype(np.float32)
+    v = rng.normal(size=(17, 7)).astype(np.float32)
+
+    k = 4
+
+    factors = score_optimal_decomposition(
+        u,
+        v,
+        torch.device("cpu"),
+    )
+
+    cu, ci = materialize_score_optimal_embeddings(
+        factors,
+        k,
+    )
+
+    cu = cu.cpu().numpy().astype(np.float32)
+    ci = ci.cpu().numpy().astype(np.float32)
+
+    gram = relative_frobenius_error(
+        u,
+        v,
+        cu,
+        ci,
+        block_rows=8,
+    )["relative_frobenius_error"]
+
+    singular = (
+        factors["singular"]
+        .cpu()
+        .numpy()
+        .astype(np.float64)
+    )
+
+    spectrum = math.sqrt(
+        float(np.sum(singular[k:] ** 2))
+        / float(np.sum(singular ** 2))
+    )
+
+    exact_scores = (
+        u.astype(np.float64)
+        @ v.astype(np.float64).T
+    )
+
+    approx_scores = (
+        cu.astype(np.float64)
+        @ ci.astype(np.float64).T
+    )
+
+    direct = float(
+        np.linalg.norm(
+            exact_scores - approx_scores,
+            ord="fro",
+        )
+        / np.linalg.norm(
+            exact_scores,
+            ord="fro",
+        )
+    )
+
+    if abs(gram - spectrum) > 1e-5:
+        raise RuntimeError(
+            "Gram/spectrum mismatch: {} vs {}".format(
+                gram, spectrum
+            )
+        )
+
+    if abs(gram - direct) > 1e-5:
+        raise RuntimeError(
+            "Gram/direct mismatch: {} vs {}".format(
+                gram, direct
+            )
+        )
+
+    print("SELFTEST direct  =", direct)
+    print("SELFTEST gram    =", gram)
+    print("SELFTEST spectrum=", spectrum)
+    print("C2SIF_RAW_FROBENIUS_SELFTEST = PASS")
+
+
+def evaluate_one(
+    root: Path,
+    dataset: str,
+    seed: int,
+    target_dim: int,
+    device: torch.device,
+    block_rows: int,
+):
+    u0, i0, u3, i3, p0, p3 = load_dataset_seed(
+        root,
+        dataset,
+        seed,
+    )
+
+    users, items = exact_representation(
+        u0, i0, u3, i3
+    )
+
+    # ------------------------------------------------------------
+    # C2SIF / score-optimal rank-k factorization
+    # ------------------------------------------------------------
+    factors = score_optimal_decomposition(
+        users,
+        items,
+        device,
+    )
+
+    c2_user_t, c2_item_t = (
+        materialize_score_optimal_embeddings(
+            factors,
+            target_dim,
+        )
+    )
+
+    singular = (
+        factors["singular"]
+        .detach()
+        .cpu()
+        .numpy()
+        .astype(np.float64)
+    )
+
+    c2_user = (
+        c2_user_t.detach().cpu().numpy()
+        .astype(np.float32, copy=False)
+    )
+    c2_item = (
+        c2_item_t.detach().cpu().numpy()
+        .astype(np.float32, copy=False)
+    )
+
+    total_energy = float(
+        np.sum(singular ** 2)
+    )
+    tail_energy = float(
+        np.sum(singular[target_dim:] ** 2)
+    )
+
+    c2_spectrum_error = math.sqrt(
+        tail_energy / max(total_energy, 1e-300)
+    )
+
+    c2_gram = relative_frobenius_error(
+        users,
+        items,
+        c2_user,
+        c2_item,
+        block_rows,
+    )
+
+    c2_gram_error = c2_gram[
+        "relative_frobenius_error"
+    ]
+
+    # ------------------------------------------------------------
+    # Existing Item-PCA baseline exactly as implemented in paper
+    # ------------------------------------------------------------
+    pca_user_t, pca_item_centered_t, projection_t = (
+        item_pca_projection(
+            users,
+            items,
+            target_dim,
+            device,
+        )
+    )
+
+    pca_user = (
+        pca_user_t.detach().cpu().numpy()
+        .astype(np.float32, copy=False)
+    )
+
+    pca_item_centered = (
+        pca_item_centered_t.detach().cpu().numpy()
+        .astype(np.float32, copy=False)
+    )
+
+    projection = (
+        projection_t.detach().cpu().numpy()
+        .astype(np.float32, copy=False)
+    )
+
+    # Actual deployed centered Item-PCA score:
+    # (U P) ((V-mu) P)^T
+    pca_deployed = relative_frobenius_error(
+        users,
+        items,
+        pca_user,
+        pca_item_centered,
+        block_rows,
+    )
+
+    # Theory-oriented diagnostic:
+    # use exactly the same PCA basis P but project ORIGINAL items,
+    # giving rank-k approximation (U P)(V P)^T to raw S=UV^T.
+    pca_item_raw = np.ascontiguousarray(
+        items @ projection,
+        dtype=np.float32,
+    )
+
+    pca_same_basis_raw = relative_frobenius_error(
+        users,
+        items,
+        pca_user,
+        pca_item_raw,
+        block_rows,
+    )
+
+    # Independent check: ||S||_F^2 from score singular values
+    # should match Gram computation.
+    score_norm_from_spectrum = total_energy
+    score_norm_from_gram = c2_gram[
+        "exact_score_frobenius_sq"
+    ]
+
+    score_norm_rel_diff = abs(
+        score_norm_from_spectrum
+        - score_norm_from_gram
+    ) / max(score_norm_from_gram, 1e-300)
+
+    row = {
+        "dataset": dataset,
+        "seed": int(seed),
+        "target_dim": int(target_dim),
+        "num_users": int(users.shape[0]),
+        "num_items": int(items.shape[0]),
+        "exact_dim": int(users.shape[1]),
+
+        "c2sif_raw_frobenius_error_spectrum":
+            float(c2_spectrum_error),
+
+        "c2sif_raw_frobenius_error_gram":
+            float(c2_gram_error),
+
+        "c2sif_spectrum_gram_abs_diff":
+            float(abs(
+                c2_spectrum_error
+                - c2_gram_error
+            )),
+
+        "c2sif_energy_retained":
+            float(
+                1.0
+                - c2_spectrum_error ** 2
+            ),
+
+        "item_pca_deployed_raw_frobenius_error":
+            float(
+                pca_deployed[
+                    "relative_frobenius_error"
+                ]
+            ),
+
+        "item_pca_same_basis_raw_frobenius_error":
+            float(
+                pca_same_basis_raw[
+                    "relative_frobenius_error"
+                ]
+            ),
+
+        "c2sif_le_item_pca_same_basis":
+            bool(
+                c2_gram_error
+                <= pca_same_basis_raw[
+                    "relative_frobenius_error"
+                ] + 1e-6
+            ),
+
+        "score_norm_sq_spectrum":
+            float(score_norm_from_spectrum),
+
+        "score_norm_sq_gram":
+            float(score_norm_from_gram),
+
+        "score_norm_relative_difference":
+            float(score_norm_rel_diff),
+
+        "a0_path": str(p0),
+        "a3_path": str(p3),
+    }
+
+    print(
+        "dataset={} seed={} k={} "
+        "C2(raw)={:.8f} "
+        "C2(spectrum)={:.8f} "
+        "PCA(deployed raw)={:.8f} "
+        "PCA(same-basis raw)={:.8f} "
+        "check_diff={:.3e} "
+        "C2<=PCA={}".format(
+            dataset,
+            seed,
+            target_dim,
+            c2_gram_error,
+            c2_spectrum_error,
+            row[
+                "item_pca_deployed_raw_frobenius_error"
+            ],
+            row[
+                "item_pca_same_basis_raw_frobenius_error"
+            ],
+            row[
+                "c2sif_spectrum_gram_abs_diff"
+            ],
+            row[
+                "c2sif_le_item_pca_same_basis"
+            ],
+        ),
+        flush=True,
+    )
+
+    del (
+        u0, i0, u3, i3,
+        users, items,
+        c2_user_t, c2_item_t,
+        pca_user_t, pca_item_centered_t,
+        projection_t,
+    )
+    gc.collect()
+
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+
+    return row
+

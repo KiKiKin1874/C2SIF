@@ -1,0 +1,14 @@
+RACR-V1.4-Rank delivery verification
+
+Scope:
+- New files only; no RACR-V1.2/V1.3/V1.3F source is overwritten.
+- Route-train/route-dev Rank-only experiment.
+- No Gate training, threshold selection, test embedding access, or closed-loop evaluation.
+
+Verified behaviors:
+- Weighted candidate BCE excludes NO_OP users and padding.
+- Pairwise loss lowers when the positive candidate outranks negatives.
+- Composite loss pushes positive logits up and negative logits down.
+- Batches without positive users return differentiable zero.
+- Checkpoint selection uses Top-1/Top-5/Top-10/MRR geometric mean.
+- Rank-only training leaves Gate parameters unchanged.

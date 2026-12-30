@@ -1,0 +1,17 @@
+版本名：MIT 0.8 + Adaptive RME
+
+核心改动：
+1. MIT 标量兼容性信号缩放为 0.8
+2. memory_index 在 combined_h.device 上生成
+3. 将固定 zres 0.1 改为 Adaptive RME 自适应门控残差记忆增强
+4. memory_gate 范围限制在 [0.05, 0.15]
+5. 初始化时 gate = 0.10，等价于固定 zres 0.1
+
+Baby seed=999 结果：
+Recall@10 = 0.0681679
+Recall@20 = 0.1046103
+NDCG@10   = 0.0380009
+NDCG@20   = 0.0473693
+
+结论：
+NDCG@20 超过原论文 Baby 的 0.0473，是当前最适合作为论文主方法的版本。

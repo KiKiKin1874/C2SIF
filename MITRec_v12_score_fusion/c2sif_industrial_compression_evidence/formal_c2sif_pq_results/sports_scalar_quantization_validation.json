@@ -1,0 +1,862 @@
+{
+  "artifact_type": "c2sif_scalar_quantization_validation",
+  "datasets": [
+    "sports"
+  ],
+  "seeds": [
+    42,
+    999,
+    2024
+  ],
+  "protocol": {
+    "split": "validation",
+    "test_targets_used": false,
+    "labels_used_for_quantizer_training": false,
+    "item_catalog_used_for_training": true,
+    "quantizers": [
+      "8bit",
+      "fp16"
+    ],
+    "metric": "inner_product",
+    "parent_quality_floor": 0.995,
+    "exact_quality_floor": 0.995,
+    "selection_rule": "minimum code bytes among candidates meeting both parent and Exact-Fusion validation Balanced retention floors; otherwise highest Exact-Fusion retention",
+    "faiss_threads": 16,
+    "eval_device": "cuda",
+    "post_validation_test_run": false
+  },
+  "environment": {
+    "python": "3.8.10 (default, Jun  4 2021, 15:09:15) \n[GCC 7.5.0]",
+    "numpy": "1.24.2",
+    "torch": "2.0.0+cu118",
+    "faiss": "1.7.4",
+    "faiss_compile_options": "OPTIMIZE AVX2",
+    "faiss_gpu_count": 0
+  },
+  "results": {
+    "sports": {
+      "source_manifest": {
+        "path": "/root/MITRec_v12_score_fusion/formal_c2sif_final_results/sports/c2sif_three_seed_final_test.json",
+        "sha256": "40aa5634067cdacc12bed8df209a34c112b0015e0b438bd75de29621bb7cba50"
+      },
+      "data_audit": {
+        "num_users": 35598,
+        "num_items": 18357,
+        "train_rows": 218409,
+        "validation_rows": 37899,
+        "test_targets_used": false
+      },
+      "frozen_dimensions": {
+        "teacher_dim": 192,
+        "exact_dim": 384,
+        "c2sif_dim": 288
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "paths": {
+            "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A0/best_embeddings.npz",
+            "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed42/A3/best_embeddings.npz"
+          },
+          "dimensions": {
+            "teacher_dim": 192,
+            "exact_dim": 384,
+            "c2sif_dim": 288,
+            "num_users": 35598,
+            "num_items": 18357
+          },
+          "validation_parent_fp32": {
+            "exact": {
+              "recall@10": 0.08179582420546169,
+              "recall@20": 0.11975415927950553,
+              "ndcg@10": 0.04507073078283064,
+              "ndcg@20": 0.05474647992427049,
+              "balanced_score": 0.07011616184051044
+            },
+            "c2sif": {
+              "recall@10": 0.0813533836189119,
+              "recall@20": 0.11965365425737573,
+              "ndcg@10": 0.04491586626429954,
+              "ndcg@20": 0.054686471039335494,
+              "balanced_score": 0.06992706762211798
+            }
+          },
+          "scalar_candidates": {
+            "exact": [
+              {
+                "quantizer": "8bit",
+                "metrics": {
+                  "recall@10": 0.08173964127383632,
+                  "recall@20": 0.11974011354659918,
+                  "ndcg@10": 0.04503371275533977,
+                  "ndcg@20": 0.05472615975685458,
+                  "balanced_score": 0.07008115972881018
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08179582420546169,
+                  "recall@20": 0.11975415927950553,
+                  "ndcg@10": 0.04507073078283064,
+                  "ndcg@20": 0.05474647992427049,
+                  "balanced_score": 0.07011616184051044
+                },
+                "parent_balanced_retention": 0.9995007982356497,
+                "exact_fusion_balanced_retention": 0.9995007982356497,
+                "storage": {
+                  "quantizer": "8bit",
+                  "dimension": 384,
+                  "code_bytes_per_item": 384,
+                  "raw_codes_bytes": 7049088,
+                  "serialized_index_bytes": 7052241,
+                  "train_seconds": 0.003043457865715027,
+                  "add_seconds": 0.004842944443225861,
+                  "decode_seconds": 0.004099830985069275,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.7498881770237511,
+                  "serialized_reduction_vs_exact_fp32": 0.7498881770237511
+                }
+              },
+              {
+                "quantizer": "fp16",
+                "metrics": {
+                  "recall@10": 0.08179582420546169,
+                  "recall@20": 0.1197611821459587,
+                  "ndcg@10": 0.045064846786709745,
+                  "ndcg@20": 0.05474287956995823,
+                  "balanced_score": 0.07011374843519423
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08179582420546169,
+                  "recall@20": 0.11975415927950553,
+                  "ndcg@10": 0.04507073078283064,
+                  "ndcg@20": 0.05474647992427049,
+                  "balanced_score": 0.07011616184051044
+                },
+                "parent_balanced_retention": 0.9999655798997998,
+                "exact_fusion_balanced_retention": 0.9999655798997998,
+                "storage": {
+                  "quantizer": "fp16",
+                  "dimension": 384,
+                  "code_bytes_per_item": 768,
+                  "raw_codes_bytes": 14098176,
+                  "serialized_index_bytes": 14098257,
+                  "train_seconds": 3.863126039505005e-06,
+                  "add_seconds": 0.006420828402042389,
+                  "decode_seconds": 0.003772486001253128,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.49999712728795553,
+                  "serialized_reduction_vs_exact_fp32": 0.49999712728795553
+                }
+              }
+            ],
+            "c2sif": [
+              {
+                "quantizer": "8bit",
+                "metrics": {
+                  "recall@10": 0.08122229011178603,
+                  "recall@20": 0.11960215323671912,
+                  "ndcg@10": 0.04489259393125589,
+                  "ndcg@20": 0.05469368896689711,
+                  "balanced_score": 0.06988460847401363
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0813533836189119,
+                  "recall@20": 0.11965365425737573,
+                  "ndcg@10": 0.04491586626429954,
+                  "ndcg@20": 0.054686471039335494,
+                  "balanced_score": 0.06992706762211798
+                },
+                "parent_balanced_retention": 0.9993928081135364,
+                "exact_fusion_balanced_retention": 0.9966975749895794,
+                "storage": {
+                  "quantizer": "8bit",
+                  "dimension": 288,
+                  "code_bytes_per_item": 288,
+                  "raw_codes_bytes": 5286816,
+                  "serialized_index_bytes": 5289201,
+                  "train_seconds": 0.005893494933843613,
+                  "add_seconds": 0.0046394020318984985,
+                  "decode_seconds": 0.0031296424567699432,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.7498872194530697,
+                  "serialized_reduction_vs_exact_fp32": 0.8124154145898023
+                }
+              },
+              {
+                "quantizer": "fp16",
+                "metrics": {
+                  "recall@10": 0.0813533836189119,
+                  "recall@20": 0.11968174572318842,
+                  "ndcg@10": 0.04491897951728614,
+                  "ndcg@20": 0.054695540095401556,
+                  "balanced_score": 0.06993528243244845
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0813533836189119,
+                  "recall@20": 0.11965365425737573,
+                  "ndcg@10": 0.04491586626429954,
+                  "ndcg@20": 0.054686471039335494,
+                  "balanced_score": 0.06992706762211798
+                },
+                "parent_balanced_retention": 1.000117476831359,
+                "exact_fusion_balanced_retention": 0.9974202893696118,
+                "storage": {
+                  "quantizer": "fp16",
+                  "dimension": 288,
+                  "code_bytes_per_item": 576,
+                  "raw_codes_bytes": 10573632,
+                  "serialized_index_bytes": 10573713,
+                  "train_seconds": 3.974884748458862e-06,
+                  "add_seconds": 0.0022994019091129303,
+                  "decode_seconds": 0.0009441077709197998,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.4999961697172741,
+                  "serialized_reduction_vs_exact_fp32": 0.6249971272879555
+                }
+              }
+            ]
+          }
+        },
+        {
+          "seed": 999,
+          "paths": {
+            "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A0/best_embeddings.npz",
+            "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed999/A3/best_embeddings.npz"
+          },
+          "dimensions": {
+            "teacher_dim": 192,
+            "exact_dim": 384,
+            "c2sif_dim": 288,
+            "num_users": 35598,
+            "num_items": 18357
+          },
+          "validation_parent_fp32": {
+            "exact": {
+              "recall@10": 0.08115572894417987,
+              "recall@20": 0.11862439358291024,
+              "ndcg@10": 0.04501444627725059,
+              "ndcg@20": 0.05455682309157606,
+              "balanced_score": 0.06973062267520376
+            },
+            "c2sif": {
+              "recall@10": 0.08065242351503592,
+              "recall@20": 0.11836922943511172,
+              "ndcg@10": 0.04477366474233058,
+              "ndcg@20": 0.05438358649134131,
+              "balanced_score": 0.06943631786922509
+            }
+          },
+          "scalar_candidates": {
+            "exact": [
+              {
+                "quantizer": "8bit",
+                "metrics": {
+                  "recall@10": 0.08107145454674182,
+                  "recall@20": 0.11887019390877125,
+                  "ndcg@10": 0.04499790108888464,
+                  "ndcg@20": 0.05461961076150333,
+                  "balanced_score": 0.06976224506099085
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08115572894417987,
+                  "recall@20": 0.11862439358291024,
+                  "ndcg@10": 0.04501444627725059,
+                  "ndcg@20": 0.05455682309157606,
+                  "balanced_score": 0.06973062267520376
+                },
+                "parent_balanced_retention": 1.0004534935237046,
+                "exact_fusion_balanced_retention": 1.0004534935237046,
+                "storage": {
+                  "quantizer": "8bit",
+                  "dimension": 384,
+                  "code_bytes_per_item": 384,
+                  "raw_codes_bytes": 7049088,
+                  "serialized_index_bytes": 7052241,
+                  "train_seconds": 0.007791243493556976,
+                  "add_seconds": 0.006766732782125473,
+                  "decode_seconds": 0.00446179136633873,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.7498881770237511,
+                  "serialized_reduction_vs_exact_fp32": 0.7498881770237511
+                }
+              },
+              {
+                "quantizer": "fp16",
+                "metrics": {
+                  "recall@10": 0.08115572894417987,
+                  "recall@20": 0.11865248504872293,
+                  "ndcg@10": 0.045013179899890954,
+                  "ndcg@20": 0.05456231166934911,
+                  "balanced_score": 0.06973601387962504
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08115572894417987,
+                  "recall@20": 0.11862439358291024,
+                  "ndcg@10": 0.04501444627725059,
+                  "ndcg@20": 0.05455682309157606,
+                  "balanced_score": 0.06973062267520376
+                },
+                "parent_balanced_retention": 1.000077314732243,
+                "exact_fusion_balanced_retention": 1.000077314732243,
+                "storage": {
+                  "quantizer": "fp16",
+                  "dimension": 384,
+                  "code_bytes_per_item": 768,
+                  "raw_codes_bytes": 14098176,
+                  "serialized_index_bytes": 14098257,
+                  "train_seconds": 7.152557373046875e-06,
+                  "add_seconds": 0.0031161345541477203,
+                  "decode_seconds": 0.001234598457813263,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.49999712728795553,
+                  "serialized_reduction_vs_exact_fp32": 0.49999712728795553
+                }
+              }
+            ],
+            "c2sif": [
+              {
+                "quantizer": "8bit",
+                "metrics": {
+                  "recall@10": 0.08082097230991203,
+                  "recall@20": 0.1183481608357522,
+                  "ndcg@10": 0.04483029192970885,
+                  "ndcg@20": 0.05438468831330136,
+                  "balanced_score": 0.06949178202643153
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08065242351503592,
+                  "recall@20": 0.11836922943511172,
+                  "ndcg@10": 0.04477366474233058,
+                  "ndcg@20": 0.05438358649134131,
+                  "balanced_score": 0.06943631786922509
+                },
+                "parent_balanced_retention": 1.00079877733884,
+                "exact_fusion_balanced_retention": 0.9965748097520264,
+                "storage": {
+                  "quantizer": "8bit",
+                  "dimension": 288,
+                  "code_bytes_per_item": 288,
+                  "raw_codes_bytes": 5286816,
+                  "serialized_index_bytes": 5289201,
+                  "train_seconds": 0.002209071069955826,
+                  "add_seconds": 0.004634212702512741,
+                  "decode_seconds": 0.0022385120391845703,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.7498872194530697,
+                  "serialized_reduction_vs_exact_fp32": 0.8124154145898023
+                }
+              },
+              {
+                "quantizer": "fp16",
+                "metrics": {
+                  "recall@10": 0.08062433204922323,
+                  "recall@20": 0.11834113796929903,
+                  "ndcg@10": 0.044760606006411546,
+                  "ndcg@20": 0.05437148088270088,
+                  "balanced_score": 0.0694172248568856
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08065242351503592,
+                  "recall@20": 0.11836922943511172,
+                  "ndcg@10": 0.04477366474233058,
+                  "ndcg@20": 0.05438358649134131,
+                  "balanced_score": 0.06943631786922509
+                },
+                "parent_balanced_retention": 0.9997250284444021,
+                "exact_fusion_balanced_retention": 0.9955055927181674,
+                "storage": {
+                  "quantizer": "fp16",
+                  "dimension": 288,
+                  "code_bytes_per_item": 576,
+                  "raw_codes_bytes": 10573632,
+                  "serialized_index_bytes": 10573713,
+                  "train_seconds": 3.7848949432373047e-06,
+                  "add_seconds": 0.006534107029438019,
+                  "decode_seconds": 0.002915307879447937,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.4999961697172741,
+                  "serialized_reduction_vs_exact_fp32": 0.6249971272879555
+                }
+              }
+            ]
+          }
+        },
+        {
+          "seed": 2024,
+          "paths": {
+            "a0_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A0/best_embeddings.npz",
+            "a3_path": "/root/MITRec_v12_score_fusion/formal_results/sports/seed2024/A3/best_embeddings.npz"
+          },
+          "dimensions": {
+            "teacher_dim": 192,
+            "exact_dim": 384,
+            "c2sif_dim": 288,
+            "num_users": 35598,
+            "num_items": 18357
+          },
+          "validation_parent_fp32": {
+            "exact": {
+              "recall@10": 0.08051342649629845,
+              "recall@20": 0.1200205477130421,
+              "ndcg@10": 0.044026007600623814,
+              "ndcg@20": 0.054078433168251,
+              "balanced_score": 0.06925710434191036
+            },
+            "c2sif": {
+              "recall@10": 0.0803907604289164,
+              "recall@20": 0.11951256037292934,
+              "ndcg@10": 0.043903942347182444,
+              "ndcg@20": 0.053864157682726635,
+              "balanced_score": 0.06904079281886089
+            }
+          },
+          "scalar_candidates": {
+            "exact": [
+              {
+                "quantizer": "8bit",
+                "metrics": {
+                  "recall@10": 0.08051342649629845,
+                  "recall@20": 0.12000650198013575,
+                  "ndcg@10": 0.04400763613185744,
+                  "ndcg@20": 0.05406084518640752,
+                  "balanced_score": 0.06924222099183473
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08051342649629845,
+                  "recall@20": 0.1200205477130421,
+                  "ndcg@10": 0.044026007600623814,
+                  "ndcg@20": 0.054078433168251,
+                  "balanced_score": 0.06925710434191036
+                },
+                "parent_balanced_retention": 0.9997851000237874,
+                "exact_fusion_balanced_retention": 0.9997851000237874,
+                "storage": {
+                  "quantizer": "8bit",
+                  "dimension": 384,
+                  "code_bytes_per_item": 384,
+                  "raw_codes_bytes": 7049088,
+                  "serialized_index_bytes": 7052241,
+                  "train_seconds": 0.0030389130115509033,
+                  "add_seconds": 0.006027545779943466,
+                  "decode_seconds": 0.0034158267080783844,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.7498881770237511,
+                  "serialized_reduction_vs_exact_fp32": 0.7498881770237511
+                }
+              },
+              {
+                "quantizer": "fp16",
+                "metrics": {
+                  "recall@10": 0.08054151796211113,
+                  "recall@20": 0.12007673064466746,
+                  "ndcg@10": 0.04403462980644621,
+                  "ndcg@20": 0.05409220068987473,
+                  "balanced_score": 0.06927904883015834
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.08051342649629845,
+                  "recall@20": 0.1200205477130421,
+                  "ndcg@10": 0.044026007600623814,
+                  "ndcg@20": 0.054078433168251,
+                  "balanced_score": 0.06925710434191036
+                },
+                "parent_balanced_retention": 1.000316855410813,
+                "exact_fusion_balanced_retention": 1.000316855410813,
+                "storage": {
+                  "quantizer": "fp16",
+                  "dimension": 384,
+                  "code_bytes_per_item": 768,
+                  "raw_codes_bytes": 14098176,
+                  "serialized_index_bytes": 14098257,
+                  "train_seconds": 4.161149263381958e-06,
+                  "add_seconds": 0.0030756518244743347,
+                  "decode_seconds": 0.0012162849307060242,
+                  "parent_fp32_item_bytes": 28196352,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.49999712728795553,
+                  "serialized_reduction_vs_exact_fp32": 0.49999712728795553
+                }
+              }
+            ],
+            "c2sif": [
+              {
+                "quantizer": "8bit",
+                "metrics": {
+                  "recall@10": 0.08032755463083785,
+                  "recall@20": 0.11971856445555572,
+                  "ndcg@10": 0.043913968002398,
+                  "ndcg@20": 0.05393840571445075,
+                  "balanced_score": 0.06908467333304662
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0803907604289164,
+                  "recall@20": 0.11951256037292934,
+                  "ndcg@10": 0.043903942347182444,
+                  "ndcg@20": 0.053864157682726635,
+                  "balanced_score": 0.06904079281886089
+                },
+                "parent_balanced_retention": 1.00063557372959,
+                "exact_fusion_balanced_retention": 0.9975102769527805,
+                "storage": {
+                  "quantizer": "8bit",
+                  "dimension": 288,
+                  "code_bytes_per_item": 288,
+                  "raw_codes_bytes": 5286816,
+                  "serialized_index_bytes": 5289201,
+                  "train_seconds": 0.008128371089696884,
+                  "add_seconds": 0.004548575729131699,
+                  "decode_seconds": 0.002592019736766815,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.7498872194530697,
+                  "serialized_reduction_vs_exact_fp32": 0.8124154145898023
+                }
+              },
+              {
+                "quantizer": "fp16",
+                "metrics": {
+                  "recall@10": 0.0803907604289164,
+                  "recall@20": 0.11947881832491294,
+                  "ndcg@10": 0.043899972811175844,
+                  "ndcg@20": 0.05385157426398455,
+                  "balanced_score": 0.06903032651257054
+                },
+                "parent_fp32_metrics": {
+                  "recall@10": 0.0803907604289164,
+                  "recall@20": 0.11951256037292934,
+                  "ndcg@10": 0.043903942347182444,
+                  "ndcg@20": 0.053864157682726635,
+                  "balanced_score": 0.06904079281886089
+                },
+                "parent_balanced_retention": 0.9998484040251711,
+                "exact_fusion_balanced_retention": 0.996725565824695,
+                "storage": {
+                  "quantizer": "fp16",
+                  "dimension": 288,
+                  "code_bytes_per_item": 576,
+                  "raw_codes_bytes": 10573632,
+                  "serialized_index_bytes": 10573713,
+                  "train_seconds": 6.906688213348389e-06,
+                  "add_seconds": 0.0023568160831928253,
+                  "decode_seconds": 0.001749671995639801,
+                  "parent_fp32_item_bytes": 21147264,
+                  "exact_fp32_item_bytes": 28196352,
+                  "serialized_reduction_vs_parent_fp32": 0.4999961697172741,
+                  "serialized_reduction_vs_exact_fp32": 0.6249971272879555
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "aggregate": {
+        "exact": {
+          "candidates": {
+            "8bit": {
+              "quantizer": "8bit",
+              "code_bytes": 384,
+              "balanced_score": {
+                "mean": 0.0696952085938786,
+                "std": 0.00034576000061859965,
+                "median": 0.06976224506099085,
+                "min": 0.06924222099183473,
+                "max": 0.07008115972881018,
+                "values": [
+                  0.07008115972881018,
+                  0.06976224506099085,
+                  0.06924222099183473
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 0.9999131305943806,
+                "std": 0.0003993335683571619,
+                "median": 0.9997851000237874,
+                "min": 0.9995007982356497,
+                "max": 1.0004534935237046,
+                "values": [
+                  0.9995007982356497,
+                  1.0004534935237046,
+                  0.9997851000237874
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 0.9999131305943806,
+                "std": 0.0003993335683571619,
+                "median": 0.9997851000237874,
+                "min": 0.9995007982356497,
+                "max": 1.0004534935237046,
+                "values": [
+                  0.9995007982356497,
+                  1.0004534935237046,
+                  0.9997851000237874
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 7052241.0,
+                "std": 0.0,
+                "median": 7052241.0,
+                "min": 7052241.0,
+                "max": 7052241.0,
+                "values": [
+                  7052241.0,
+                  7052241.0,
+                  7052241.0
+                ]
+              },
+              "train_seconds": {
+                "mean": 0.0046245381236076355,
+                "std": 0.0022391996098270377,
+                "median": 0.003043457865715027,
+                "min": 0.0030389130115509033,
+                "max": 0.007791243493556976,
+                "values": [
+                  0.003043457865715027,
+                  0.007791243493556976,
+                  0.0030389130115509033
+                ]
+              },
+              "parent_floor_pass": true,
+              "exact_floor_pass": true,
+              "both_floors_pass": true
+            },
+            "fp16": {
+              "quantizer": "fp16",
+              "code_bytes": 768,
+              "balanced_score": {
+                "mean": 0.06970960371499253,
+                "std": 0.00034127601757590574,
+                "median": 0.06973601387962504,
+                "min": 0.06927904883015834,
+                "max": 0.07011374843519423,
+                "values": [
+                  0.07011374843519423,
+                  0.06973601387962504,
+                  0.06927904883015834
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 1.000119916680952,
+                "std": 0.0001465374029266892,
+                "median": 1.000077314732243,
+                "min": 0.9999655798997998,
+                "max": 1.000316855410813,
+                "values": [
+                  0.9999655798997998,
+                  1.000077314732243,
+                  1.000316855410813
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 1.000119916680952,
+                "std": 0.0001465374029266892,
+                "median": 1.000077314732243,
+                "min": 0.9999655798997998,
+                "max": 1.000316855410813,
+                "values": [
+                  0.9999655798997998,
+                  1.000077314732243,
+                  1.000316855410813
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 14098257.0,
+                "std": 0.0,
+                "median": 14098257.0,
+                "min": 14098257.0,
+                "max": 14098257.0,
+                "values": [
+                  14098257.0,
+                  14098257.0,
+                  14098257.0
+                ]
+              },
+              "train_seconds": {
+                "mean": 5.058944225311279e-06,
+                "std": 1.485399266139358e-06,
+                "median": 4.161149263381958e-06,
+                "min": 3.863126039505005e-06,
+                "max": 7.152557373046875e-06,
+                "values": [
+                  3.863126039505005e-06,
+                  7.152557373046875e-06,
+                  4.161149263381958e-06
+                ]
+              },
+              "parent_floor_pass": true,
+              "exact_floor_pass": true,
+              "both_floors_pass": true
+            }
+          }
+        },
+        "c2sif": {
+          "candidates": {
+            "8bit": {
+              "quantizer": "8bit",
+              "code_bytes": 288,
+              "balanced_score": {
+                "mean": 0.06948702127783059,
+                "std": 0.0003265895037953215,
+                "median": 0.06949178202643153,
+                "min": 0.06908467333304662,
+                "max": 0.06988460847401363,
+                "values": [
+                  0.06988460847401363,
+                  0.06949178202643153,
+                  0.06908467333304662
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 1.0002757197273222,
+                "std": 0.0006278580215496714,
+                "median": 1.00063557372959,
+                "min": 0.9993928081135364,
+                "max": 1.00079877733884,
+                "values": [
+                  0.9993928081135364,
+                  1.00079877733884,
+                  1.00063557372959
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 0.9969275538981288,
+                "std": 0.0004150842843767476,
+                "median": 0.9966975749895794,
+                "min": 0.9965748097520264,
+                "max": 0.9975102769527805,
+                "values": [
+                  0.9966975749895794,
+                  0.9965748097520264,
+                  0.9975102769527805
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 5289201.0,
+                "std": 0.0,
+                "median": 5289201.0,
+                "min": 5289201.0,
+                "max": 5289201.0,
+                "values": [
+                  5289201.0,
+                  5289201.0,
+                  5289201.0
+                ]
+              },
+              "train_seconds": {
+                "mean": 0.0054103123644987745,
+                "std": 0.002440577421761175,
+                "median": 0.005893494933843613,
+                "min": 0.002209071069955826,
+                "max": 0.008128371089696884,
+                "values": [
+                  0.005893494933843613,
+                  0.002209071069955826,
+                  0.008128371089696884
+                ]
+              },
+              "parent_floor_pass": true,
+              "exact_floor_pass": true,
+              "both_floors_pass": true
+            },
+            "fp16": {
+              "quantizer": "fp16",
+              "code_bytes": 576,
+              "balanced_score": {
+                "mean": 0.06946094460063487,
+                "std": 0.00037073788245034077,
+                "median": 0.0694172248568856,
+                "min": 0.06903032651257054,
+                "max": 0.06993528243244845,
+                "values": [
+                  0.06993528243244845,
+                  0.0694172248568856,
+                  0.06903032651257054
+                ]
+              },
+              "parent_balanced_retention": {
+                "mean": 0.9998969697669774,
+                "std": 0.00016385543946653588,
+                "median": 0.9998484040251711,
+                "min": 0.9997250284444021,
+                "max": 1.000117476831359,
+                "values": [
+                  1.000117476831359,
+                  0.9997250284444021,
+                  0.9998484040251711
+                ]
+              },
+              "exact_fusion_balanced_retention": {
+                "mean": 0.9965504826374914,
+                "std": 0.000791414939036033,
+                "median": 0.996725565824695,
+                "min": 0.9955055927181674,
+                "max": 0.9974202893696118,
+                "values": [
+                  0.9974202893696118,
+                  0.9955055927181674,
+                  0.996725565824695
+                ]
+              },
+              "serialized_index_bytes": {
+                "mean": 10573713.0,
+                "std": 0.0,
+                "median": 10573713.0,
+                "min": 10573713.0,
+                "max": 10573713.0,
+                "values": [
+                  10573713.0,
+                  10573713.0,
+                  10573713.0
+                ]
+              },
+              "train_seconds": {
+                "mean": 4.888822635014852e-06,
+                "std": 1.4289530318125773e-06,
+                "median": 3.974884748458862e-06,
+                "min": 3.7848949432373047e-06,
+                "max": 6.906688213348389e-06,
+                "values": [
+                  3.974884748458862e-06,
+                  3.7848949432373047e-06,
+                  6.906688213348389e-06
+                ]
+              },
+              "parent_floor_pass": true,
+              "exact_floor_pass": true,
+              "both_floors_pass": true
+            }
+          }
+        }
+      },
+      "recommendation": {
+        "exact": {
+          "quantizer": "8bit",
+          "code_bytes": 384,
+          "mean_parent_retention": 0.9999131305943806,
+          "mean_exact_retention": 0.9999131305943806,
+          "parent_floor": 0.995,
+          "exact_floor": 0.995,
+          "both_floors_met": true,
+          "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+        },
+        "c2sif": {
+          "quantizer": "8bit",
+          "code_bytes": 288,
+          "mean_parent_retention": 1.0002757197273222,
+          "mean_exact_retention": 0.9969275538981288,
+          "parent_floor": 0.995,
+          "exact_floor": 0.995,
+          "both_floors_met": true,
+          "selection_rule": "Minimum code bytes among candidates satisfying both three-seed mean validation Balanced retention floors: parent >= 0.9950 and Exact Fusion >= 0.9950; otherwise highest Exact-Fusion retention."
+        }
+      }
+    }
+  }
+}
